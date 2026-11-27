@@ -10,9 +10,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from collections import Counter
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -35,77 +36,9 @@ SKIP_DIR_NAMES = {
     "native_volume_cache",
     ".venv_audit_site",
     "3D Slicer 5.12.4",
-    "SynthRAD2025",  # raw challenge tree; not a DICOM-RT source for this audit
+    "SynthRAD2025",
 }
 
-# Do not open known large non-DICOM imaging containers beyond a tiny header peek.
-# Header peek still occurs (first 256 bytes) for DICM detection.
-
-
-@dataclass
-class DicomInventoryResult:
-    scan_root_labels: list[str]
-    n_files_examined: int = 0
-    n_skipped_dirs_encountered: int = 0
-    n_unreadable_files: int = 0
-    n_part10_dicom: int = 0
-    n_non_part10_valid_dataset: int = 0
-    n_unrecognized_or_not_dicom: int = 0
-    counts_by_class: dict[str, int] = field(default_factory=dict)
-    counts_by_modality: dict[str, int] = field(default_factory=dict)
-    pydicom_available: bool = False
-    force_read_attempted: bool = False
-    scan_completed_successfully: bool = False
-    incomplete_reason: str | None = None
-    notes: list[str] = field(default_factory=list)
-
-    def to_public_dict(self) -> dict[str, Any]:
-        """Aggregate-only payload suitable for public reports."""
-        return {
-            "scan_root_labels": list(self.scan_root_labels),
-            "n_files_examined": self.n_files_examined,
-            "n_skipped_dir_names_policy": sorted(SKIP_DIR_NAMES),
-            "n_unreadable_files": self.n_unreadable_files,
-            "n_part10_dicom": self.n_part10_dicom,
-            "n_non_part10_valid_dataset": self.n_non_part10_valid_dataset,
-            "n_unrecognized_or_not_dicom": self.n_unrecognized_or_not_dicom,
-            "counts_by_class": dict(self.counts_by_class),
-            "counts_by_modality": dict(self.counts_by_modality),
-            "pydicom_available": self.pydicom_available,
-            "force_read_attempted": self.force_read_attempted,
-            "scan_completed_successfully": self.scan_completed_successfully,
-            "incomplete_reason": self.incomplete_reason,
-            "notes": list(self.notes),
-        }
-
-
-def is_part10_dicom(header: bytes) -> bool:
-    """True if bytes contain DICOM Part 10 'DICM' marker at offset 128."""
-    return len(header) >= 132 and header[128:132] == b"DICM"
-
-
-def classify_sop(sop_class_uid: str | None, modality: str | None) -> str:
-    if sop_class_uid == SOP_RTSTRUCT or modality == "RTSTRUCT":
-        return "RTSTRUCT"
-    if sop_class_uid == SOP_RTPLAN or modality == "RTPLAN":
-        return "RTPLAN"
-    if sop_class_uid == SOP_RTDOSE or modality == "RTDOSE":
-        return "RTDOSE"
-    if sop_class_uid == SOP_REG or (modality or "").upper() in {"REG", "SPATIAL REGISTRATION"}:
-        return "SpatialRegistration"
-    return "OtherDICOM"
-
-
-def _try_import_pydicom():
-    try:
-        import pydicom  # type: ignore
-
-        return pydicom
-    except Exception:
-        return None
-
-
-# Extensions that are never force-read as DICOM (header peek still allowed).
 NON_DICOM_SUFFIXES = {
     ".mha",
     ".mhd",
@@ -157,28 +90,109 @@ NON_DICOM_SUFFIXES = {
     ".git",
 }
 
+MAX_NON_PART10_FORCE_BYTES = 32_000_000
 
-def _should_skip_force_read(path: Path, part10: bool) -> bool:
-    """Force-read only Part-10 hits or extensionless/unknown small candidates."""
+
+@dataclass
+class DicomInventoryResult:
+    scan_root_labels: list[str]
+    n_roots_requested: int = 0
+    n_roots_present: int = 0
+    n_roots_missing: int = 0
+    missing_root_labels: list[str] = field(default_factory=list)
+    n_files_examined: int = 0
+    n_skipped_dirs_encountered: int = 0
+    n_traversal_errors: int = 0
+    traversal_error_kinds: dict[str, int] = field(default_factory=dict)
+    n_unreadable_files: int = 0
+    n_part10_dicom: int = 0
+    n_non_part10_valid_dataset: int = 0
+    n_unrecognized_or_not_dicom: int = 0
+    n_skipped_by_extension_policy: int = 0
+    n_skipped_by_size_policy: int = 0
+    counts_by_class: dict[str, int] = field(default_factory=dict)
+    counts_by_modality: dict[str, int] = field(default_factory=dict)
+    pydicom_available: bool = False
+    force_read_attempted: bool = False
+    n_force_reads_attempted: int = 0
+    scan_completed_successfully: bool = False
+    incomplete_reason: str | None = None
+    notes: list[str] = field(default_factory=list)
+
+    def to_public_dict(self) -> dict[str, Any]:
+        return {
+            "scan_root_labels": list(self.scan_root_labels),
+            "n_roots_requested": self.n_roots_requested,
+            "n_roots_present": self.n_roots_present,
+            "n_roots_missing": self.n_roots_missing,
+            "missing_root_labels": list(self.missing_root_labels),
+            "n_files_examined": self.n_files_examined,
+            "n_skipped_dir_names_policy": sorted(SKIP_DIR_NAMES),
+            "n_skipped_dirs_encountered": self.n_skipped_dirs_encountered,
+            "n_traversal_errors": self.n_traversal_errors,
+            "traversal_error_kinds": dict(self.traversal_error_kinds),
+            "n_unreadable_files": self.n_unreadable_files,
+            "n_part10_dicom": self.n_part10_dicom,
+            "n_non_part10_valid_dataset": self.n_non_part10_valid_dataset,
+            "n_unrecognized_or_not_dicom": self.n_unrecognized_or_not_dicom,
+            "n_skipped_by_extension_policy": self.n_skipped_by_extension_policy,
+            "n_skipped_by_size_policy": self.n_skipped_by_size_policy,
+            "counts_by_class": dict(self.counts_by_class),
+            "counts_by_modality": dict(self.counts_by_modality),
+            "pydicom_available": self.pydicom_available,
+            "force_read_attempted": self.force_read_attempted,
+            "n_force_reads_attempted": self.n_force_reads_attempted,
+            "scan_completed_successfully": self.scan_completed_successfully,
+            "incomplete_reason": self.incomplete_reason,
+            "notes": list(self.notes),
+        }
+
+
+def is_part10_dicom(header: bytes) -> bool:
+    return len(header) >= 132 and header[128:132] == b"DICM"
+
+
+def classify_sop(sop_class_uid: str | None, modality: str | None) -> str:
+    if sop_class_uid == SOP_RTSTRUCT or modality == "RTSTRUCT":
+        return "RTSTRUCT"
+    if sop_class_uid == SOP_RTPLAN or modality == "RTPLAN":
+        return "RTPLAN"
+    if sop_class_uid == SOP_RTDOSE or modality == "RTDOSE":
+        return "RTDOSE"
+    if sop_class_uid == SOP_REG or (modality or "").upper() in {"REG", "SPATIAL REGISTRATION"}:
+        return "SpatialRegistration"
+    return "OtherDICOM"
+
+
+def _try_import_pydicom():
+    try:
+        import pydicom  # type: ignore
+
+        return pydicom
+    except Exception:
+        return None
+
+
+def _policy_skip_reason(path: Path, part10: bool) -> str | None:
+    """Return skip reason for force-read eligibility; None if eligible."""
     name = path.name.lower()
     if name.endswith(".nii.gz"):
-        return True
+        return "extension_policy"
     suf = path.suffix.lower()
     if part10:
-        return False
+        return None
     if suf in NON_DICOM_SUFFIXES:
-        return True
-    # Skip huge non-Part10 files (unlikely DICOM-without-preamble research dumps)
+        return "extension_policy"
     try:
-        if path.stat().st_size > 32_000_000:
-            return True
+        if path.stat().st_size > MAX_NON_PART10_FORCE_BYTES:
+            return "size_policy"
     except OSError:
-        return True
-    return False
+        return "size_policy"
+    return None
 
 
 def inspect_file(path: Path, pydicom_mod: Any | None) -> dict[str, Any]:
-    """Inspect one file. Returns aggregate tags only (no PHI/paths)."""
+    """Inspect one file. Aggregate tags only (no PHI/paths)."""
     out: dict[str, Any] = {
         "part10": False,
         "valid_dataset": False,
@@ -186,6 +200,8 @@ def inspect_file(path: Path, pydicom_mod: Any | None) -> dict[str, Any]:
         "modality": None,
         "unreadable": False,
         "not_dicom": False,
+        "skip_reason": None,
+        "force_read_attempted": False,
     }
     try:
         with path.open("rb") as f:
@@ -198,18 +214,17 @@ def inspect_file(path: Path, pydicom_mod: Any | None) -> dict[str, Any]:
     out["part10"] = part10
 
     if pydicom_mod is None:
-        # Without pydicom we can only assert Part 10 marker presence.
         if not part10:
             out["not_dicom"] = True
         return out
 
-    if _should_skip_force_read(path, part10):
-        if not part10:
-            out["not_dicom"] = True
+    skip = _policy_skip_reason(path, part10)
+    if skip is not None:
+        out["skip_reason"] = skip
         return out
 
+    out["force_read_attempted"] = True
     try:
-        # stop_before_pixels — avoid pixel data.
         ds = pydicom_mod.dcmread(
             str(path),
             force=True,
@@ -222,7 +237,6 @@ def inspect_file(path: Path, pydicom_mod: Any | None) -> dict[str, Any]:
             out["not_dicom"] = True
         return out
 
-    # Require minimal DICOM dataset evidence
     sop = getattr(ds, "SOPClassUID", None)
     modality = getattr(ds, "Modality", None)
     if sop is None and modality is None and not part10:
@@ -235,52 +249,101 @@ def inspect_file(path: Path, pydicom_mod: Any | None) -> dict[str, Any]:
     return out
 
 
-def iter_files(roots: Iterable[Path]) -> tuple[list[Path], int]:
+def iter_files(
+    roots: list[Path],
+    labels: list[str],
+) -> tuple[list[Path], int, list[str], int, dict[str, int]]:
+    """Walk roots. Returns files, skipped_dir_hits, missing_labels, n_trav_err, err_kinds."""
     files: list[Path] = []
     skipped_dir_hits = 0
-    for root in roots:
+    missing_labels: list[str] = []
+    n_trav_err = 0
+    err_kinds: Counter[str] = Counter()
+
+    for root, label in zip(roots, labels):
         if not root.exists():
+            missing_labels.append(label)
             continue
         if root.is_file():
             files.append(root)
             continue
-        for dirpath, dirnames, filenames in __import__("os").walk(root):
-            # prune in-place
-            before = len(dirnames)
-            dirnames[:] = [d for d in dirnames if d not in SKIP_DIR_NAMES]
-            skipped_dir_hits += before - len(dirnames)
-            base = Path(dirpath)
-            for name in filenames:
-                files.append(base / name)
-    return files, skipped_dir_hits
+        def _onerror(err: OSError) -> None:
+            nonlocal n_trav_err
+            n_trav_err += 1
+            err_kinds[type(err).__name__] += 1
+
+        try:
+            for dirpath, dirnames, filenames in os.walk(root, onerror=_onerror):
+                before = len(dirnames)
+                dirnames[:] = [d for d in dirnames if d not in SKIP_DIR_NAMES]
+                skipped_dir_hits += before - len(dirnames)
+                base = Path(dirpath)
+                for name in filenames:
+                    files.append(base / name)
+        except OSError as e:
+            n_trav_err += 1
+            err_kinds[type(e).__name__] += 1
+
+    return files, skipped_dir_hits, missing_labels, n_trav_err, dict(err_kinds)
 
 
 def scan_dicom_inventory(
     roots: list[Path],
     root_labels: list[str] | None = None,
 ) -> DicomInventoryResult:
-    labels = root_labels or [f"root_{i}" for i in range(len(roots))]
-    result = DicomInventoryResult(scan_root_labels=list(labels))
+    if root_labels is None:
+        labels = [f"root_{i}" for i in range(len(roots))]
+    else:
+        labels = list(root_labels)
+    if len(labels) != len(roots):
+        raise ValueError("root_labels length must match roots length")
+
+    result = DicomInventoryResult(scan_root_labels=labels)
+    result.n_roots_requested = len(roots)
+
     pydicom_mod = _try_import_pydicom()
     result.pydicom_available = pydicom_mod is not None
     if not result.pydicom_available:
-        result.incomplete_reason = (
+        result.notes.append(
             "pydicom is not installed; Part 10 marker detection can run, but "
-            "force-read classification of non-Part-10 datasets and SOP-class "
-            "validation cannot be completed."
+            "force-read classification cannot be completed."
         )
-        result.notes.append(result.incomplete_reason)
 
-    files, skipped = iter_files(roots)
+    files, skipped, missing, n_trav, err_kinds = iter_files(roots, labels)
     result.n_skipped_dirs_encountered = skipped
+    result.missing_root_labels = missing
+    result.n_roots_missing = len(missing)
+    result.n_roots_present = result.n_roots_requested - result.n_roots_missing
+    result.n_traversal_errors = n_trav
+    result.traversal_error_kinds = err_kinds
+
+    if missing:
+        result.notes.append(
+            f"{len(missing)} requested scan root(s) were missing "
+            f"(labels only): {', '.join(missing)}"
+        )
+    if n_trav:
+        result.notes.append(
+            f"{n_trav} traversal error(s) occurred; kinds recorded without paths."
+        )
+
     class_counts: Counter[str] = Counter()
     modality_counts: Counter[str] = Counter()
 
     for path in files:
         result.n_files_examined += 1
         info = inspect_file(path, pydicom_mod)
+        if info["force_read_attempted"]:
+            result.force_read_attempted = True
+            result.n_force_reads_attempted += 1
         if info["unreadable"]:
             result.n_unreadable_files += 1
+            continue
+        if info["skip_reason"] == "extension_policy":
+            result.n_skipped_by_extension_policy += 1
+            continue
+        if info["skip_reason"] == "size_policy":
+            result.n_skipped_by_size_policy += 1
             continue
         if info["part10"]:
             result.n_part10_dicom += 1
@@ -291,11 +354,9 @@ def scan_dicom_inventory(
                 class_counts[info["class"]] += 1
             if info["modality"]:
                 modality_counts[str(info["modality"])] += 1
-            result.force_read_attempted = True
         elif info["not_dicom"]:
             result.n_unrecognized_or_not_dicom += 1
         elif info["part10"] and pydicom_mod is None:
-            # Counted as Part 10 but not classified
             class_counts["Part10_unclassified"] += 1
         else:
             result.n_unrecognized_or_not_dicom += 1
@@ -303,16 +364,29 @@ def scan_dicom_inventory(
     result.counts_by_class = dict(class_counts)
     result.counts_by_modality = dict(modality_counts)
 
-    if result.pydicom_available:
-        result.scan_completed_successfully = True
-        result.force_read_attempted = True
-    else:
+    # Completion requires: all roots present, no traversal errors, and either
+    # (a) pydicom available for full classification, or (b) marker-only with
+    # explicit incomplete_reason (never marked successful).
+    incomplete: list[str] = []
+    if result.n_roots_missing:
+        incomplete.append("one_or_more_scan_roots_missing")
+    if result.n_traversal_errors:
+        incomplete.append("traversal_errors_occurred")
+    if not result.pydicom_available:
+        incomplete.append("pydicom_unavailable")
+
+    if incomplete:
         result.scan_completed_successfully = False
-        # Partial marker-only scan may still have examined files
-        result.notes.append(
-            "Marker-only scan results must not be reported as a complete "
-            "extension-independent DICOM inventory."
-        )
+        result.incomplete_reason = ";".join(incomplete)
+        if not result.pydicom_available:
+            result.notes.append(
+                "Marker-only results must not be reported as a complete "
+                "extension-independent DICOM inventory."
+            )
+    else:
+        result.scan_completed_successfully = True
+        result.incomplete_reason = None
+
     return result
 
 
@@ -351,7 +425,7 @@ def main(argv: list[str] | None = None) -> int:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)
         args.json_out.write_text(text + "\n", encoding="utf-8")
     print(text)
-    return 0 if result.scan_completed_successfully or result.n_files_examined >= 0 else 1
+    return 0 if result.scan_completed_successfully else 1
 
 
 if __name__ == "__main__":

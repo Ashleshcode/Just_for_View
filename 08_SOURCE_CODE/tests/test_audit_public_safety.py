@@ -56,6 +56,7 @@ def test_safety_passes_clean_tree(tmp_path: Path):
     assert proc.returncode == 0, proc.stdout + proc.stderr
     report = json.loads((tmp_path / "09_ARCHIVE_INDEX" / "SAFETY_AUDIT_REPORT.json").read_text())
     assert report["passed"] is True
+    assert report.get("audit_finished") is True
 
 
 def test_safety_fails_on_anon_id_column(tmp_path: Path):
@@ -77,7 +78,6 @@ def test_safety_fails_on_anon_id_column(tmp_path: Path):
 def test_safety_fails_closed_on_hash_mismatch(tmp_path: Path):
     (tmp_path / "README.md").write_text("# T\n", encoding="utf-8")
     _write_manifest(tmp_path, [tmp_path / "README.md"])
-    # corrupt manifest hash
     man = tmp_path / "09_ARCHIVE_INDEX" / "FILE_MANIFEST.csv"
     rows = list(csv.DictReader(man.open(encoding="utf-8")))
     rows[0]["sha256"] = "0" * 64
@@ -94,3 +94,22 @@ def test_safety_fails_closed_on_hash_mismatch(tmp_path: Path):
         text=True,
     )
     assert proc.returncode != 0
+
+
+def test_safety_flags_arbitrary_windows_staging_path(tmp_path: Path):
+    """Catch arbitrary Windows drive paths, not only a few hardcoded worktree names."""
+    sample = "D:" + "/" + "mri_sct_public_review_staging"
+    (tmp_path / "README.md").write_text(
+        "# note\n\nClone path example: " + sample + "\n",
+        encoding="utf-8",
+    )
+    _write_manifest(tmp_path, [tmp_path / "README.md"])
+    proc = subprocess.run(
+        [sys.executable, str(AUDIT), str(tmp_path)],
+        capture_output=True,
+        text=True,
+    )
+    assert proc.returncode != 0
+    report = json.loads((tmp_path / "09_ARCHIVE_INDEX" / "SAFETY_AUDIT_REPORT.json").read_text())
+    assert report["passed"] is False
+    assert any("ABS_PATH" in f for f in report["fails"])

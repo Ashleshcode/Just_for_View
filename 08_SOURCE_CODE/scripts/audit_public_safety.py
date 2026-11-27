@@ -33,10 +33,9 @@ SECRET_RE = re.compile(
     r"BEGIN (RSA |OPENSSH )?PRIVATE KEY|"
     r"api[_-]?key\s*=\s*['\"][^'\"]+)"
 )
-# Local research worktree roots / user home paths (not platform strings like Windows-10-...)
-ABS_PATH_RE = re.compile(
-    r"(?i)(?:D:[\\/]+3rd_sem_EL(?:_[A-Za-z0-9]+)?|C:[\\/]+Users[\\/]+[A-Za-z0-9._-]+)"
-)
+# Any Windows drive-letter absolute path (drive letter + slash + path chars).
+# Avoids requiring a hardcoded directory allowlist of known worktree names.
+ABS_WIN_PATH_RE = re.compile(r"(?i)\b[A-Z]:(?:\\|/)[^\s\"'`\]]+")
 
 
 def sha256_file(p: Path) -> str:
@@ -60,6 +59,7 @@ def main(argv: list[str] | None = None) -> int:
         and not skip_dirs.intersection(p.parts)
         and not p.name.startswith("_")
     ]
+    audit_finished = False
     try:
         for p in files:
             rel = p.relative_to(root).as_posix()
@@ -77,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
                     fails.append(f"CASE_ID_PATTERN:{rel}")
                 if SECRET_RE.search(text):
                     fails.append(f"SECRET:{rel}")
-                if ABS_PATH_RE.search(text):
+                if ABS_WIN_PATH_RE.search(text):
                     fails.append(f"ABS_PATH:{rel}")
 
         man = root / "09_ARCHIVE_INDEX" / "FILE_MANIFEST.csv"
@@ -108,11 +108,16 @@ def main(argv: list[str] | None = None) -> int:
                 target = root / m.group(1)
                 if not target.exists():
                     fails.append(f"BROKEN_LINK:{m.group(1)}")
+        audit_finished = True
     except Exception as e:  # fail closed
         fails.append(f"AUDIT_CRASH:{type(e).__name__}:{e}")
+        audit_finished = False
 
+    # Pass status is claimed only after the audit body finishes without crash.
+    passed = audit_finished and len(fails) == 0
     report = {
-        "passed": len(fails) == 0,
+        "passed": passed,
+        "audit_finished": audit_finished,
         "n_files_scanned": len(files),
         "n_fails": len(fails),
         "fails": fails,
@@ -121,10 +126,10 @@ def main(argv: list[str] | None = None) -> int:
     }
     out = root / "09_ARCHIVE_INDEX" / "SAFETY_AUDIT_REPORT.json"
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"passed": report["passed"], "n_fails": len(fails), "n_files": len(files)}))
+    print(json.dumps({"passed": passed, "n_fails": len(fails), "n_files": len(files)}))
     for item in fails[:80]:
         print("FAIL", item)
-    return 0 if report["passed"] else 2
+    return 0 if passed else 2
 
 
 if __name__ == "__main__":

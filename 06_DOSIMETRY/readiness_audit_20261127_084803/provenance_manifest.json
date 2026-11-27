@@ -24,8 +24,11 @@
     "readiness": "C",
     "remediation_20261127": {
       "case_level_tables_replaced_with_aggregates": true,
-      "extension_independent_dicom_scan": "NOT_COMPLETED_pydicom_missing",
-      "prior_n_dcm_extension_only": 0
+      "extension_independent_dicom_scan": "COMPLETED_labelled_roots",
+      "prior_inventory_n_dcm_extension": 0,
+      "scan_n_files_examined": 19825,
+      "scan_n_part10": 0,
+      "scan_n_non_part10_valid": 0
     },
     "prior_inventory_n_dcm_extension": 0
   },

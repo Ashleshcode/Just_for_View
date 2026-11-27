@@ -1,8 +1,9 @@
 {
   "prior_inventory_n_files_with_dcm_extension": 0,
   "extension_independent_scan_status": "COMPLETED",
-  "pydicom_available_at_remediation": true,
+  "pydicom_available": true,
   "scanner_script": "08_SOURCE_CODE/scripts/audit_dicom_inventory.py",
+  "scan_result_of_record": "dicom_extension_independent_scan.json",
   "scan_root_labels": [
     "<W1>/data",
     "<W1>/outputs",
@@ -15,8 +16,8 @@
   "n_files_examined": 19825,
   "n_part10_dicom": 0,
   "n_non_part10_valid_dataset": 0,
-  "counts_by_class": {},
   "n_unreadable_files": 0,
+  "counts_by_class": {},
   "scan_completed_successfully": true,
   "scan_wall_seconds": 19.43,
   "skipped_dir_policy_includes": [
@@ -24,12 +25,13 @@
     "checkpoints",
     "native_volume_cache",
     ".venv",
-    "node_modules"
+    "node_modules",
+    "3D Slicer 5.12.4"
   ],
   "true_rtstruct_verified": 0,
   "true_rtplan_verified": 0,
   "true_rtdose_verified": 0,
   "true_dicom_reg_verified": 0,
   "name_regex_false_positives": 487,
-  "interpretation": "Zero files with the .dcm extension were recorded by the previous inventory. An extension-independent DICOM signature/header scan of the labelled research/clinical-data roots completed successfully and found 0 Part-10 DICOM files and 0 valid non-Part-10 DICOM datasets (aggregate counts only; no PHI/paths published)."
+  "interpretation": "Zero files with the .dcm extension were recorded by the previous inventory. An extension-independent DICOM signature/header scan of the labelled roots completed successfully (pydicom available): 19825 files examined; 0 Part-10 DICOM; 0 valid non-Part-10 DICOM datasets; 0 unreadable files. This does not prove absence of DICOM outside those labelled roots and eligible candidates (see dicom_extension_independent_scan.json scope_and_limitations)."
 }

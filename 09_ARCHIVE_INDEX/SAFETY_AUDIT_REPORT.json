@@ -1,5 +1,6 @@
 {
   "passed": true,
+  "audit_finished": true,
   "n_files_scanned": 541,
   "n_fails": 0,
   "fails": [],

@@ -13,7 +13,7 @@
 | Monaco (Elekta) | NOT FOUND | NOT FOUND | NOT AVAILABLE |
 | Pinnacle / TomoTherapy / other commercial TPS | NOT FOUND | NOT FOUND | NOT AVAILABLE |
 
-Search: `C:\Program Files`, `C:\Program Files (x86)`, `D:\` top-level product folders; `Get-Command` for RayStation/eclipse/monaco.
+Search: host Program Files directories and top-level product folders on the audit machine; `Get-Command` for RayStation/eclipse/monaco (absolute drive paths omitted from this public report).
 
 ## Research dose tooling in repo
 

@@ -10,5 +10,5 @@
 8. **No patient-specific dosimetric validation completed** in audited environment.
 9. Outline masks ≠ RTSTRUCT/PTV/OAR.
 10. Official SynthRAD evaluator parity not claimed for all metrics.
-11. Prior dosimetry inventory counted `.dcm` extensions; a complete extension-independent DICOM signature/header scan was completed at remediation time on labelled roots (0 DICOM datasets; see dosimetry scan JSON).
+11. Prior dosimetry inventory counted .dcm extensions; an extension-independent labelled-root scan recorded 19825 files examined with 0 Part-10 / 0 valid non-Part-10 DICOM (see dosimetry scan JSON). That result is scope-limited and does not prove absence of DICOM outside labelled roots / skipped trees.
 

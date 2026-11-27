@@ -24,16 +24,16 @@ Image-domain CT and validation sCT volumes exist for research comparison, but **
 |------|--------------|--------------|
 | 1. Reference CT images | **PASS** (research MHA) | 134/134 train+val `ct.mha`; sealed test n=22 **not accessed** |
 | 2. V1 sCT images | **PARTIAL** | n=24 validation `*_sct.mha` with provenance SHA = frozen V1; train sCT absent; `val_best_mae_epoch70` is epoch-labelled differently — not treated as certified V1 |
-| 3. DICOM RTSTRUCT | **NOT AVAILABLE** (verified structures absent) | Zero `.dcm` files recorded previously; extension-independent DICOM signature/header scan **not yet completed**. `mask.mha` is outline only (**not** RTSTRUCT). |
-| 4. DICOM RTPLAN | **NOT AVAILABLE** | Zero `.dcm` previously; signature/header scan not yet completed. |
-| 5. DICOM RTDOSE | **NOT AVAILABLE** | Zero `.dcm` previously; signature/header scan not yet completed; `DoseEvaluator` NotImplemented. |
+| 3. DICOM RTSTRUCT | **NOT AVAILABLE** | Prior inventory: 0 .dcm. Extension-independent labelled-root scan completed (19825 files; 0 Part-10; 0 non-Part-10 valid; 0 unreadable; pydicom available). mask.mha is outline only (**not** RTSTRUCT). Scope-limited — see dicom_extension_independent_scan.json. |
+| 4. DICOM RTPLAN | **NOT AVAILABLE** | Prior inventory: 0 .dcm. Labelled-root signature/header scan completed: 0 DICOM datasets verified (scope-limited). |
+| 5. DICOM RTDOSE | **NOT AVAILABLE** | Prior inventory: 0 .dcm. Labelled-root scan completed: 0 DICOM datasets; DoseEvaluator NotImplemented. |
 | 6. Spatial registration objects | **PARTIAL** | No DICOM REG; val-24 MHA geometry QC exists (`PASS_GEOMETRY` 24/24; does not certify full registration) |
 | 7. PTV / OAR contours | **NOT AVAILABLE** | No RT structure sets |
 | 8. Existing dose-calculation results | **NOT AVAILABLE** | No RTDOSE / DVH / gamma results; stubs only |
 
 DICOM PHI: **not published**. Inventory tables are **cohort-level aggregates only** (no case-level IDs).
 
-DICOM scan caveat: Zero files with the `.dcm` extension were recorded by the previous inventory. An extension-independent DICOM signature/header scan has not yet been completed.
+DICOM scan (result of record): Zero files with the .dcm extension were recorded by the previous inventory. An extension-independent signature/header scan of the labelled roots completed successfully with pydicom available: **19825** files examined; **0** Part-10 DICOM; **0** valid non-Part-10 DICOM datasets; **0** unreadable files. This does **not** prove that no DICOM exists outside those labelled roots, skipped directory names (including raw SynthRAD2025), or non-candidate file classes. See dicom_extension_independent_scan.json.
 
 Supporting files: `data_inventory.csv` (aggregate), `anonymised_case_availability.csv` (aggregate), `dicom_rt_inventory.csv`, `sct_prediction_inventory.json`.
 

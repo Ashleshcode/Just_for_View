@@ -503,7 +503,7 @@ def test_runner_accepts_oof_and_final_and_rejects_bad(workdir):
         dict(ok, seed=402),
         dict(ok, observed_v1_sha="0" * 64),
         dict(ok, config=dict(cfg, cohort="val"), frozen_config=dict(cfg, cohort="val")),
-        dict(ok, config=dict(cfg, split_path=r"D:\x\data\splits\test.txt")),
+        dict(ok, config=dict(cfg, split_path=r"/fake_root/data/splits/test.txt")),
         dict(ok, config=dict(cfg, lr=2e-4)),
         dict(ok, run_dir=workdir),
         dict(ok, run_dir=workdir / "holdout_run"),
@@ -511,7 +511,7 @@ def test_runner_accepts_oof_and_final_and_rejects_bad(workdir):
     for kw in bad:
         with pytest.raises(BoneCoreSafetyError):
             validate_run_request(**kw)
-    for p in (r"D:\a\internal_test_protocol\x", r"D:\a\1HND001\ct.mha", r"D:\a\test\b", r"D:\a\centre_d\b"):
+    for p in (r"/fake_root/a/internal_test_protocol/x", r"/fake_root/a/REDACTED_CASE/ct.mha", r"/fake_root/a/test/b", r"/fake_root/a/centre_d/b"):
         with pytest.raises(BoneCoreSafetyError):
             assert_path_allowed(p)
     assert_path_allowed(r"<W1>\data\processed\REDACTED_CASE_ID\slice_0001.npz")

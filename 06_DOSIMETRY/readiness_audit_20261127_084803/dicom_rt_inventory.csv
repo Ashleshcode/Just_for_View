@@ -1,7 +1,7 @@
-artefact_class,n_files_extension_dcm,n_verified_extension_independent,availability,notes
-DICOM_RTSTRUCT,0,0,NOT AVAILABLE,"mask.mha is outline label, not RTSTRUCT."
-DICOM_RTPLAN,0,0,NOT AVAILABLE,No RTPLAN datasets verified in labelled roots.
-DICOM_RTDOSE,0,0,NOT AVAILABLE,No RTDOSE datasets verified; DoseEvaluator NotImplemented.
-DICOM_REG,0,0,NOT AVAILABLE,No Spatial Registration SOP verified; val-24 MHA geometry QC only.
-DICOM_OTHER,0,0,NOT AVAILABLE,Extension-independent scan found 0 DICOM datasets in labelled roots.
+﻿artefact_class,n_files_extension_dcm,n_verified_extension_independent,availability,notes
+DICOM_RTSTRUCT,0,0,NOT AVAILABLE,"Labelled-root extension-independent scan: 0 DICOM datasets. mask.mha is outline label, not RTSTRUCT. Does not prove absence outside labelled roots."
+DICOM_RTPLAN,0,0,NOT AVAILABLE,Labelled-root extension-independent scan: 0 DICOM datasets verified.
+DICOM_RTDOSE,0,0,NOT AVAILABLE,Labelled-root extension-independent scan: 0 DICOM datasets; DoseEvaluator NotImplemented.
+DICOM_REG,0,0,NOT AVAILABLE,Labelled-root scan: 0 Spatial Registration SOP; val-24 MHA geometry QC only.
+DICOM_OTHER,0,0,NOT AVAILABLE,"Recorded scan: 19825 files examined; 0 Part-10; 0 valid non-Part-10; 0 unreadable; pydicom available; completed successfully within labelled roots."
 NAME_REGEX_FALSE_POSITIVES,n/a,n/a,N/A,487 filename substring hits in code/docs from prior audit; not DICOM objects.

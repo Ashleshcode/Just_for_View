@@ -1,4 +1,5 @@
 {
+  "result_of_record": true,
   "scan_root_labels": [
     "<W1>/data",
     "<W1>/outputs",
@@ -9,6 +10,17 @@
     "<W5>/docs"
   ],
   "n_files_examined": 19825,
+  "n_part10_dicom": 0,
+  "n_non_part10_valid_dataset": 0,
+  "n_unreadable_files": 0,
+  "pydicom_available": true,
+  "force_read_attempted": true,
+  "scan_completed_successfully": true,
+  "incomplete_reason": null,
+  "n_unrecognized_or_not_dicom": 19825,
+  "counts_by_class": {},
+  "counts_by_modality": {},
+  "scan_wall_seconds": 19.43,
   "n_skipped_dir_names_policy": [
     ".git",
     ".pytest_cache",
@@ -24,16 +36,10 @@
     "site-packages",
     "venv"
   ],
-  "n_unreadable_files": 0,
-  "n_part10_dicom": 0,
-  "n_non_part10_valid_dataset": 0,
-  "n_unrecognized_or_not_dicom": 19825,
-  "counts_by_class": {},
-  "counts_by_modality": {},
-  "pydicom_available": true,
-  "force_read_attempted": true,
-  "scan_completed_successfully": true,
-  "incomplete_reason": null,
-  "notes": [],
-  "scan_wall_seconds": 19.43
+  "scope_and_limitations": {
+    "statement": "This result applies only to the labelled scan roots above, after applying the listed directory-skip policy and the scanner's extension/size candidate filters. It does not prove that no DICOM objects exist elsewhere on the machine, under skipped directory names (including the raw SynthRAD2025 tree), or among file classes excluded from force-read.",
+    "prior_extension_dcm_inventory": "Zero files with the .dcm extension were recorded by the earlier inventory step.",
+    "accounting_note": "Under the scanner revision used for this recorded run, files skipped by extension/size policy were included in n_files_examined and contributed to n_unrecognized_or_not_dicom rather than separate skip counters. Later scanner revisions count extension/size skips separately; this JSON preserves the recorded numeric result of record."
+  },
+  "notes": []
 }
