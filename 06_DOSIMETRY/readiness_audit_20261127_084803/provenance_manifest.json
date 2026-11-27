@@ -21,8 +21,13 @@
     "n_v1_val_sct_mha": 24,
     "n_bcr_v1_sct_mha": 24,
     "val_best_mae_epoch70_n": 24,
-    "n_dcm": 0,
-    "readiness": "C"
+    "readiness": "C",
+    "remediation_20261127": {
+      "case_level_tables_replaced_with_aggregates": true,
+      "extension_independent_dicom_scan": "NOT_COMPLETED_pydicom_missing",
+      "prior_n_dcm_extension_only": 0
+    },
+    "prior_inventory_n_dcm_extension": 0
   },
   "artefacts": [
     {

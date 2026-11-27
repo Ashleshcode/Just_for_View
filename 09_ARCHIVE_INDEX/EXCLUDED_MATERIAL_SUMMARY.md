@@ -34,3 +34,9 @@ Total exclusion records: 14
 - `W5:src/synthrad_sct.egg-info/PKG-INFO` — extension_not_in_allowlist (policy)
 - `W5:configs/local.yaml.example` — extension_not_in_allowlist (policy)
 - `W5:configs/experiments/.gitkeep` — dotfile (privacy)
+
+## Remediation 2026-11-27
+
+- Removed case-level `anon_id` rows from public dosimetry inventories (replaced with cohort aggregates).
+- Per-case audit tables remain only in original local research worktrees (not re-copied here).
+

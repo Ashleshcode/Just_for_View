@@ -1,8 +1,8 @@
 {
-  "n_files": 541,
+  "passed": true,
+  "n_files_scanned": 541,
   "n_fails": 0,
-  "n_warns": 0,
   "fails": [],
   "warns": [],
-  "passed": true
+  "fail_closed": true
 }

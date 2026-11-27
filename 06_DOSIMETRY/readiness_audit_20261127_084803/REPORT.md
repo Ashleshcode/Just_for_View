@@ -24,16 +24,18 @@ Image-domain CT and validation sCT volumes exist for research comparison, but **
 |------|--------------|--------------|
 | 1. Reference CT images | **PASS** (research MHA) | 134/134 train+val `ct.mha`; sealed test n=22 **not accessed** |
 | 2. V1 sCT images | **PARTIAL** | n=24 validation `*_sct.mha` with provenance SHA = frozen V1; train sCT absent; `val_best_mae_epoch70` is epoch-labelled differently — not treated as certified V1 |
-| 3. DICOM RTSTRUCT | **NOT AVAILABLE** | 0 `.dcm`; `mask.mha` is outline only (**not** RTSTRUCT) |
-| 4. DICOM RTPLAN | **NOT AVAILABLE** | 0 |
-| 5. DICOM RTDOSE | **NOT AVAILABLE** | 0; `DoseEvaluator` NotImplemented |
+| 3. DICOM RTSTRUCT | **NOT AVAILABLE** (verified structures absent) | Zero `.dcm` files recorded previously; extension-independent DICOM signature/header scan **not yet completed**. `mask.mha` is outline only (**not** RTSTRUCT). |
+| 4. DICOM RTPLAN | **NOT AVAILABLE** | Zero `.dcm` previously; signature/header scan not yet completed. |
+| 5. DICOM RTDOSE | **NOT AVAILABLE** | Zero `.dcm` previously; signature/header scan not yet completed; `DoseEvaluator` NotImplemented. |
 | 6. Spatial registration objects | **PARTIAL** | No DICOM REG; val-24 MHA geometry QC exists (`PASS_GEOMETRY` 24/24; does not certify full registration) |
 | 7. PTV / OAR contours | **NOT AVAILABLE** | No RT structure sets |
 | 8. Existing dose-calculation results | **NOT AVAILABLE** | No RTDOSE / DVH / gamma results; stubs only |
 
-DICOM PHI: **suppressed** (no DICOM present; case table uses hashed `anon_id` only).
+DICOM PHI: **not published**. Inventory tables are **cohort-level aggregates only** (no case-level IDs).
 
-Supporting files: `data_inventory.csv`, `dicom_rt_inventory.csv`, `sct_prediction_inventory.json`.
+DICOM scan caveat: Zero files with the `.dcm` extension were recorded by the previous inventory. An extension-independent DICOM signature/header scan has not yet been completed.
+
+Supporting files: `data_inventory.csv` (aggregate), `anonymised_case_availability.csv` (aggregate), `dicom_rt_inventory.csv`, `sct_prediction_inventory.json`.
 
 ---
 
@@ -76,10 +78,10 @@ See `geometry_readiness.md`.
 | CT-ED calibration | **NOT AVAILABLE** |
 | Matched CT+sCT+plan+structures for dose | **BLOCKED** |
 
-### Anonymised matched-case table
+### Matched-case availability (cohort aggregate)
 
-`anonymised_case_availability.csv` — **134** inventorable train+val rows.  
-**Matched for CT vs sCT dose:** **0 / 134** (all blocked by missing RT + TPS).
+`anonymised_case_availability.csv` — cohort-level counts by split×centre (no case IDs).  
+**Matched for CT vs sCT dose:** **0 / 134** (blocked by missing RT + TPS).
 
 ### Overall
 

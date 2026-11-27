@@ -20,3 +20,7 @@ __pycache__/
 _build_public_archive.py
 _safety_audit.py
 _push_log.txt
+.venv_audit_site/
+_remediate_archive.py
+_remediation_state.json
+

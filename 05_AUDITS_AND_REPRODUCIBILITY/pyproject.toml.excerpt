@@ -1,0 +1,40 @@
+# Trimmed excerpt from the original research packaging (not a lockfile).
+# Verified dependency *ranges* only. Exact pins used in experiments are documented in
+# ENVIRONMENT_AND_REPRODUCIBILITY.md (Python 3.11.7, torch 2.6.0+cu124, etc.).
+# This public archive does not claim end-to-end reproducibility without SynthRAD data
+# and local checkpoint binaries.
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synthrad-sct"
+version = "0.2.0"
+description = "Research prototype for interpretable MRI-to-sCT translation (SynthRAD2025 Task1 HN)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "PyYAML>=6.0",
+  "OmegaConf>=2.3",
+  "SimpleITK>=2.3",
+  "nibabel>=5.1",
+  "scikit-image>=0.22",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  "tensorboard>=2.15",
+  "torchmetrics>=1.3",
+  "tqdm>=4.66",
+  "torch>=2.3",
+  "torchvision>=0.18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "black>=24", "pre-commit>=3.6"]
+monai = ["monai>=1.3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

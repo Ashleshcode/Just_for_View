@@ -3,7 +3,7 @@
 **Generated:** 2026-11-27T05:33:36Z  
 **Purpose:** Allow an external research reviewer to inspect methodology, experiment history, aggregate results, implementation, audits, and manuscript-supporting material for IEEE-oriented writing.
 
-This repository is **public**. It deliberately **excludes** raw medical images, model checkpoints, patient-level metric tables, secrets, and challenge raw data.
+This repository is **public**. It deliberately **excludes** raw medical images, model checkpoints, patient-level metric tables, case-level inventory identifiers, secrets, and challenge raw data. Dosimetry availability tables are **cohort aggregates only**.
 
 ## Start here
 

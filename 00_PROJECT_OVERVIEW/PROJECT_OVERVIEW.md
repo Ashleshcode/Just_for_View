@@ -24,6 +24,7 @@ MRI provides excellent soft-tissue contrast for head-and-neck radiotherapy delin
 | Experiment chronology including **negative** results | A claim of clinical readiness |
 | Dosimetry **readiness** documentation (class C — not ready) | Completed dose/DVH/gamma results |
 | Sanitised public mirror for external review | Redistribution of challenge raw data |
+| Cohort-aggregate dosimetry inventories | Case-level anon_id / linkage tables |
 
 ## Navigation
 
