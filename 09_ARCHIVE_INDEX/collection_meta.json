@@ -1,0 +1,18 @@
+{
+  "generated_utc": "2026-11-27T05:33:36Z",
+  "v1_sha256": "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+  "n_manifest_files": 538,
+  "n_exclusions": 14,
+  "staging": "mri_sct_public_review_staging",
+  "source_worktrees": [
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5"
+  ],
+  "dosimetry_class": "C_NOT_READY",
+  "patient_level_csvs_excluded": true,
+  "checkpoints_excluded": true,
+  "raw_images_excluded": true
+}

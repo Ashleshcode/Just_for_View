@@ -1,0 +1,85 @@
+{
+  "generated_utc": "2026-11-24T17:14:41.345017+00:00",
+  "starting_head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b",
+  "ending_head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b",
+  "branch": "experiment/native-fov-patch-unet-2026-11-21",
+  "verdict": "CODE_COMPLETE_TRAINING_NOT_AUTHORISED",
+  "synthetic_tests_passed": 42,
+  "historical_loss_tests_passed": 24,
+  "training_performed": false,
+  "inference_performed": false,
+  "validation_evaluation_performed": false,
+  "test_evaluation_performed": false,
+  "patient_arrays_accessed": false,
+  "caches_accessed": false,
+  "checkpoint_accessed": false,
+  "cuda_initialised": false,
+  "OPTION_B_TRAINING_AUTHORISED_set": false,
+  "staged": false,
+  "commit_created": false,
+  "push_performed": false,
+  "file_sha256": {
+    "src/synthrad_sct/training/option_b_training_loop.py": "877c47ca2c3f2fbe6f8ccb3049ed08957262cc9798357cd08e35641a1f4f7ddf",
+    "scripts/train_occupancy_intensity_pilot.py": "6110b8f5fb92abc7817c222b80449e86fc33a029deb6a706ef064674d36c7ef1",
+    "tests/occupancy_intensity_pilot/test_option_b_g3_training_loop.py": "79da02546d888109698e1e098f5ff6496ed89318c1c8dfaf179e45023b56f2c6",
+    "docs/OPTION_B_G3_TRAINING_LOOP.md": "bd752514b2d76f530cd610b384e046fc4dcc747d3232d36d6dcd0650a98f686c"
+  },
+  "ending_status": [
+    " M docs/NATIVE_PATCH_FULL_TRAINING_REPORT.md",
+    "?? configs/occupancy_intensity_pilot/",
+    "?? docs/OPTION_B_G0_PROTOCOL_DECISIONS.md",
+    "?? docs/OPTION_B_G3_TRAINING_LOOP.md",
+    "?? outputs/reports/_freeze_package_extract_20261122/",
+    "?? outputs/reports/bone_calibration_registration_audit_20261124/",
+    "?? outputs/reports/bone_decomposition_common_detection_audit_20261124/",
+    "?? outputs/reports/bone_loss_gradient_audit_20261124/",
+    "?? outputs/reports/bone_occupancy_intensity_coefficient_freeze_option_b_20261124/",
+    "?? outputs/reports/bone_occupancy_intensity_experiment_design_20261124/",
+    "?? outputs/reports/bone_occupancy_intensity_implementation_preflight_20261124/",
+    "?? outputs/reports/bone_occupancy_intensity_protocol_refinement_20261124/",
+    "?? outputs/reports/bone_prediction_distribution_audit_20261124/",
+    "?? outputs/reports/coefficient_scaling_consistency_audit_20261124/",
+    "?? outputs/reports/dense_aux_three_model_protocol_a_20261122/",
+    "?? outputs/reports/internal_test_protocol_a_20261124/",
+    "?? outputs/reports/native_patch_bone_fidelity_diagnostics_20261122/",
+    "?? outputs/reports/native_patch_dense_aux_training_20261122/",
+    "?? outputs/reports/native_patch_slice_edge_fidelity_20261122/",
+    "?? outputs/reports/native_patch_vs_v1_protocol_a_20261122/",
+    "?? outputs/reports/option_b_g3_training_loop_coding_audit_20261124/",
+    "?? outputs/reports/option_b_implementation_coding_audit_20261124/",
+    "?? outputs/reports/posthoc_reconstruction_error_3d_audit_20261124/",
+    "?? outputs/reports/research_freeze_sensitivity_audit_20261122/",
+    "?? scripts/train_occupancy_intensity_pilot.py",
+    "?? src/synthrad_sct/evaluation/g4_warning.py",
+    "?? src/synthrad_sct/evaluation/pilot_decision_harness.py",
+    "?? src/synthrad_sct/losses/option_b_losses.py",
+    "?? src/synthrad_sct/models/occupancy_head.py",
+    "?? src/synthrad_sct/models/unet_with_occupancy.py",
+    "?? src/synthrad_sct/training/occupancy_intensity_pilot.py",
+    "?? src/synthrad_sct/training/option_b_training_loop.py",
+    "?? tests/occupancy_intensity_pilot/"
+  ],
+  "artifacts": {
+    "implementation_trace.md": {
+      "sha256": "859957e6d6896ff500ab04dcd56aed826af56120a56c6c1fd844c22852a81594",
+      "bytes": 1626
+    },
+    "REPORT.md": {
+      "sha256": "9358ddaa17eb8943a985c7c385465cc11f43f80ff986cf74f1f2a0475b03d54e",
+      "bytes": 2014
+    },
+    "run_readiness_checklist.md": {
+      "sha256": "c8a9e1e0cdcc211f56d220daf15856de7391db361de1aa835575326f0a8ea9d1",
+      "bytes": 990
+    },
+    "synthetic_test_results.txt": {
+      "sha256": "3dd3dc842d6a9a46bd961bbb236ae1ca6a1600873e4015799d8c233cba523f12",
+      "bytes": 1346
+    },
+    "unresolved_items.md": {
+      "sha256": "32fca81bbaa6bb746c6be544a2bf86822ad8e3770f1d7c118bd7b98b930e48b0",
+      "bytes": 598
+    }
+  },
+  "disk_free_bytes": 38693806080
+}

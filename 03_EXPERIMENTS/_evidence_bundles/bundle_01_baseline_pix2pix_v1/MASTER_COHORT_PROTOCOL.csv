@@ -1,0 +1,3 @@
+protocol_id,source_root,evidence_path,dataset,centers_allowed,center_excluded,n_train,train_A,train_C,n_val,val_A,val_C,n_test,test_A,test_C,split_seed,notes,evidence_quality
+frozen_split_seed42,<W1>,data/splits/split_seed42.json + data/manifests/full_manifest.csv,SynthRAD2025 Task1 HN,"A,C",D,110,64,46,24,14,10,22,13,9,42,Verified from split+manifest; test IDs counted only for this archive (no arrays packaged),directly measured
+tissue_bins_protocol_a,<W5>,src/synthrad_sct/evaluation/tissue_regions.py,SynthRAD2025 Task1 HN,"A,C",D,,,,,,,,,,,"air < -500 HU; soft [-500,200); bone >= 200; dense >= 500 inside patient outline",protocol/design-only

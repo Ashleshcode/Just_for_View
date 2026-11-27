@@ -1,0 +1,17 @@
+# CONDITIONAL — DO NOT RUN unless a future authorised A/B gate sets
+# occupancy_intensity_pilot.c_gate_satisfied: true.
+# validate_pilot_config() refuses launch while c_gate_satisfied is false.
+_base: _base_option_b.yaml
+project:
+  name: option_b_C_101_CONDITIONAL
+reproducibility:
+  seed: 101
+training:
+  seed: 101
+occupancy_intensity_pilot:
+  arm: C
+  alpha: 14.199217784778483
+  beta: 0.04717660999999788
+  c_gate_satisfied: false
+  conditional: true
+  do_not_run_until_ab_gate: true

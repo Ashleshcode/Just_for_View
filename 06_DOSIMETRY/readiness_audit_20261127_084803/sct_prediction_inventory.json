@@ -1,0 +1,47 @@
+{
+  "selected_model": "Frozen V1 full-FOV U-Net",
+  "selected_checkpoint_sha256_from_docs": "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+  "checkpoint_bytes_not_accessed": true,
+  "sets": [
+    {
+      "prediction_set": "rbf_audit_validation_predictions_V1",
+      "path": "<W5>\\outputs\\runs\\final_v1_preserving_bone_refinement_20261126\\validation_predictions\\V1",
+      "n_sct_mha": 24,
+      "split": "validation",
+      "provenance_sha_match_v1": true,
+      "provenance_source": "final_v1_preserving_bone_refinement_audit_20261126/validation_eval/evaluation_provenance.json",
+      "status": "AVAILABLE_path_existence_only",
+      "note": "Arrays not read; files not opened beyond listing. Provenance claims V1 SHA match."
+    },
+    {
+      "prediction_set": "bcr_audit_validation_predictions_V1",
+      "path": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\validation_predictions\\V1",
+      "n_sct_mha": 24,
+      "split": "validation",
+      "provenance_sha_match_v1": true,
+      "provenance_source": "bone_core_refinement_final_audit_20261126/validation_eval/evaluation_provenance.json",
+      "status": "AVAILABLE_path_existence_only",
+      "note": "Duplicate V1 val set from BCR audit; same frozen SHA in provenance."
+    },
+    {
+      "prediction_set": "val_best_mae_epoch70",
+      "path": "<W1>\\outputs\\predictions\\val_best_mae_epoch70",
+      "n_sct_mha": 24,
+      "split": "validation",
+      "provenance_sha_match_v1": false,
+      "status": "PARTIAL_different_epoch_label",
+      "note": "Folder name epoch70; frozen V1 documented as best_mae epoch72. Do not treat as certified frozen-V1 sCT without SHA-linked provenance."
+    },
+    {
+      "prediction_set": "test_best_mae_epoch70",
+      "status": "NOT_OPENED_sealed_test",
+      "note": "Sealed test cohort prediction tree not accessed per audit scope."
+    },
+    {
+      "prediction_set": "train_split_V1_sCT",
+      "n_sct_mha": 0,
+      "status": "NOT AVAILABLE",
+      "note": "No frozen-V1 train-split sCT prediction set inventoried for dosimetry matching."
+    }
+  ]
+}

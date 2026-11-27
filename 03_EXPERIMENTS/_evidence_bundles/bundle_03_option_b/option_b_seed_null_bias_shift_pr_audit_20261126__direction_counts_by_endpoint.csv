@@ -1,0 +1,46 @@
+endpoint,contrast,n_finite_patients,candidate_better,candidate_worse,exact_tie,direction_definition
+mae_hu,seed_null_M0_202_minus_M0_101,24,7,17,0,lower_is_better: delta=candidate-control; negative=candidate better
+mae_hu,A_effect_A_101_minus_M0_101,24,2,22,0,lower_is_better: delta=candidate-control; negative=candidate better
+mae_hu,B_effect_B_101_minus_M0_101,24,7,17,0,lower_is_better: delta=candidate-control; negative=candidate better
+rmse_hu,seed_null_M0_202_minus_M0_101,24,10,14,0,lower_is_better: delta=candidate-control; negative=candidate better
+rmse_hu,A_effect_A_101_minus_M0_101,24,7,17,0,lower_is_better: delta=candidate-control; negative=candidate better
+rmse_hu,B_effect_B_101_minus_M0_101,24,15,9,0,lower_is_better: delta=candidate-control; negative=candidate better
+soft_mae_hu,seed_null_M0_202_minus_M0_101,24,19,5,0,lower_is_better: delta=candidate-control; negative=candidate better
+soft_mae_hu,A_effect_A_101_minus_M0_101,24,4,20,0,lower_is_better: delta=candidate-control; negative=candidate better
+soft_mae_hu,B_effect_B_101_minus_M0_101,24,0,24,0,lower_is_better: delta=candidate-control; negative=candidate better
+air_mae_hu,seed_null_M0_202_minus_M0_101,24,1,23,0,lower_is_better: delta=candidate-control; negative=candidate better
+air_mae_hu,A_effect_A_101_minus_M0_101,24,4,20,0,lower_is_better: delta=candidate-control; negative=candidate better
+air_mae_hu,B_effect_B_101_minus_M0_101,24,6,18,0,lower_is_better: delta=candidate-control; negative=candidate better
+bone_mae_hu,seed_null_M0_202_minus_M0_101,24,2,22,0,lower_is_better: delta=candidate-control; negative=candidate better
+bone_mae_hu,A_effect_A_101_minus_M0_101,24,11,13,0,lower_is_better: delta=candidate-control; negative=candidate better
+bone_mae_hu,B_effect_B_101_minus_M0_101,24,24,0,0,lower_is_better: delta=candidate-control; negative=candidate better
+dense_bone_mae_hu,seed_null_M0_202_minus_M0_101,24,2,22,0,lower_is_better: delta=candidate-control; negative=candidate better
+dense_bone_mae_hu,A_effect_A_101_minus_M0_101,24,5,19,0,lower_is_better: delta=candidate-control; negative=candidate better
+dense_bone_mae_hu,B_effect_B_101_minus_M0_101,24,24,0,0,lower_is_better: delta=candidate-control; negative=candidate better
+bone_precision,seed_null_M0_202_minus_M0_101,24,21,3,0,higher_is_better: delta=candidate-control; positive=candidate better
+bone_precision,A_effect_A_101_minus_M0_101,24,0,24,0,higher_is_better: delta=candidate-control; positive=candidate better
+bone_precision,B_effect_B_101_minus_M0_101,24,0,24,0,higher_is_better: delta=candidate-control; positive=candidate better
+bone_recall,seed_null_M0_202_minus_M0_101,24,1,23,0,higher_is_better: delta=candidate-control; positive=candidate better
+bone_recall,A_effect_A_101_minus_M0_101,24,22,2,0,higher_is_better: delta=candidate-control; positive=candidate better
+bone_recall,B_effect_B_101_minus_M0_101,24,24,0,0,higher_is_better: delta=candidate-control; positive=candidate better
+bone_dice,seed_null_M0_202_minus_M0_101,24,3,21,0,higher_is_better: delta=candidate-control; positive=candidate better
+bone_dice,A_effect_A_101_minus_M0_101,24,18,6,0,higher_is_better: delta=candidate-control; positive=candidate better
+bone_dice,B_effect_B_101_minus_M0_101,24,21,3,0,higher_is_better: delta=candidate-control; positive=candidate better
+auprc,seed_null_M0_202_minus_M0_101,24,9,15,0,higher_is_better: delta=candidate-control; positive=candidate better
+auprc,A_effect_A_101_minus_M0_101,24,18,6,0,higher_is_better: delta=candidate-control; positive=candidate better
+auprc,B_effect_B_101_minus_M0_101,24,20,4,0,higher_is_better: delta=candidate-control; positive=candidate better
+fp_bone_frac,seed_null_M0_202_minus_M0_101,24,22,2,0,lower_is_better: delta=candidate-control; negative=candidate better
+fp_bone_frac,A_effect_A_101_minus_M0_101,24,0,24,0,lower_is_better: delta=candidate-control; negative=candidate better
+fp_bone_frac,B_effect_B_101_minus_M0_101,24,0,24,0,lower_is_better: delta=candidate-control; negative=candidate better
+bone_signed_mean_hu,seed_null_M0_202_minus_M0_101,24,0,24,0,abs_closer_to_zero: |candidate| < |control| => candidate better
+bone_signed_mean_hu,A_effect_A_101_minus_M0_101,24,7,17,0,abs_closer_to_zero: |candidate| < |control| => candidate better
+bone_signed_mean_hu,B_effect_B_101_minus_M0_101,24,24,0,0,abs_closer_to_zero: |candidate| < |control| => candidate better
+bias_1000_1500,seed_null_M0_202_minus_M0_101,24,0,24,0,abs_closer_to_zero: |candidate| < |control| => candidate better
+bias_1000_1500,A_effect_A_101_minus_M0_101,24,3,21,0,abs_closer_to_zero: |candidate| < |control| => candidate better
+bias_1000_1500,B_effect_B_101_minus_M0_101,24,24,0,0,abs_closer_to_zero: |candidate| < |control| => candidate better
+bias_1500_3071,seed_null_M0_202_minus_M0_101,24,1,23,0,abs_closer_to_zero: |candidate| < |control| => candidate better
+bias_1500_3071,A_effect_A_101_minus_M0_101,24,4,20,0,abs_closer_to_zero: |candidate| < |control| => candidate better
+bias_1500_3071,B_effect_B_101_minus_M0_101,24,24,0,0,abs_closer_to_zero: |candidate| < |control| => candidate better
+bias_500_1000,seed_null_M0_202_minus_M0_101,24,0,24,0,abs_closer_to_zero: |candidate| < |control| => candidate better
+bias_500_1000,A_effect_A_101_minus_M0_101,24,5,19,0,abs_closer_to_zero: |candidate| < |control| => candidate better
+bias_500_1000,B_effect_B_101_minus_M0_101,24,24,0,0,abs_closer_to_zero: |candidate| < |control| => candidate better

@@ -1,0 +1,16 @@
+_base: base.yaml
+
+project:
+  name: pix2pix_256_hn
+
+model:
+  base_channels: 64
+  num_downs: 8
+
+preprocessing:
+  image_size: [256, 256]
+
+training:
+  batch_size: 2
+  epochs: 100
+  amp: true

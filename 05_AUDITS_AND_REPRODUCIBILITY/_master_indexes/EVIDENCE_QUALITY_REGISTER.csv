@@ -1,0 +1,16 @@
+claim_id,claim_summary,evidence_quality,primary_evidence_path,notes
+Q001,Frozen split 110/24/22 seed 42 centres A/C,directly measured,<W1>\data\splits\split_seed42.json + full_manifest.csv,Verified in MASTER_COHORT_PROTOCOL
+Q002,V1 is selected image reconstruction reference after Oct 2026 selection,directly measured,<W1>\outputs\reports\final_model_selection_dossier_2026-10-18.md,Later refiners rejected
+Q003,V1 checkpoint SHA 7857967d...,directly measured,preflight/freeze records in RBF and BCR audits,Weights not in archive
+Q004,RBF NOT_ACCEPTED on soft/severe/centre criteria,directly measured,final_v1_preserving.../internal_screen_decision.json,
+Q005,BCR NOT_ACCEPTED on soft CI and centre C soft,directly measured,bone_core.../internal_screen_decision.json,
+Q006,RBF soft leakage median ~2mm from bone,directly measured,final_v1_preserving.../REPORT.md + correction_and_fp_anatomy_summary.csv,
+Q007,BCR zero correction outside MRI body,directly measured,bone_core patient_metrics corr_outside_mri_body_changed_voxels=0,
+Q008,Option B G4/G5 outcomes,directly measured,option_b_protocol_a_validation_real_20261125_223515/stage4/eval_*/g5_decision.json,Versioned decision artefacts
+Q009,Dosimetric evaluation completed,pending/not yet performed,,No completed dosimetry report found in roots
+Q010,Doctor/medical-physics clinical validation completed,pending/not yet performed,,No completed clinical validation report found
+Q011,IEEE paper conclusions finalized,pending/not yet performed,,Evidence archive only; paper drafting out of scope
+Q012,Tissue HU bins air/soft/bone/dense,protocol/design-only,src/.../tissue_regions.py,Confirmed in code/protocol
+Q013,Seed-null stages 2-3 bias-shift/PR,post-hoc/exploratory,option_b_seed_null.../REPORT.md,Blocked incomplete
+Q014,Synthetic Option B acceptance tests,synthetic-test-only,tests/occupancy_intensity_pilot/,
+Q015,BCR OOF threshold 0.5 FP rule,directly measured,bone_core.../oof_calibration/frozen_threshold.json,Train-only OOF; V1 in-sample caveat

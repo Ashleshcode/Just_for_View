@@ -1,0 +1,39 @@
+# Bone-weighted L1 experiment + measured opt-in execution optimizations.
+# Loss / architecture / split / optimizer hyperparams / resolution / batch size
+# match configs/pix2pix_256_hn_bonew2.yaml. Does NOT overwrite the scientific configs.
+#
+# Benchmarks (real HN NPZ, 60 timed steps after warmup): see
+# outputs/reports/performance_optimization/benchmark_results.json
+_base: pix2pix_256_hn_bonew2.yaml
+
+project:
+  name: pix2pix_256_hn_bonew2_fast
+
+training:
+  # Workers=2 already near-optimal for training step time; keep persistent + prefetch.
+  num_workers: 2
+  persistent_workers: true
+  prefetch_factor: 2
+  pin_memory: true
+  # Coarser best_mae search (validation-only selection still).
+  validate_every: 2
+  save_every: 5
+
+validation:
+  # GPU MAE/RMSE/PSNR for training-time checkpoint ranking (primary: mae_hu).
+  # Full SSIM/MS-SSIM remain for post-hoc evaluate.py (native volume).
+  mode: fast
+  skip_ms_ssim: true
+  save_sample_every: 5
+
+performance:
+  cudnn_benchmark: true
+  allow_tf32: true
+  channels_last: true
+  # Keep baseline Dropout resampling for scientific early-stop runs.
+  # (Throughput ablation previously used reuse_generator_forward: true.)
+  reuse_generator_forward: false
+  # Standard Pix2Pix: do not backprop G-adversarial loss into D.
+  freeze_discriminator_for_generator: true
+  fused_adam: true
+  torch_compile: false

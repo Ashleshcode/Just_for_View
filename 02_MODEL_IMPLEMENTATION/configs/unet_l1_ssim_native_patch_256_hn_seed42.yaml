@@ -1,0 +1,92 @@
+# DRAFT experiment config — native-FOV patch U-Net (freeze §G).
+# NOT authorized for full 40-epoch scientific training without separate approval.
+_base: unet_l1_ssim_256_hn_seed42.yaml
+
+project:
+  name: unet_l1_ssim_native_patch_256_hn_seed42
+  description: >
+    Native-FOV overlapping 256 patch U-Net; L1+SSIM 100/50; V1 epoch-72 warm-start;
+    checkpoint selection via native_patch_monitor (NOT Protocol A/B).
+
+preprocessing:
+  image_size: [256, 256]
+  native_patches: true
+  min_mask_fraction: 0.01
+  min_patch_mask_fraction: 0.05
+  require_inplane_spacing_mm: 1.0
+  inplane_spacing_atol_mm: 0.0001
+  fail_closed_on_spacing: true
+
+patch_training:
+  enabled: true
+  draws_per_epoch: 8750
+  patient_balanced: true
+  lru_capacity: 4
+  record_full_draws: false
+  smoke_draws: null
+  pad_value_mr: -1.0
+  pad_value_ct: -1.0
+  pad_value_mask: 0.0
+  halo: 128
+  stride_infer: [128, 128]
+  blend_kernel: separable_hann_positive_floor
+  blend_eps: 0.001
+  native_cache_dir: outputs/native_volume_cache
+  val_catalogue_path: outputs/native_patch_val_catalogue_seed42.json
+
+augmentation:
+  enabled: true
+  horizontal_flip: true
+  rotation_deg: 7
+  translation_fraction: 0.02
+  scale_min: 0.95
+  scale_max: 1.05
+  mri_intensity_aug: false
+
+loss:
+  adversarial_weight: 0.0
+  l1_weight: 100.0
+  ssim_weight: 50.0
+  ssim_data_range: 2.0
+  gradient_weight: 0.0
+  perceptual_weight: 0.0
+
+training:
+  adversarial_training: false
+  epochs: 40
+  batch_size: 2
+  amp: true
+  validate_every: 1
+  save_every: 5
+  seed: 42
+  num_workers: 0
+  max_batches_per_epoch: null
+
+optimizer:
+  name: adam
+  learning_rate: 0.0001
+  beta1: 0.5
+  beta2: 0.999
+
+scheduler:
+  type: linear_decay
+  decay_start_epoch: 20
+  total_epochs: 40
+
+early_stopping:
+  enabled: true
+  monitor: native_patch_monitor_mae_hu
+  mode: min
+  min_epochs: 12
+  patience: 8
+  min_delta: 0.5
+
+validation:
+  mode: native_patch_monitor
+  patches_per_patient: 32
+  protocol_a_during_training: false
+  skip_ms_ssim: true
+
+evaluation:
+  inference_backend: tiled_native_patch
+  primary_comparison: protocol_a_patient_equal_val24

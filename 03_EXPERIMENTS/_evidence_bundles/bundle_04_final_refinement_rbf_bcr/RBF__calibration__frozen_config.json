@@ -1,0 +1,68 @@
+{
+  "amp": false,
+  "arm": "RBF",
+  "augmentation": {
+    "enabled": true,
+    "horizontal_flip": true,
+    "mri_intensity_aug": false,
+    "rotation_deg": 7,
+    "scale_max": 1.05,
+    "scale_min": 0.95,
+    "translation_fraction": 0.02
+  },
+  "batch_size": 2,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "calibration_seed": 300,
+  "checkpoint_selection": "none; epoch 12 primary by protocol",
+  "cohort": "train",
+  "delta_cap_unclamped_hu": 1019.0,
+  "delta_max_hu": 1019.0,
+  "ema": false,
+  "epochs": 12,
+  "experiment": "final_v1_preserving_bone_refinement_20261126",
+  "gate": "smoothstep((p-tau)/(1-tau)) for p>tau else exactly 0",
+  "head_mid_channels": 32,
+  "image_size": [
+    256,
+    256
+  ],
+  "index_path": "<W1>\\data\\processed\\index.json",
+  "lambda_occ": 5.08,
+  "lambda_preserve": 0.803,
+  "loss": "L_bone(Huber beta=50HU on HU/1000, ref bone) + lambda_occ*(BCE+SoftDice) + lambda_preserve*mean|gated|/1000 (ref non-bone)",
+  "lr": 0.0001,
+  "manifest_path": "<W1>\\data\\manifests\\full_manifest.csv",
+  "min_mask_fraction": 0.01,
+  "n_train_patients": 110,
+  "n_train_slices": 8750,
+  "num_workers": 2,
+  "occ_init_prior": 0.1,
+  "primary_epoch": 12,
+  "sampling": "every training slice once per epoch, seed-specific permutation; no bone oversampling",
+  "save_epochs": [
+    4,
+    8,
+    12
+  ],
+  "scheduler": "none (constant LR)",
+  "seeds": [
+    301,
+    302,
+    303
+  ],
+  "split_path": "<W1>\\data\\splits\\split_seed42.json",
+  "split_sha256": "d4c7911e57572235c4226937a76b3bc21d4c0e8f3e73c208f06948b507b7bb31",
+  "tau": 0.5,
+  "train_centers": {
+    "A": 64,
+    "C": 46
+  },
+  "v1_checkpoint": "<W1>\\outputs\\runs\\20261017_133339_unet_l1_ssim_256_hn_seed42_seed42\\checkpoints\\best_mae.pt",
+  "v1_generator_state_sha256": "62dfa8052c81f2cda6983e0b06094d42dc5fa5716f5e6481f15ac9bbd306cff7",
+  "v1_sha256": "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+  "validation_during_training": false,
+  "weight_decay": 0.0
+}

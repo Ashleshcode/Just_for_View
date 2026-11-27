@@ -1,0 +1,73 @@
+﻿{
+    "arm_results":  {
+                        "B_101":  {
+                                      "run_dir":  "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114\\B_101",
+                                      "log":  "<W5>\\outputs\\reports\\option_b_initial_pilot_overnight_20261124_233114\\arm_B_101.log",
+                                      "checkpoints":  {
+                                                          "epoch04":  "47a0a0e6523043aa240096ed8da758de5d6e8db6ba50d384f4f45259b45b02c7",
+                                                          "epoch12":  "dbf7a1da961f75b37580abff0788b0f3cf9288a38007ad612d57e4b021f0fd47",
+                                                          "epoch08":  "db04a9bf239e8edda9d07c13ff4ec0448f1f0c40a057714a7dba0c31f2e42ca2",
+                                                          "manifest":  "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114\\B_101\\run_manifest.json"
+                                                      },
+                                      "exit_code":  0
+                                  },
+                        "A_101":  {
+                                      "run_dir":  "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114\\A_101",
+                                      "log":  "<W5>\\outputs\\reports\\option_b_initial_pilot_overnight_20261124_233114\\arm_A_101.log",
+                                      "checkpoints":  {
+                                                          "epoch04":  "90562321121c3a0c042d1d0568fbe17db44252d7e91b0a144cf826f0a1478033",
+                                                          "epoch12":  "23f024f87791ce77fd4d9c0454f7a08aaced9808b18b37db4fc4dc673670910b",
+                                                          "epoch08":  "7cd3bba08df342f3396b3f15b5f0cbcc5aacb081ae049949c6d3b98e5047f6ed",
+                                                          "manifest":  "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114\\A_101\\run_manifest.json"
+                                                      },
+                                      "exit_code":  0
+                                  },
+                        "M0_202":  {
+                                       "run_dir":  "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114\\M0_202",
+                                       "log":  "<W5>\\outputs\\reports\\option_b_initial_pilot_overnight_20261124_233114\\arm_M0_202.log",
+                                       "digest_unchanged":  true,
+                                       "checkpoints":  {
+                                                           "epoch04":  "ce8151b5fe18ada1caae80a5449a34639e882ec2e310ecbea1d5956718cf5cfb",
+                                                           "epoch12":  "b5d24cd561411142c91a5433f38c108d8fc2b3ec601d4764545a21baf7dc8073",
+                                                           "epoch08":  "ce8fb0768d90a966aaf9c30f5f30cfd0ca2d7e648d67ce68a5b6a2d0ae85408e",
+                                                           "manifest":  "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114\\M0_202\\run_manifest.json"
+                                                       },
+                                       "exit_code":  0
+                                   },
+                        "M0_101":  {
+                                       "resumed_skip":  true,
+                                       "run_dir":  "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114\\M0_101",
+                                       "checkpoints":  {
+                                                           "epoch04":  "f7963d375915e279e63bc50e8cdec30a1e0e15472f35d09e06c3b74707531b2c",
+                                                           "epoch12":  "a0e61c5b366982981e51e7b36de20633b4de0e0cfd78b80c35563229e355b295",
+                                                           "epoch08":  "dcb24543c39107a3b017cca7ba1f042012c2c8bbd50410cadea4f77c17b0d226",
+                                                           "manifest":  "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114\\M0_101\\run_manifest.json"
+                                                       },
+                                       "digest":  {
+                                                      "sha256":  "c7cf8698607dea8cec03aa655cc049435dea5790c5a0f760453d5dd8b569b3b0",
+                                                      "path":  "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114\\_seed101_digest_store\\seed101_draw_digest_reference.json"
+                                                  },
+                                       "exit_code":  0,
+                                       "log":  "skipped_already_completed"
+                                   }
+                    },
+    "init_sha256":  "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+    "finished_utc":  "2026-11-25T15:11:15.3566478Z",
+    "protocol_a_real_eval_launched":  false,
+    "completed_arms":  [
+                           "M0_101",
+                           "M0_202",
+                           "A_101",
+                           "B_101"
+                       ],
+    "init_generator":  "<W1>\\outputs\\runs\\20261017_133339_unet_l1_ssim_256_hn_seed42_seed42\\checkpoints\\best_mae.pt",
+    "status":  "RUN_COMPLETE",
+    "option_b_validation_eval_authorised_set":  false,
+    "output_root":  "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114",
+    "not_started_arms":  [
+
+                         ],
+    "synthetic":  false,
+    "report_dir":  "<W5>\\outputs\\reports\\option_b_initial_pilot_overnight_20261124_233114",
+    "c101_launched":  false
+}

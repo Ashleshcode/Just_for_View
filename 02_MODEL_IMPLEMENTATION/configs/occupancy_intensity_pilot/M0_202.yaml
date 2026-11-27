@@ -1,0 +1,12 @@
+_base: _base_option_b.yaml
+project:
+  name: option_b_M0_202
+reproducibility:
+  seed: 202
+training:
+  seed: 202
+occupancy_intensity_pilot:
+  arm: M0
+  alpha: 0.0
+  beta: 0.0
+  c_gate_satisfied: false

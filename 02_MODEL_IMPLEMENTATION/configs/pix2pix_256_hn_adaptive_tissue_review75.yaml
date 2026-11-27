@@ -1,0 +1,33 @@
+# Adaptive tissue-weighting with a human review pause after epoch 75 (0-based).
+# Inherits scientific + performance knobs from adaptive_tissue_fast, but
+# **overrides validation to the established full path** so future runs log
+# real SSIM/MS-SSIM (same image_metrics implementation as baseline full val).
+# The fast validation option remains available via
+# configs/pix2pix_256_hn_adaptive_tissue_fast.yaml for speed-critical workflows.
+#
+# Does NOT modify baseline, bonew2, adaptive_tissue, or adaptive_tissue_fast
+# YAML files. Does not rewrite completed-run artifacts.
+#
+# At the end of epoch 75 (after val, checkpointing, scheduler step, controller
+# bookkeeping), training saves a resumable review checkpoint, writes
+# epoch_75_review.{json,md}, and exits with status code 75 (review_pause).
+# Continuation requires explicit --approve-review (or review.continue_approved).
+_base: pix2pix_256_hn_adaptive_tissue_fast.yaml
+
+project:
+  name: pix2pix_256_hn_adaptive_tissue_review75
+
+# Future training validation: full structural metrics (MAE still selects checkpoints).
+# Parent fast.yaml sets mode=fast / skip_ms_ssim=true; this block overrides both.
+validation:
+  mode: full
+  skip_ms_ssim: false
+  save_sample_every: 5
+
+# Maximum epoch budget and scheduler remain those of the parent (100 epochs;
+# linear LR decay from epoch 50 → 100). Early stopping and validate_every=2 unchanged.
+review:
+  enabled: true
+  epoch: 75
+  action: pause
+  continue_approved: false

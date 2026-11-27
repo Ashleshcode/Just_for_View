@@ -1,0 +1,19 @@
+requirement,location,tests,status
+G0_G4_doc_only,docs/OPTION_B_G0_PROTOCOL_DECISIONS.md;g4_warning.py,test_19;test_25,PASS
+G0_constant_LR_12ep,configs/_base_option_b.yaml;occupancy_intensity_pilot.py,test_23,PASS
+G1_occupancy_head_arch,occupancy_head.py;unet_with_occupancy.py,test_01;test_02,PASS
+G1_hu_independence,unet_with_occupancy.py,test_06,PASS
+G1_rng_isolation,make_occupancy_head,test_05;test_04;test_03,PASS
+G1_dormant_M0_B,option_b_total_loss alpha=0,test_07;test_08,PASS
+G1_active_A_C,option_b_total_loss alpha>0,test_09;test_10,PASS
+G2_nested_objective,option_b_losses.option_b_total_loss,test_21;test_22,PASS
+G2_soft_dice_empty_rules,occupancy_loss,test_11;test_12;test_13;test_24,PASS
+G2_lcond_voxelwise_weights,conditional_intensity_loss,test_14;test_15;test_16;test_26;test_27,PASS
+G3_config_validation_c_gate_block,validate_pilot_config,test_23,PASS
+G3_matched_digests,matched_seed101_digest_table,test_18,PASS
+G3_full_train_loop_on_real_data,train_occupancy_intensity_pilot.py fail-closed,n/a,PARTIAL_intentional
+G4_evaluator_synthetic,g4_warning.py,test_19,PASS
+G4_not_run_on_real_val,n/a,n/a,PASS_by_non_execution
+G5_decision_harness,pilot_decision_harness.py,test_20;test_25,PASS
+G5_reject_test_protocol_b_epoch,pilot_decision_harness.py,test_20,PASS
+G6_synthetic_suite,tests/occupancy_intensity_pilot/...,27 passed,PASS

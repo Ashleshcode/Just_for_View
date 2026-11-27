@@ -1,0 +1,19 @@
+{
+    "launched_utc":  "2026-11-24T18:03:49.1595630Z",
+    "launched_local":  "2026-11-24T23:33:49.1595630+05:30",
+    "orchestrator_pid":  20332,
+    "orchestrator_script":  "<W5>\\scripts\\run_option_b_initial_pilot_overnight.ps1",
+    "report_dir":  "<W5>\\outputs\\reports\\option_b_initial_pilot_overnight_20261124_233114",
+    "stdout_log":  "<W5>\\outputs\\reports\\option_b_initial_pilot_overnight_20261124_233114\\detached_orchestrator.stdout.log",
+    "stderr_log":  "<W5>\\outputs\\reports\\option_b_initial_pilot_overnight_20261124_233114\\detached_orchestrator.stderr.log",
+    "arm_order":  [
+                      "M0_101",
+                      "M0_202",
+                      "A_101",
+                      "B_101"
+                  ],
+    "c101_launched":  false,
+    "protocol_a_real_eval_launched":  false,
+    "training_complete":  false,
+    "note":  "Detached launch only; completion requires FINAL_STATUS.json status=RUN_COMPLETE"
+}

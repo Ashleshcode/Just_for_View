@@ -1,0 +1,100 @@
+{
+  "task": "option_b_code_hardening_digest_and_config_20261124",
+  "starting_head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b",
+  "ending_head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b",
+  "branch": "experiment/native-fov-patch-unet-2026-11-21",
+  "head_unchanged": true,
+  "branch_unchanged": true,
+  "staged": false,
+  "committed": false,
+  "pushed": false,
+  "option_b_training_authorised_set": false,
+  "training_executed": false,
+  "inference_executed": false,
+  "validation_evaluation_executed": false,
+  "test_evaluation_executed": false,
+  "patient_arrays_or_caches_accessed": false,
+  "real_checkpoints_accessed": false,
+  "cuda_initialised": false,
+  "pilot_arm_launched": false,
+  "test_counts": {
+    "option_b_pilot_suite": 68,
+    "option_b_hardening_module": 26,
+    "historical_native_patch_losses": 13,
+    "historical_dense_bone_loss": 11,
+    "total_executed": 92,
+    "failed": 0
+  },
+  "commands": [
+    "CUDA_VISIBLE_DEVICES= python -m pytest tests/occupancy_intensity_pilot -v --tb=line",
+    "CUDA_VISIBLE_DEVICES= python -m pytest tests/test_native_patch_losses.py tests/test_native_patch_dense_bone_loss.py -v --tb=line"
+  ],
+  "files_changed_or_added_by_task": [
+    {
+      "path": "src/synthrad_sct/config.py",
+      "sha256": "f9447cd88770a25268d4c5cdc99cb25d3aec520da64a8ad476341e9c02ed9ad4",
+      "bytes": 5335
+    },
+    {
+      "path": "src/synthrad_sct/training/option_b_training_loop.py",
+      "sha256": "953f71439c7f967405606e038ea75fa90a91249d7c522b8856af6ff060d5f1e3",
+      "bytes": 25933
+    },
+    {
+      "path": "src/synthrad_sct/training/occupancy_intensity_pilot.py",
+      "sha256": "75c64f274f229c652a52440455def37f473ef2218eb8beb59aea015fd745842f",
+      "bytes": 11878
+    },
+    {
+      "path": "scripts/train_occupancy_intensity_pilot.py",
+      "sha256": "3d51215383000f3a2abdb2601136edb676d8bd59ce2c735930d175de3353cc5f",
+      "bytes": 10836
+    },
+    {
+      "path": "tests/occupancy_intensity_pilot/test_option_b_hardening.py",
+      "sha256": "a5457a10c5f5c1b7fd35377d6a7cbab2574e503b1fdc5f7324eca4997692197b",
+      "bytes": 17270
+    },
+    {
+      "path": "tests/occupancy_intensity_pilot/test_option_b_g3_training_loop.py",
+      "sha256": "f95929c92f1848eb1efb2f87cd780e9b3e69649fffdda21c03b89baeb9e915e1",
+      "bytes": 13384
+    },
+    {
+      "path": "outputs/reports/option_b_code_hardening_audit_20261124/REPORT.md",
+      "sha256": "1add6c06bafc7668542da79ffa31cf4dbc9709e41ae20c91e8e919bf7535e1b5",
+      "bytes": 3439
+    },
+    {
+      "path": "outputs/reports/option_b_code_hardening_audit_20261124/config_resolution_contract.md",
+      "sha256": "061a023ced23e96d383b8dff645399e2a9240a7b10b29ec1ee9300184cae1647",
+      "bytes": 2827
+    },
+    {
+      "path": "outputs/reports/option_b_code_hardening_audit_20261124/digest_reference_contract.md",
+      "sha256": "03a685cce283da863f8000d4704b38c138d3d25093af501d00cbd0f868e6eccc",
+      "bytes": 3095
+    },
+    {
+      "path": "outputs/reports/option_b_code_hardening_audit_20261124/implementation_trace.md",
+      "sha256": "e8012641fb48a28e365f98a07c773032ce29e33f126f0fc6a72e3513f056932e",
+      "bytes": 3136
+    },
+    {
+      "path": "outputs/reports/option_b_code_hardening_audit_20261124/synthetic_test_results.txt",
+      "sha256": "e83760b2c916da801f564d104f22e1bf20348f2f863ca87dbeb452e8c8f740d2",
+      "bytes": 3432
+    },
+    {
+      "path": "outputs/reports/option_b_code_hardening_audit_20261124/unresolved_items.md",
+      "sha256": "ca8e23b1890ecd5c2326cb96281ad44f9ff99933edcc46efbf0ca16259d99973",
+      "bytes": 1739
+    },
+    {
+      "path": "outputs/reports/option_b_code_hardening_audit_20261124/provenance_manifest.json",
+      "sha256": "3bd173646e357de88f10e717542b3e6191c522ecf8da01a11e0da906f894df98",
+      "bytes": 3886
+    }
+  ],
+  "notes": "Pre-existing dirty/untracked Option B research files preserved. Only listed source/test/audit paths were modified or added for this hardening task among the coding deliverables; audit dir is new."
+}

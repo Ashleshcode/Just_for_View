@@ -1,0 +1,56 @@
+# DRAFT — CODE PREP ONLY — NOT AUTHORIZED TO TRAIN
+# Isolated Option A1: V1 U-Net L1+SSIM + CT-derived dense-bone auxiliary L1.
+#
+# Architectural reference: configs/unet_l1_ssim_256_hn_seed42.yaml (frozen V1).
+# Dense-bone mechanism: existing dense_bone_l1_loss (ref CT HU ≥ 500 ∩ patient mask).
+#
+# Status: Implementation complete for review. Do NOT launch training without
+# separate explicit user authorization. Do not modify frozen V1 config/checkpoint.
+#
+# Loss (as implemented by generator_loss + dense_bone_l1_loss):
+#   L_total = 100 * (L_global + lambda_dense * L_dense) + 50 * (1 - SSIM)
+# where L_global and L_dense are mean absolute errors in normalized CT [-1, 1],
+# L_dense averages over dense voxels only (0 if the dense set is empty), and
+# lambda_dense=0.015 matches the historical Pix2Pix dense-aux reconstruction
+# nesting (not a claim of V1 optimality). Effective contribution of L_dense to
+# L_total is (100 * lambda_dense) * L_dense = 1.5 * L_dense.
+#
+# Inference: MRI-only; CT-derived mask is training-loss only (never an input).
+
+_base: unet_l1_ssim_256_hn_seed42.yaml
+
+project:
+  name: unet_l1_ssim_dense_guide_hn_seed42
+  description: >
+    DRAFT generator-only V1 U-Net with L1+(1-SSIM) plus dense-bone auxiliary L1
+    (GT HU ≥ 500 inside patient mask). Same 1→1 U-Net as frozen V1; no PatchGAN;
+    no 2.5D; no second prediction head. Checkpoint selection remains validation MAE.
+
+loss:
+  # Inherit l1_weight=100, ssim_weight=50, adversarial_weight=0 from V1.
+  bone_weighted_l1:
+    enabled: false
+  adaptive_tissue_l1:
+    enabled: false
+  dense_bone_l1:
+    enabled: true
+    dense_hu_threshold: 500.0
+    # Nested inside L1 before × l1_weight — see header comment for scale rationale.
+    lambda_dense: 0.015
+
+training:
+  adversarial_training: false
+  epochs: 100
+  batch_size: 2
+  amp: true
+  validate_every: 1
+  save_every: 5
+  seed: 42
+
+# Warm-start note (future authorized run): use
+#   --init-generator outputs/runs/20261017_133339_unet_l1_ssim_256_hn_seed42_seed42/checkpoints/best_mae.pt
+# which loads generator weights only (fresh optimizer/scheduler/epoch). Do not use
+# --resume for that purpose (resume restores optim/sched/epoch from V1).
+
+# Inherited unchanged: split seed42 110/24/22; Centers A+C; image_size 256;
+# CT HU [-1024, 3071] → [-1, 1]; model input_channels=1, output_channels=1.

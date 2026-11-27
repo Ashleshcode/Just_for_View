@@ -1,0 +1,52 @@
+# Option B occupancy × intensity pilot — shared defaults.
+# TRAINING NOT AUTHORISED by the coding task that introduced these configs.
+_base: ../unet_l1_ssim_native_patch_256_hn_seed42.yaml
+
+project:
+  name: occupancy_intensity_option_b_pilot
+  description: >
+    Option B nested objective pilot. Fixed 12 epochs, constant LR, checkpoints
+    at 4/8/12, epoch-12 primary. No metric early stopping. No bone oversampling.
+
+loss:
+  l1_weight: 100.0
+  ssim_weight: 50.0
+  ssim_data_range: 2.0
+  dense_bone_l1:
+    enabled: false
+
+training:
+  adversarial_training: false
+  epochs: 12
+  batch_size: 2
+  amp: true
+  validate_every: 0
+  save_every: 0
+  num_workers: 0
+  max_batches_per_epoch: null
+
+optimizer:
+  name: adam
+  learning_rate: 0.0001
+  beta1: 0.5
+  beta2: 0.999
+
+scheduler:
+  type: none
+
+early_stopping:
+  enabled: false
+
+reproducibility:
+  deterministic_cudnn: true
+
+occupancy_intensity_pilot:
+  enabled: true
+  expected_init_sha256: 7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164
+  checkpoint_epochs: [4, 8, 12]
+  primary_epoch: 12
+  constant_lr: true
+  bone_centred_oversampling: false
+  w_k: [0.8037741267728652, 0.9474377531243, 1.3609796302632735, 4.703675551284539]
+  p_occ: 0.1075547
+  training_authorised: false

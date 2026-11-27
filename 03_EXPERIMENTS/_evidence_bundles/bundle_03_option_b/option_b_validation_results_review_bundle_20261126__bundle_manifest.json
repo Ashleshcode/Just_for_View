@@ -1,0 +1,930 @@
+{
+  "bundle_name": "option_b_validation_results_review_bundle",
+  "confirmations": {
+    "no_caches_or_draw_stores": true,
+    "no_checkpoint_weights": true,
+    "no_raw_or_derived_image_arrays": true,
+    "no_secrets_or_credentials": true,
+    "no_source_files_modified": true,
+    "no_test_data_or_outputs": true
+  },
+  "created_local": "2026-11-26T17:26:42.018608+05:30",
+  "created_utc": "2026-11-26T11:56:42.018608+00:00",
+  "evaluated_arms": [
+    "M0_101",
+    "M0_202",
+    "A_101",
+    "B_101"
+  ],
+  "excluded": [],
+  "files": [
+    {
+      "bytes": 2614,
+      "category": "evaluation_overview",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/REPORT.md",
+      "reason_for_inclusion": "evaluation_overview",
+      "sha256": "25659ec78f653fad79d5001f983beeac828f253338b2d22d5c9cb8f1ade5657b",
+      "zip_relative_path": "option_b_validation_results_review_bundle/00_overview/REPORT.md"
+    },
+    {
+      "bytes": 460,
+      "category": "evaluation_overview",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage_status.json",
+      "reason_for_inclusion": "evaluation_overview",
+      "sha256": "5a3b0f8236c363053b4318145c03b9136c31bfed179fc904f6b1bc4f5b137591",
+      "zip_relative_path": "option_b_validation_results_review_bundle/00_overview/stage_status.json"
+    },
+    {
+      "bytes": 435,
+      "category": "evaluation_overview",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/unresolved_items.md",
+      "reason_for_inclusion": "evaluation_overview",
+      "sha256": "7de80fa3517e2d3d0921e658bdb8dedeb797e9d61f5d896e5d53f2102f84622f",
+      "zip_relative_path": "option_b_validation_results_review_bundle/00_overview/unresolved_items.md"
+    },
+    {
+      "bytes": 1035,
+      "category": "evaluation_overview",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/provenance_manifest.json",
+      "reason_for_inclusion": "evaluation_overview",
+      "sha256": "68f7f513134f0b25a2c1235f79cb189ce185451a1c9bbbd9f7b44e1e725a7356",
+      "zip_relative_path": "option_b_validation_results_review_bundle/00_overview/provenance_manifest.json"
+    },
+    {
+      "bytes": 1584,
+      "category": "evaluation_overview",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/test_results.txt",
+      "reason_for_inclusion": "evaluation_overview",
+      "sha256": "c5b77fd7e450186fd56f03f6b16b3b871ebdb0d0229080c6a971766d4e675fb3",
+      "zip_relative_path": "option_b_validation_results_review_bundle/00_overview/test_results.txt"
+    },
+    {
+      "bytes": 938,
+      "category": "evaluation_overview",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage5/DECISION.md",
+      "reason_for_inclusion": "evaluation_overview",
+      "sha256": "750650f8bc3bcf8a93223ed92d620a4866cdf424ee22962041d1c98fc1314a85",
+      "zip_relative_path": "option_b_validation_results_review_bundle/00_overview/stage5_DECISION.md"
+    },
+    {
+      "bytes": 11153,
+      "category": "evaluation_overview",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage5/decision_summary.json",
+      "reason_for_inclusion": "evaluation_overview",
+      "sha256": "84d03284f494470e985f9ed97b6e434f871f03fb7a5ab2e813c172ad3a36d528",
+      "zip_relative_path": "option_b_validation_results_review_bundle/00_overview/stage5_decision_summary.json"
+    },
+    {
+      "bytes": 395,
+      "category": "evaluation_overview",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/STAGE4_STATUS.json",
+      "reason_for_inclusion": "evaluation_overview",
+      "sha256": "4a9d806c7d5db8fce7beba5dfa6dba0743b56bba3f2c63dbf617ff138417bb8f",
+      "zip_relative_path": "option_b_validation_results_review_bundle/00_overview/STAGE4_STATUS.json"
+    },
+    {
+      "bytes": 2312,
+      "category": "protocol_and_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/protocol_decisions.md",
+      "reason_for_inclusion": "protocol_and_decisions",
+      "sha256": "87711512e59eebe252678489518f90f9400f258e8f2e645f05476c4f832e392e",
+      "zip_relative_path": "option_b_validation_results_review_bundle/01_protocol_and_decisions/protocol_decisions.md"
+    },
+    {
+      "bytes": 2312,
+      "category": "protocol_and_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage2/protocol_decisions.md",
+      "reason_for_inclusion": "protocol_and_decisions",
+      "sha256": "87711512e59eebe252678489518f90f9400f258e8f2e645f05476c4f832e392e",
+      "zip_relative_path": "option_b_validation_results_review_bundle/01_protocol_and_decisions/stage2_protocol_decisions.md"
+    },
+    {
+      "bytes": 7199,
+      "category": "protocol_and_decisions",
+      "original_repo_relative_path": "docs/OPTION_B_PROTOCOL_A_VALIDATION_EVAL.md",
+      "reason_for_inclusion": "protocol_and_decisions",
+      "sha256": "27ac54a016b3d85850eb85eed2ff60d97f830e126654e3e3690e73c331f8c9c1",
+      "zip_relative_path": "option_b_validation_results_review_bundle/01_protocol_and_decisions/OPTION_B_PROTOCOL_A_VALIDATION_EVAL.md"
+    },
+    {
+      "bytes": 1540,
+      "category": "protocol_and_decisions",
+      "original_repo_relative_path": "docs/OPTION_B_G0_PROTOCOL_DECISIONS.md",
+      "reason_for_inclusion": "protocol_and_decisions",
+      "sha256": "e77a1c6b7c814defa5abab60c3bb0d0118e3e9317dc96ab18a203c24fd19ac20",
+      "zip_relative_path": "option_b_validation_results_review_bundle/01_protocol_and_decisions/OPTION_B_G0_PROTOCOL_DECISIONS.md"
+    },
+    {
+      "bytes": 1899,
+      "category": "protocol_and_decisions",
+      "original_repo_relative_path": "docs/OPTION_B_G3_TRAINING_LOOP.md",
+      "reason_for_inclusion": "protocol_and_decisions",
+      "sha256": "bd752514b2d76f530cd610b384e046fc4dcc747d3232d36d6dcd0650a98f686c",
+      "zip_relative_path": "option_b_validation_results_review_bundle/01_protocol_and_decisions/OPTION_B_G3_TRAINING_LOOP.md"
+    },
+    {
+      "bytes": 24704,
+      "category": "patient_level_metrics",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_M0_101/patient_metrics.csv",
+      "reason_for_inclusion": "patient_level_metrics",
+      "sha256": "a08b1ad6ef55ebf07a5f4dee6714ec71be35cddba6300f20602f8fc6f6e86bde",
+      "zip_relative_path": "option_b_validation_results_review_bundle/02_patient_level_metrics/M0_101_patient_metrics.csv"
+    },
+    {
+      "bytes": 10019,
+      "category": "cohort_summaries",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_M0_101/cohort_summary.json",
+      "reason_for_inclusion": "cohort_summaries",
+      "sha256": "9e5a392070c156d7d4e84767653c9bf68cc88d329dd7b87e33f621b375db7e28",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/M0_101_cohort_summary.json"
+    },
+    {
+      "bytes": 8780,
+      "category": "high_hu_support",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_M0_101/high_hu_support.json",
+      "reason_for_inclusion": "high_hu_support",
+      "sha256": "7e3ae9dc63c6bfc5c51c0a06e464e652b5d9255c6af00d349b71d5ef0b82e0fb",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/M0_101_high_hu_support.json"
+    },
+    {
+      "bytes": 964,
+      "category": "cohort_summaries",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_M0_101/REPORT.md",
+      "reason_for_inclusion": "cohort_summaries",
+      "sha256": "75cc434fe758027a9931e4f856642519c0588967dec3b3c836fdfe7780fc77aa",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/M0_101_REPORT.md"
+    },
+    {
+      "bytes": 3005,
+      "category": "evaluation_provenance",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_M0_101/provenance_manifest.json",
+      "reason_for_inclusion": "evaluation_provenance",
+      "sha256": "0a0a76f5b47f47f8af9b9fc3de434266bbbf690afb372e8ffdef7d82a78bbf13",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_M0_101_provenance_manifest.json"
+    },
+    {
+      "bytes": 24813,
+      "category": "patient_level_metrics",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_M0_202/patient_metrics.csv",
+      "reason_for_inclusion": "patient_level_metrics",
+      "sha256": "66e010499c04773388a45ddafad945d0f73a8ee62b6cacf3e75d07be4b21562c",
+      "zip_relative_path": "option_b_validation_results_review_bundle/02_patient_level_metrics/M0_202_patient_metrics.csv"
+    },
+    {
+      "bytes": 10011,
+      "category": "cohort_summaries",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_M0_202/cohort_summary.json",
+      "reason_for_inclusion": "cohort_summaries",
+      "sha256": "fb4a3ebe20915e6e2f063af57afbfe683ffb1f1f8201eb5e378c6b56365f11fd",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/M0_202_cohort_summary.json"
+    },
+    {
+      "bytes": 8780,
+      "category": "high_hu_support",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_M0_202/high_hu_support.json",
+      "reason_for_inclusion": "high_hu_support",
+      "sha256": "7e3ae9dc63c6bfc5c51c0a06e464e652b5d9255c6af00d349b71d5ef0b82e0fb",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/M0_202_high_hu_support.json"
+    },
+    {
+      "bytes": 964,
+      "category": "cohort_summaries",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_M0_202/REPORT.md",
+      "reason_for_inclusion": "cohort_summaries",
+      "sha256": "08348c1cb5390daccd0edd678132d94ee31238eb91fe634aa992d7f8f0c97a00",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/M0_202_REPORT.md"
+    },
+    {
+      "bytes": 3005,
+      "category": "evaluation_provenance",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_M0_202/provenance_manifest.json",
+      "reason_for_inclusion": "evaluation_provenance",
+      "sha256": "c7126c4110713f21f463f31a0d9cdd18bacc7ba00a86cb4be4e5bb2e515125ed",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_M0_202_provenance_manifest.json"
+    },
+    {
+      "bytes": 31163,
+      "category": "patient_level_metrics",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/patient_metrics.csv",
+      "reason_for_inclusion": "patient_level_metrics",
+      "sha256": "e29226ead0ec72f5ea8e4b9514493215c71f16e6034dae0dca1ff90266ecdb04",
+      "zip_relative_path": "option_b_validation_results_review_bundle/02_patient_level_metrics/A_101_patient_metrics.csv"
+    },
+    {
+      "bytes": 9989,
+      "category": "cohort_summaries",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/cohort_summary.json",
+      "reason_for_inclusion": "cohort_summaries",
+      "sha256": "d9946fed5453189a3ea4c151ac2839a8dcde7481493e779f7209e7a834576378",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/A_101_cohort_summary.json"
+    },
+    {
+      "bytes": 8780,
+      "category": "high_hu_support",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/high_hu_support.json",
+      "reason_for_inclusion": "high_hu_support",
+      "sha256": "7e3ae9dc63c6bfc5c51c0a06e464e652b5d9255c6af00d349b71d5ef0b82e0fb",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/A_101_high_hu_support.json"
+    },
+    {
+      "bytes": 1288,
+      "category": "cohort_summaries",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/REPORT.md",
+      "reason_for_inclusion": "cohort_summaries",
+      "sha256": "664087ffb4d937ab1bf862b9025fd4f320f7309821e26a0b4372e46c5c011db3",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/A_101_REPORT.md"
+    },
+    {
+      "bytes": 4487,
+      "category": "evaluation_provenance",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/provenance_manifest.json",
+      "reason_for_inclusion": "evaluation_provenance",
+      "sha256": "4074f66aa34783813e7088157afbb5dba90f22fb5ce8ea3010bed808581954ca",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_A_101_provenance_manifest.json"
+    },
+    {
+      "bytes": 1522,
+      "category": "paired_effects_bootstrap",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/paired_effects.json",
+      "reason_for_inclusion": "paired_effects_bootstrap",
+      "sha256": "00d02a120571725174fb50703050d7172a57df4c432085d551e2d7f972583eea",
+      "zip_relative_path": "option_b_validation_results_review_bundle/04_paired_effects_and_bootstrap/A_101_paired_effects.json"
+    },
+    {
+      "bytes": 3835,
+      "category": "pairwise_common_support",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/common_support_pairwise_primary.csv",
+      "reason_for_inclusion": "pairwise_common_support",
+      "sha256": "73162f6909720632987883266ba8afb249c14ec1a1a20dae3d9279e145fd7159",
+      "zip_relative_path": "option_b_validation_results_review_bundle/02_patient_level_metrics/A_101_common_support_pairwise_primary.csv"
+    },
+    {
+      "bytes": 4297,
+      "category": "all_three_common_support_supplementary",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/common_support_all_three_supplementary.csv",
+      "reason_for_inclusion": "all_three_common_support_supplementary",
+      "sha256": "81edcc17cce5faff4d98787f11eee39299dc2e1612a03bd0c69dc254cebc2514",
+      "zip_relative_path": "option_b_validation_results_review_bundle/02_patient_level_metrics/A_101_common_support_all_three_supplementary.csv"
+    },
+    {
+      "bytes": 1998,
+      "category": "g4_g5_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/g4_warning.json",
+      "reason_for_inclusion": "g4_g5_decisions",
+      "sha256": "383846bd808d6777995450ea23b6260562a9468dd055b52398910c3eb3d7e43e",
+      "zip_relative_path": "option_b_validation_results_review_bundle/05_g4_g5_decisions/A_101_g4_warning.json"
+    },
+    {
+      "bytes": 120,
+      "category": "g4_g5_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/g4_warning.md",
+      "reason_for_inclusion": "g4_g5_decisions",
+      "sha256": "64f74321de1d42d092bda6920d1aabbe42b17fd525a403828705e356c6216c80",
+      "zip_relative_path": "option_b_validation_results_review_bundle/05_g4_g5_decisions/A_101_g4_warning.md"
+    },
+    {
+      "bytes": 12802,
+      "category": "g4_g5_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/g5_input.json",
+      "reason_for_inclusion": "g4_g5_decisions",
+      "sha256": "149712798ceaab9592f7d0c72e32aca06ce76253e86dfaf9d48e618e50fa52e6",
+      "zip_relative_path": "option_b_validation_results_review_bundle/05_g4_g5_decisions/A_101_g5_input.json"
+    },
+    {
+      "bytes": 3241,
+      "category": "g4_g5_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/g5_decision.json",
+      "reason_for_inclusion": "g4_g5_decisions",
+      "sha256": "2831f719968211f9a9bd7f45e265c697ff8f6a9930dec28b0a949f405d174ee2",
+      "zip_relative_path": "option_b_validation_results_review_bundle/05_g4_g5_decisions/A_101_g5_decision.json"
+    },
+    {
+      "bytes": 236,
+      "category": "g4_g5_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_A_101/g5_decision.md",
+      "reason_for_inclusion": "g4_g5_decisions",
+      "sha256": "6a408d79dc2f8144b0ab4d8062521aa4df81b4bd840a4a728845c641d9998944",
+      "zip_relative_path": "option_b_validation_results_review_bundle/05_g4_g5_decisions/A_101_g5_decision.md"
+    },
+    {
+      "bytes": 31144,
+      "category": "patient_level_metrics",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/patient_metrics.csv",
+      "reason_for_inclusion": "patient_level_metrics",
+      "sha256": "ecc9039fd37b933d588b6d345ee218e6bcff21827cbe6cad036a5b00631aa741",
+      "zip_relative_path": "option_b_validation_results_review_bundle/02_patient_level_metrics/B_101_patient_metrics.csv"
+    },
+    {
+      "bytes": 10003,
+      "category": "cohort_summaries",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/cohort_summary.json",
+      "reason_for_inclusion": "cohort_summaries",
+      "sha256": "c771623d85448e040fe359ffede23394315eca6f9e7f7ce4aacdcf3f316c00d0",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/B_101_cohort_summary.json"
+    },
+    {
+      "bytes": 8780,
+      "category": "high_hu_support",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/high_hu_support.json",
+      "reason_for_inclusion": "high_hu_support",
+      "sha256": "7e3ae9dc63c6bfc5c51c0a06e464e652b5d9255c6af00d349b71d5ef0b82e0fb",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/B_101_high_hu_support.json"
+    },
+    {
+      "bytes": 1288,
+      "category": "cohort_summaries",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/REPORT.md",
+      "reason_for_inclusion": "cohort_summaries",
+      "sha256": "59a4c3ef5ec3ef25495777908e532c95b88b51000ca696a8a76dad3ecb36cee3",
+      "zip_relative_path": "option_b_validation_results_review_bundle/03_cohort_summaries/B_101_REPORT.md"
+    },
+    {
+      "bytes": 4487,
+      "category": "evaluation_provenance",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/provenance_manifest.json",
+      "reason_for_inclusion": "evaluation_provenance",
+      "sha256": "62e38c38b08d38cda9bf3b86b7114257f4848a1a2e05434692aa484cec2f92d5",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_B_101_provenance_manifest.json"
+    },
+    {
+      "bytes": 1528,
+      "category": "paired_effects_bootstrap",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/paired_effects.json",
+      "reason_for_inclusion": "paired_effects_bootstrap",
+      "sha256": "0df59ae458605db7d9db44658ad3b870b68dfe82810f0c54d104ebfe6f69b44b",
+      "zip_relative_path": "option_b_validation_results_review_bundle/04_paired_effects_and_bootstrap/B_101_paired_effects.json"
+    },
+    {
+      "bytes": 3844,
+      "category": "pairwise_common_support",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/common_support_pairwise_primary.csv",
+      "reason_for_inclusion": "pairwise_common_support",
+      "sha256": "e21a4f022c513e5e9c9a6c2ce2f2a27249baefc953f0b3261212529eb5892cec",
+      "zip_relative_path": "option_b_validation_results_review_bundle/02_patient_level_metrics/B_101_common_support_pairwise_primary.csv"
+    },
+    {
+      "bytes": 4299,
+      "category": "all_three_common_support_supplementary",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/common_support_all_three_supplementary.csv",
+      "reason_for_inclusion": "all_three_common_support_supplementary",
+      "sha256": "5e87faabc228832cc6a92fab3b40490f2ef950d5d1acb5537b26ec4150bc9c4e",
+      "zip_relative_path": "option_b_validation_results_review_bundle/02_patient_level_metrics/B_101_common_support_all_three_supplementary.csv"
+    },
+    {
+      "bytes": 1996,
+      "category": "g4_g5_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/g4_warning.json",
+      "reason_for_inclusion": "g4_g5_decisions",
+      "sha256": "e200dedf63baea0bc1d1be3770540bdec9c6f269d7f264b95ff786b111bc6f73",
+      "zip_relative_path": "option_b_validation_results_review_bundle/05_g4_g5_decisions/B_101_g4_warning.json"
+    },
+    {
+      "bytes": 120,
+      "category": "g4_g5_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/g4_warning.md",
+      "reason_for_inclusion": "g4_g5_decisions",
+      "sha256": "64f74321de1d42d092bda6920d1aabbe42b17fd525a403828705e356c6216c80",
+      "zip_relative_path": "option_b_validation_results_review_bundle/05_g4_g5_decisions/B_101_g4_warning.md"
+    },
+    {
+      "bytes": 12804,
+      "category": "g4_g5_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/g5_input.json",
+      "reason_for_inclusion": "g4_g5_decisions",
+      "sha256": "4f3a0892e79ba5beb2b89678bd1e57e71b2745d31ea01dd9d6e5cd5f019befef",
+      "zip_relative_path": "option_b_validation_results_review_bundle/05_g4_g5_decisions/B_101_g5_input.json"
+    },
+    {
+      "bytes": 3237,
+      "category": "g4_g5_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/g5_decision.json",
+      "reason_for_inclusion": "g4_g5_decisions",
+      "sha256": "c48fd12709f1fa619c4372ebc4a6ad32b0060ef2c5166751e79753cb2b4a68b8",
+      "zip_relative_path": "option_b_validation_results_review_bundle/05_g4_g5_decisions/B_101_g5_decision.json"
+    },
+    {
+      "bytes": 236,
+      "category": "g4_g5_decisions",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/eval_B_101/g5_decision.md",
+      "reason_for_inclusion": "g4_g5_decisions",
+      "sha256": "6a408d79dc2f8144b0ab4d8062521aa4df81b4bd840a4a728845c641d9998944",
+      "zip_relative_path": "option_b_validation_results_review_bundle/05_g4_g5_decisions/B_101_g5_decision.md"
+    },
+    {
+      "bytes": 1656,
+      "category": "evaluation_logs_compact",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/arm_M0_101.stdout.log",
+      "reason_for_inclusion": "evaluation_logs_compact",
+      "sha256": "5dbfc70eab53bf7fd0a8ac8f3d0ac8f106c0e687d2cf86b00b4193b24c5377e7",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_logs/arm_M0_101.stdout.log"
+    },
+    {
+      "bytes": 0,
+      "category": "evaluation_logs_compact",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/arm_M0_101.stderr.log",
+      "reason_for_inclusion": "evaluation_logs_compact",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_logs/arm_M0_101.stderr.log"
+    },
+    {
+      "bytes": 1656,
+      "category": "evaluation_logs_compact",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/arm_M0_202.stdout.log",
+      "reason_for_inclusion": "evaluation_logs_compact",
+      "sha256": "1ff8ba302213ffe07eb0ee7b8288adb332596ba6ba2ecad647fc88cb30dab3b1",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_logs/arm_M0_202.stdout.log"
+    },
+    {
+      "bytes": 0,
+      "category": "evaluation_logs_compact",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/arm_M0_202.stderr.log",
+      "reason_for_inclusion": "evaluation_logs_compact",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_logs/arm_M0_202.stderr.log"
+    },
+    {
+      "bytes": 1847,
+      "category": "evaluation_logs_compact",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/arm_A_101.stdout.log",
+      "reason_for_inclusion": "evaluation_logs_compact",
+      "sha256": "b295b6f35ba49913e8bf73e7ec0b6516f38ad32b46f11a52109abd813f4b0a8d",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_logs/arm_A_101.stdout.log"
+    },
+    {
+      "bytes": 0,
+      "category": "evaluation_logs_compact",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/arm_A_101.stderr.log",
+      "reason_for_inclusion": "evaluation_logs_compact",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_logs/arm_A_101.stderr.log"
+    },
+    {
+      "bytes": 1847,
+      "category": "evaluation_logs_compact",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/arm_B_101.stdout.log",
+      "reason_for_inclusion": "evaluation_logs_compact",
+      "sha256": "08d24818de9b015de96d7eefb35c287916d45ecf2cb50c48eb4401ddaedf15f0",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_logs/arm_B_101.stdout.log"
+    },
+    {
+      "bytes": 0,
+      "category": "evaluation_logs_compact",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/arm_B_101.stderr.log",
+      "reason_for_inclusion": "evaluation_logs_compact",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_logs/arm_B_101.stderr.log"
+    },
+    {
+      "bytes": 5287,
+      "category": "evaluation_logs_compact",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage4/orchestrator.log",
+      "reason_for_inclusion": "evaluation_logs_compact",
+      "sha256": "933f32e8e1ab5fe3fc115d34fdf86077a89e319250c4648ae4715346c51f6ba6",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/eval_logs/stage4_orchestrator.log"
+    },
+    {
+      "bytes": 563,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/M0_101/COMPLETED.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "1e441f4f701cb72e98cc3eb357aed34f351c0ccd52348310b3cb63332ed333ff",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/M0_101/COMPLETED.json"
+    },
+    {
+      "bytes": 2186,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/M0_101/run_manifest.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "ec3848b3f6bb0f11002ec272f37f202fb716afb3b65ec242f88fbce4c8740640",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/M0_101/run_manifest.json"
+    },
+    {
+      "bytes": 917,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/M0_101/epoch_digests.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "4ba8a8d6c79a67cfd1dff71d2a761e20bc38a28828112374d4cd8b17702988ce",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/M0_101/epoch_digests.json"
+    },
+    {
+      "bytes": 3941,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/M0_101/epoch_logs.jsonl",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "9437be85a2af7df0ce9f8c3b1bb6a4ed30d80bfef1918a9d44f4ce3646b3372e",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/M0_101/epoch_logs.jsonl"
+    },
+    {
+      "bytes": 563,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/M0_202/COMPLETED.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "106a1d3a9b4f3dc98399fbb5bc577547eec464ffa0458aec70f7d98c57e34571",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/M0_202/COMPLETED.json"
+    },
+    {
+      "bytes": 2186,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/M0_202/run_manifest.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "72a28db1a904647d3dddd9b0c0eab3f2934f032eba5628e0d0536b0cc7766057",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/M0_202/run_manifest.json"
+    },
+    {
+      "bytes": 917,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/M0_202/epoch_digests.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "7778641665a6aafe785ad0f6d8bda7493e22df1a21cb645621cde4e058a8b230",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/M0_202/epoch_digests.json"
+    },
+    {
+      "bytes": 3887,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/M0_202/epoch_logs.jsonl",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "efbf64c18a6048164088f4c272c77c0e3c9694572d218bd1ddf6ee55360c23bb",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/M0_202/epoch_logs.jsonl"
+    },
+    {
+      "bytes": 560,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/A_101/COMPLETED.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "41ad22884793a63fea86a2db2c732d8f4f5a905a10ddeec7ee260b207a83a4c5",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/A_101/COMPLETED.json"
+    },
+    {
+      "bytes": 2200,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/A_101/run_manifest.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "27ebbfb5a8db1b1f9fbc0c8b788b69d10a70cc4338beff76a5a11e4f5eef9c43",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/A_101/run_manifest.json"
+    },
+    {
+      "bytes": 917,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/A_101/epoch_digests.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "4ba8a8d6c79a67cfd1dff71d2a761e20bc38a28828112374d4cd8b17702988ce",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/A_101/epoch_digests.json"
+    },
+    {
+      "bytes": 4283,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/A_101/epoch_logs.jsonl",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "99ff53085e8b87e4aba00ea57f1b637379a83d453b4da2e8cb78b2536d9f78f6",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/A_101/epoch_logs.jsonl"
+    },
+    {
+      "bytes": 560,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/B_101/COMPLETED.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "c496409adde9cc26becb799d33c65be1b290541bf5257babe22d902940df86f9",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/B_101/COMPLETED.json"
+    },
+    {
+      "bytes": 2201,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/B_101/run_manifest.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "e70ce6b6725c664adff7cf1242eb09ac0ea527eef39597e50afb3737ada7de46",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/B_101/run_manifest.json"
+    },
+    {
+      "bytes": 917,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/B_101/epoch_digests.json",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "4ba8a8d6c79a67cfd1dff71d2a761e20bc38a28828112374d4cd8b17702988ce",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/B_101/epoch_digests.json"
+    },
+    {
+      "bytes": 4320,
+      "category": "training_run_manifests",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/B_101/epoch_logs.jsonl",
+      "reason_for_inclusion": "training_run_manifests",
+      "sha256": "472d3f78e3ebbbe38b5f95ee27b45cf7890a003f0ea5619265c580b46dfec73b",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/runs/B_101/epoch_logs.jsonl"
+    },
+    {
+      "bytes": 1278,
+      "category": "seed101_digest_metadata",
+      "original_repo_relative_path": "outputs/runs/option_b_initial_pilot_overnight_20261124_233114/_seed101_digest_store/seed101_draw_digest_reference.json",
+      "reason_for_inclusion": "seed101_digest_metadata",
+      "sha256": "c7cf8698607dea8cec03aa655cc049435dea5790c5a0f760453d5dd8b569b3b0",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/seed101_draw_digest_reference.json"
+    },
+    {
+      "bytes": 2298,
+      "category": "checkpoint_integrity_hashes_only",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/checkpoint_hash_audit.csv",
+      "reason_for_inclusion": "checkpoint_integrity_hashes_only",
+      "sha256": "d54c2598693640e392ae466fc152ac0e6946c01bb2958a4575a05739f80a85b0",
+      "zip_relative_path": "option_b_validation_results_review_bundle/08_git_and_integrity/checkpoint_hash_audit.csv"
+    },
+    {
+      "bytes": 5283,
+      "category": "checkpoint_integrity_hashes_only",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage0/CHECKPOINT_SHA256_INDEX.json",
+      "reason_for_inclusion": "checkpoint_integrity_hashes_only",
+      "sha256": "49095f6b619ce746a15a25faa947c02cd7096454826e9b0eb3b005f67ddeb2dc",
+      "zip_relative_path": "option_b_validation_results_review_bundle/08_git_and_integrity/CHECKPOINT_SHA256_INDEX.json"
+    },
+    {
+      "bytes": 108,
+      "category": "integrity_gates",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage1/stage1_gate.json",
+      "reason_for_inclusion": "integrity_gates",
+      "sha256": "97706cfe5de3b1339fc91b6220d8e0466a432a6fcc66c3087eb3a7d0006bff6f",
+      "zip_relative_path": "option_b_validation_results_review_bundle/08_git_and_integrity/stage1_gate.json"
+    },
+    {
+      "bytes": 13067,
+      "category": "integrity_gates",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage1/stage1_run_integrity.json",
+      "reason_for_inclusion": "integrity_gates",
+      "sha256": "658b619b0f68b8adfad1ac532138986694a9c52d7db5117742881eda5a8e57ea",
+      "zip_relative_path": "option_b_validation_results_review_bundle/08_git_and_integrity/stage1_run_integrity.json"
+    },
+    {
+      "bytes": 4682,
+      "category": "integrity_gates",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage1/stage1_checkpoint_loadability.json",
+      "reason_for_inclusion": "integrity_gates",
+      "sha256": "1f553a83f12e758179b385133d745fe426ce6398565cdadb660afdbfa1fde692",
+      "zip_relative_path": "option_b_validation_results_review_bundle/08_git_and_integrity/stage1_checkpoint_loadability.json"
+    },
+    {
+      "bytes": 199,
+      "category": "arm_configs",
+      "original_repo_relative_path": "configs/occupancy_intensity_pilot/M0_101.yaml",
+      "reason_for_inclusion": "arm_configs",
+      "sha256": "c9c73aac58edf38abd0d93d10b56dca9958e8e27b335ec33cd333351cb8f8799",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/configs/M0_101.yaml"
+    },
+    {
+      "bytes": 199,
+      "category": "arm_configs",
+      "original_repo_relative_path": "configs/occupancy_intensity_pilot/M0_202.yaml",
+      "reason_for_inclusion": "arm_configs",
+      "sha256": "3d31f11ec546feb4cb83f23926939b6c57c63d93ce31bc0e26f41cd9cc0da9bf",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/configs/M0_202.yaml"
+    },
+    {
+      "bytes": 212,
+      "category": "arm_configs",
+      "original_repo_relative_path": "configs/occupancy_intensity_pilot/A_101.yaml",
+      "reason_for_inclusion": "arm_configs",
+      "sha256": "812b611ac90e7704995d0d3e212145c08019034ac4f4ba02ba6a821af11c02e9",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/configs/A_101.yaml"
+    },
+    {
+      "bytes": 213,
+      "category": "arm_configs",
+      "original_repo_relative_path": "configs/occupancy_intensity_pilot/B_101.yaml",
+      "reason_for_inclusion": "arm_configs",
+      "sha256": "b91602ac0411dd78684bfd71ee315e9c509d7f8b0df2139fb903375191af3cce",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/configs/B_101.yaml"
+    },
+    {
+      "bytes": 1246,
+      "category": "arm_configs",
+      "original_repo_relative_path": "configs/occupancy_intensity_pilot/_base_option_b.yaml",
+      "reason_for_inclusion": "arm_configs",
+      "sha256": "f0a2e1d9740e80a92a37f9ec74dbc01f5e254ecdcc4b111687c315d65472f989",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/configs/_base_option_b.yaml"
+    },
+    {
+      "bytes": 417,
+      "category": "overnight_completion_summaries",
+      "original_repo_relative_path": "outputs/reports/option_b_initial_pilot_overnight_20261124_233114/SUMMARY.md",
+      "reason_for_inclusion": "overnight_completion_summaries",
+      "sha256": "b89e7f8f5648336d7d429f746e3964462598ea127d1a7ad256a42b73b720380e",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/overnight_reports/SUMMARY.md"
+    },
+    {
+      "bytes": 6313,
+      "category": "overnight_completion_summaries",
+      "original_repo_relative_path": "outputs/reports/option_b_initial_pilot_overnight_20261124_233114/FINAL_STATUS.json",
+      "reason_for_inclusion": "overnight_completion_summaries",
+      "sha256": "3ea9bf0ca10706ffd9b95412607c58bf786b9b0b4201a6cf76d5c3a8b1392684",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/overnight_reports/FINAL_STATUS.json"
+    },
+    {
+      "bytes": 6313,
+      "category": "overnight_completion_summaries",
+      "original_repo_relative_path": "outputs/reports/option_b_initial_pilot_overnight_20261124_233114/RUN_COMPLETE.json",
+      "reason_for_inclusion": "overnight_completion_summaries",
+      "sha256": "3ea9bf0ca10706ffd9b95412607c58bf786b9b0b4201a6cf76d5c3a8b1392684",
+      "zip_relative_path": "option_b_validation_results_review_bundle/06_training_provenance/overnight_reports/RUN_COMPLETE.json"
+    },
+    {
+      "bytes": 14560,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "scripts/eval_option_b_protocol_a_validation.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "4667586e547c4c4b1e98e87643a9d06b717eff373f414bdcf385551e8864229b",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/scripts/eval_option_b_protocol_a_validation.py"
+    },
+    {
+      "bytes": 6131,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/g4_warning.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "48b0a56bfefbd53df7180acb6394973be12a2cd7dd2e6f6bb9afbaf84f688d76",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/g4_warning.py"
+    },
+    {
+      "bytes": 9839,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/pilot_decision_harness.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "c45add533021443dcfcc859c1f0339b3d8bf84473fe309b6626e519b51083b45",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/pilot_decision_harness.py"
+    },
+    {
+      "bytes": 650,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/__init__.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "e8ed268167cf9a7072264a905adc1e8021417ec73f4a33e69c2249bc79b72399",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/__init__.py"
+    },
+    {
+      "bytes": 7870,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/aggregation.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "5cb36d87b310f1facdde6d00e248165a0af5ef45f6bcc3d1bb29b1f688ee1c92",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/aggregation.py"
+    },
+    {
+      "bytes": 5499,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/artefacts.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "7025a922788533d2adf8fbcf6815888a971b83d1be3279c8ac34929c921fc33d",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/artefacts.py"
+    },
+    {
+      "bytes": 2938,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/constants.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "12ede3a1a07279b9ebc2dcd21f3be732eaf3592ea43627b1df35f049c2c5ec87",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/constants.py"
+    },
+    {
+      "bytes": 9649,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/edge_through_plane.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "acf66cddce3898a40c0a71ea0c7e355698c559c7975872d907569a9fc553d89f",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/edge_through_plane.py"
+    },
+    {
+      "bytes": 10552,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/g45_adapters.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "46b5ed1a8b2c8a1db6cfcd8e532f41c005504faa9e8e4f02e86354ebf5afcc2b",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/g45_adapters.py"
+    },
+    {
+      "bytes": 2162,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/geometry.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "81d630234ab0e8dced0480186b52e19d12b360b18c79bfcab3b42f5df2a906b8",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/geometry.py"
+    },
+    {
+      "bytes": 9029,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/high_hu_support.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "dd2b2b61237263eb2178d7676fcd1dd2475a7e98884c9052d484281108e897fe",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/high_hu_support.py"
+    },
+    {
+      "bytes": 8278,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/occupancy_ext.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "35b6ca6ce7f52e95f438b9838a5429b75c9cdf0a35c96aaad6865005a3ba529f",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/occupancy_ext.py"
+    },
+    {
+      "bytes": 3925,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/patient_metrics.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "8c556c8505be60b875e0582b8a52a2d38522d13b6be2fa6f8a0e61facac4db61",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/patient_metrics.py"
+    },
+    {
+      "bytes": 15058,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/pipeline.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "02e84b4459e077797f39faf8c5a5eda93933935afbd013b2f4344a140af21851",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/pipeline.py"
+    },
+    {
+      "bytes": 13259,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/real_data.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "d797a3a1ee2641c39f5e0679335181f0faca5cb0096ac855a6909198d55ca8d1",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/real_data.py"
+    },
+    {
+      "bytes": 2783,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/run_metadata.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "d52895504cbcb1c502f6018ee3e896dbac77943a16b8a6fb8488d4e60e2f2a96",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/run_metadata.py"
+    },
+    {
+      "bytes": 6878,
+      "category": "evaluation_implementation_reference",
+      "original_repo_relative_path": "src/synthrad_sct/evaluation/option_b_protocol_a/safety.py",
+      "reason_for_inclusion": "evaluation_implementation_reference",
+      "sha256": "30f2958f72faa33ed0734c17248625da9360ae0c9da7cb560e5d2d473d3b1355",
+      "zip_relative_path": "option_b_validation_results_review_bundle/07_evaluation_code_reference/src/synthrad_sct/evaluation/option_b_protocol_a/safety.py"
+    },
+    {
+      "bytes": 2466,
+      "category": "git_snapshot",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/git_status_short_final.txt",
+      "reason_for_inclusion": "git_snapshot",
+      "sha256": "366603889b4d3b2442c55d16d222810198bfad2498cdbe5363542ffac63769a5",
+      "zip_relative_path": "option_b_validation_results_review_bundle/08_git_and_integrity/git_status_short_final.txt"
+    },
+    {
+      "bytes": 786,
+      "category": "git_snapshot",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage0/baseline.txt",
+      "reason_for_inclusion": "git_snapshot",
+      "sha256": "d64f93f804bd0940b4e561424b6f0e771e3097a13d93ac3a2a0eab8a67eb05bf",
+      "zip_relative_path": "option_b_validation_results_review_bundle/08_git_and_integrity/stage0_baseline.txt"
+    },
+    {
+      "bytes": 2466,
+      "category": "git_snapshot",
+      "original_repo_relative_path": "outputs/reports/option_b_protocol_a_validation_real_20261125_223515/stage0/git_status_short.txt",
+      "reason_for_inclusion": "git_snapshot",
+      "sha256": "366603889b4d3b2442c55d16d222810198bfad2498cdbe5363542ffac63769a5",
+      "zip_relative_path": "option_b_validation_results_review_bundle/08_git_and_integrity/stage0_git_status_short.txt"
+    },
+    {
+      "bytes": 1614,
+      "category": "bundle_readme",
+      "original_repo_relative_path": "(generated)",
+      "reason_for_inclusion": "human orientation for independent review",
+      "sha256": "25320635a1bf5e725d9a05ca95213149b5a155b342129cdd88547eabcd318c1f",
+      "zip_relative_path": "option_b_validation_results_review_bundle/README.md"
+    },
+    {
+      "bytes": 53588,
+      "category": "bundle_manifest",
+      "original_repo_relative_path": "(generated)",
+      "reason_for_inclusion": "integrity + provenance index (lists all other files)",
+      "sha256": "585c5516d2b6772ec6cf2c5315b373167b7bcc5616d0cfc183164f34e66a1434",
+      "zip_relative_path": "option_b_validation_results_review_bundle/manifest.json"
+    }
+  ],
+  "missing": [],
+  "n_files": 110,
+  "overnight_run_root": "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114",
+  "primary_checkpoint_epoch": 12,
+  "report_root": "<W5>\\outputs\\reports\\option_b_protocol_a_validation_real_20261125_223515",
+  "repository_branch": "experiment/native-fov-patch-unet-2026-11-21",
+  "repository_head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b",
+  "total_uncompressed_bytes": 571664,
+  "validation_cohort": {
+    "center_counts": {
+      "A": 14,
+      "C": 10
+    },
+    "centers": [
+      "A",
+      "C"
+    ],
+    "n": 24,
+    "split": "validation",
+    "split_seed": 42,
+    "task": "head_neck",
+    "test_data_included": false
+  },
+  "verification_errors": [],
+  "verification_passed": true,
+  "zip_bytes": 199964,
+  "zip_path": "<W5>\\outputs\\reports\\option_b_validation_results_review_bundle_20261126\\option_b_validation_results_review_bundle_20261126.zip",
+  "zip_sha256": "bbcad728f4c8f88fc8d730e86de5835e338bf003c591d33c964997bf4b1baea4"
+}

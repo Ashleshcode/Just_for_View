@@ -1,0 +1,18 @@
+{
+  "stage0": "PASS",
+  "stage1_inputs": "PASS",
+  "stage2_bias_shift": "BLOCKED_NO_SAVED_PREDICTIONS",
+  "stage3_precision_recall": "BLOCKED_NO_SAVED_PREDICTIONS",
+  "n_inventory_files": 39,
+  "n_prediction_volume_files_found": 0,
+  "prediction_volume_hits": [],
+  "reason_stages_2_3_blocked": "Protocol A pipeline hashed each prediction (prediction_sha256) and did not retain full native-volume prediction arrays. No .npy/.nii/.mha prediction volumes exist under the validation report root. Task forbids regenerating predictions via new inference.",
+  "pipeline_code_note": "src/synthrad_sct/evaluation/option_b_protocol_a/pipeline.py hashes pred and drops volume",
+  "patient_metric_tables_complete": true,
+  "expected_n_patients": 24,
+  "expected_centers": {
+    "A": 14,
+    "C": 10
+  },
+  "timestamp_utc": "2026-11-26T12:30:42.572411+00:00"
+}

@@ -1,0 +1,14 @@
+[
+  {"step": "protocol_freeze", "cmd": "python scripts/final_rbf_freeze_record.py 00_protocol_freeze_record.json"},
+  {"step": "code_amendment_00b", "cmd": "python scripts/final_rbf_freeze_record.py 00b_code_amendment_index_path_resolution.json", "note": "relative NPZ paths in index.json resolved against main repo root"},
+  {"step": "calibration", "cmd": "python scripts/final_rbf_calibrate.py", "data": "training patients only (n=110)"},
+  {"step": "gpu_dry_check", "cmd": "python scripts/final_rbf_dry_check.py"},
+  {"step": "tests", "cmd": "python -m pytest (grouped; see pytest_*.txt)"},
+  {"step": "pretraining_freeze", "cmd": "python scripts/final_rbf_freeze_record.py 01_pretraining_freeze_record.json"},
+  {"step": "pretraining_amendment_01b", "cmd": "python scripts/final_rbf_freeze_record.py 01b_pretraining_amendment_launcher_log_encoding.json", "note": "launcher preflight log parsing made encoding-aware; no training code change"},
+  {"step": "training", "cmd": "python scripts/final_rbf_launch.py", "env_child_only": "FINAL_RBF_TRAINING_AUTHORISED=RBF-301|RBF-302|RBF-303", "children": "python scripts/final_rbf_train.py --run-id RBF-301/302/303 (sequential)"},
+  {"step": "pre_evaluation_freeze", "cmd": "python scripts/final_rbf_freeze_record.py 02_pre_evaluation_freeze_record.json", "note": "training source unchanged vs 01b; eval/report scripts and their tests added; 9/9 checkpoint SHA256 verified"},
+  {"step": "one_time_validation_evaluation", "cmd": "python -u scripts/final_rbf_eval_validation.py", "env_child_only": "FINAL_RBF_VALIDATION_EVAL_AUTHORISED=RBF-ONE-TIME-VALIDATION", "exit_code": 0},
+  {"step": "posthoc_v1_crosscheck", "cmd": "inline pandas: patient_metrics_V1.csv vs historical native_val_comparison/patient_metrics_n24.csv model=='unet_l1_ssim'", "note": "corrects reference row used by eval script sanity check (it compared against 'baseline' = Pix2Pix); not decision-affecting"},
+  {"step": "report_build", "cmd": "python scripts/final_rbf_report.py"}
+]

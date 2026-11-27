@@ -1,0 +1,28 @@
+# ENGINEERING SMOKE ONLY — not a scientific run.
+_base: unet_l1_ssim_native_patch_256_hn_seed42.yaml
+
+project:
+  name: unet_l1_ssim_native_patch_smoke
+
+patch_training:
+  smoke_draws: 40
+  record_full_draws: true
+  lru_capacity: 2
+  native_cache_dir: outputs/native_volume_cache_smoke
+  val_catalogue_path: outputs/native_patch_val_catalogue_smoke.json
+
+training:
+  epochs: 1
+  batch_size: 2
+  amp: true
+  max_batches_per_epoch: 20
+  num_workers: 0
+  save_every: 1
+  validate_every: 1
+
+early_stopping:
+  enabled: false
+
+validation:
+  # Full 768 catalogue still used for monitor once; catalogue build may be slow.
+  patches_per_patient: 32

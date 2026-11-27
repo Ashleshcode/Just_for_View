@@ -1,0 +1,145 @@
+{
+  "task": "option_b_protocol_a_validation_pipeline_coding_20261124",
+  "starting_head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b",
+  "ending_head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b",
+  "branch": "experiment/native-fov-patch-unet-2026-11-21",
+  "head_unchanged": true,
+  "branch_unchanged": true,
+  "staged": false,
+  "committed": false,
+  "pushed": false,
+  "option_b_training_authorised_set": false,
+  "option_b_validation_eval_authorised_set": false,
+  "training_executed": false,
+  "inference_executed_on_real_data": false,
+  "validation_evaluation_executed_on_real_data": false,
+  "test_evaluation_executed": false,
+  "patient_arrays_or_caches_accessed": false,
+  "real_checkpoints_accessed": false,
+  "cuda_initialised": false,
+  "pilot_arm_launched": false,
+  "historical_train_native_patch_altered": false,
+  "historical_evaluation_paths_altered": false,
+  "test_counts": {
+    "option_b_pilot_suite_including_protocol_a": 94,
+    "protocol_a_pipeline_module": 26,
+    "historical_native_patch_losses": 13,
+    "historical_dense_bone_loss": 11,
+    "total_executed": 118,
+    "failed": 0
+  },
+  "files_added_or_modified_by_this_task": [
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/__init__.py",
+      "sha256": "e8ed268167cf9a7072264a905adc1e8021417ec73f4a33e69c2249bc79b72399",
+      "bytes": 650
+    },
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/constants.py",
+      "sha256": "471a7f82e1cca3d72178e0a5d20b0774239f24e5427dd78d5afd32f60c3d37de",
+      "bytes": 1892
+    },
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/safety.py",
+      "sha256": "30f2958f72faa33ed0734c17248625da9360ae0c9da7cb560e5d2d473d3b1355",
+      "bytes": 6878
+    },
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/geometry.py",
+      "sha256": "81d630234ab0e8dced0480186b52e19d12b360b18c79bfcab3b42f5df2a906b8",
+      "bytes": 2162
+    },
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/occupancy_ext.py",
+      "sha256": "a07946edaace016d00e1b7cbc2a173308e27c5121058535290902319e659e842",
+      "bytes": 5772
+    },
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/edge_through_plane.py",
+      "sha256": "acf66cddce3898a40c0a71ea0c7e355698c559c7975872d907569a9fc553d89f",
+      "bytes": 9649
+    },
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/patient_metrics.py",
+      "sha256": "8c556c8505be60b875e0582b8a52a2d38522d13b6be2fa6f8a0e61facac4db61",
+      "bytes": 3925
+    },
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/aggregation.py",
+      "sha256": "5cb36d87b310f1facdde6d00e248165a0af5ef45f6bcc3d1bb29b1f688ee1c92",
+      "bytes": 7870
+    },
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/artefacts.py",
+      "sha256": "671c1ce34ec578f0f63261a1eddc72ae15ad9c96b51dccf709b7d9ce21af223a",
+      "bytes": 4448
+    },
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/g45_adapters.py",
+      "sha256": "f71cf28271099379a9814d4b12e0b836dc60f53d58bcdc1fbf6faeed62be3494",
+      "bytes": 5458
+    },
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/run_metadata.py",
+      "sha256": "d52895504cbcb1c502f6018ee3e896dbac77943a16b8a6fb8488d4e60e2f2a96",
+      "bytes": 2783
+    },
+    {
+      "path": "src/synthrad_sct/evaluation/option_b_protocol_a/pipeline.py",
+      "sha256": "35c09549d8c67af24fd9d46632ff5ae5cab50708e02e00218bea90acfc261b57",
+      "bytes": 10877
+    },
+    {
+      "path": "scripts/eval_option_b_protocol_a_validation.py",
+      "sha256": "a8b298b6374c45b41f1b9b1902238c32d28d5e069910e3b52feb29db2eda0570",
+      "bytes": 5309
+    },
+    {
+      "path": "docs/OPTION_B_PROTOCOL_A_VALIDATION_EVAL.md",
+      "sha256": "8f81ddeed772edfa8b6442ebc8faefffb5f9701cb8ae5d072058afe515894e75",
+      "bytes": 2357
+    },
+    {
+      "path": "tests/occupancy_intensity_pilot/test_option_b_protocol_a_validation_pipeline.py",
+      "sha256": "3e0b57f73603b522f2a5e77e6c4b0aaccb512d20528466fdd5e85ddf5b42c52a",
+      "bytes": 18992
+    },
+    {
+      "path": "outputs/reports/option_b_protocol_a_validation_pipeline_coding_audit_20261124/implementation_trace.md",
+      "sha256": "64cbe74fa22fa72143ad4fb8fd6ec9e9f58ab15c4700d7d4182b7852fce00397",
+      "bytes": 3020
+    },
+    {
+      "path": "outputs/reports/option_b_protocol_a_validation_pipeline_coding_audit_20261124/PLAN.md",
+      "sha256": "9729482c961014b18976d2d259e60b2d94fdc6856750513f8a06b5a1ccd42eea",
+      "bytes": 805
+    },
+    {
+      "path": "outputs/reports/option_b_protocol_a_validation_pipeline_coding_audit_20261124/REPORT.md",
+      "sha256": "0b686317536e8c174f18855685679fdaf9072f1e7ff8f5584873e0861d5429e8",
+      "bytes": 1908
+    },
+    {
+      "path": "outputs/reports/option_b_protocol_a_validation_pipeline_coding_audit_20261124/run_readiness_checklist.md",
+      "sha256": "9cf5f50a932d56a85dab015213fee5ddf08dee9864044ce4ae17f51bdf0db5f4",
+      "bytes": 1271
+    },
+    {
+      "path": "outputs/reports/option_b_protocol_a_validation_pipeline_coding_audit_20261124/test_results.txt",
+      "sha256": "a62996a1dedaa00b20e91bc99ff2f6289bfcca9ca793851843664dbacced17de",
+      "bytes": 4382
+    },
+    {
+      "path": "outputs/reports/option_b_protocol_a_validation_pipeline_coding_audit_20261124/unresolved_items.md",
+      "sha256": "c4a6cd4393610fc258ee2ca72c0f27cdb70027f507258d305978d6f58799cb58",
+      "bytes": 1495
+    },
+    {
+      "path": "outputs/reports/option_b_protocol_a_validation_pipeline_coding_audit_20261124/provenance_manifest.json",
+      "sha256": "0a39d7a205a907f54e149cd55f9046303c8f4d19be20808002f9b6dd640155c5",
+      "bytes": 5735
+    }
+  ],
+  "preexisting_dirty_untracked_preserved": true,
+  "notes": "NO REAL-DATA EVALUATION PERFORMED. Synthetic CPU tests only."
+}

@@ -1,0 +1,94 @@
+{
+  "report_id": "dosimetry_readiness_audit_20261127_084803",
+  "generated_utc": "2026-11-27T03:21:14Z",
+  "mode": "read_only_audit",
+  "project_roots": [
+    "<W1>",
+    "<W5>"
+  ],
+  "selected_model": "Frozen V1 full-FOV U-Net",
+  "checkpoint_sha256_from_docs_only": "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+  "checkpoint_bytes_accessed": false,
+  "sealed_test_accessed": false,
+  "training_performed": false,
+  "inference_performed": false,
+  "registration_performed": false,
+  "dose_calculation_performed": false,
+  "git_changes_made": false,
+  "overall_readiness_class": "C",
+  "meta": {
+    "n_train_val_cases": 134,
+    "n_v1_val_sct_mha": 24,
+    "n_bcr_v1_sct_mha": 24,
+    "val_best_mae_epoch70_n": 24,
+    "n_dcm": 0,
+    "readiness": "C"
+  },
+  "artefacts": [
+    {
+      "relative_path": "anonymised_case_availability.csv",
+      "bytes": 27739,
+      "sha256": "dcfb918103192970569ff1515989817277d84fd057bd758a33da1a248b80d9ce"
+    },
+    {
+      "relative_path": "AUDIT_ROOT.txt",
+      "bytes": 95,
+      "sha256": "eee94ec75b49f350eed8524ae225eb78878d79ea8694b762d8f08fd55b2980d2"
+    },
+    {
+      "relative_path": "data_inventory.csv",
+      "bytes": 17549,
+      "sha256": "36ebe3b52fb4e2cac0820ef356cea6eb11eb8888556da0e0364c5669758cd21e"
+    },
+    {
+      "relative_path": "dicom_rt_inventory.csv",
+      "bytes": 875,
+      "sha256": "b092d636850e0ca1bae5f4d7d0d5f4f9c17cc6898f0a5973c9c72cd6fb4b5b9c"
+    },
+    {
+      "relative_path": "dosimetric_protocol.md",
+      "bytes": 6164,
+      "sha256": "11288a34e820a0ab8fdbb8922a295b5cb4b7f25d4b7c2e5335cc0e67285b5e5e"
+    },
+    {
+      "relative_path": "geometry_readiness.md",
+      "bytes": 2832,
+      "sha256": "ccacf61b69cb44b549adb583f7134432eaaf0615150a3da9b18b1c623d8f2093"
+    },
+    {
+      "relative_path": "qa_checklist.md",
+      "bytes": 2031,
+      "sha256": "a97a72af25b4430c6bd19da84297a46c4ba0d0acf51cd207cd6e74a535dfaed9"
+    },
+    {
+      "relative_path": "registration_qc_summary_keys.json",
+      "bytes": 1758,
+      "sha256": "fe4b4080e45601d175ba8133e1f17b95404c1937bb5e71363a77f0a03511db5a"
+    },
+    {
+      "relative_path": "REPORT.md",
+      "bytes": 5006,
+      "sha256": "b4b88f756448375eae769088f7448fa93ac06d576a2ca486527cfecd1d1960e7"
+    },
+    {
+      "relative_path": "sct_prediction_inventory.json",
+      "bytes": 2210,
+      "sha256": "32f17436e0af12fb255e5f22e61c207d404b19f44c40894c76937c526a6c6e2b"
+    },
+    {
+      "relative_path": "stage1_dicom_summary.json",
+      "bytes": 588,
+      "sha256": "74fbbba4f76648b2827c3f0263b0c9bad0ea01351701fb6c4d9f7090486470f4"
+    },
+    {
+      "relative_path": "stage1_mha_summary.json",
+      "bytes": 279,
+      "sha256": "23d0d7c1e2431f4f5f52feede3a73f301aebf6791c5de827c4e548771c00dc3a"
+    },
+    {
+      "relative_path": "tps_inventory.md",
+      "bytes": 2046,
+      "sha256": "6b8fa6a3f6bf32ec29f4c83ae19ac924c24f43c5418c43942b4e46f94e2b61ce"
+    }
+  ]
+}

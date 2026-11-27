@@ -1,0 +1,55 @@
+# Adaptive tissue-weighting experiment (DWA-inspired) on HN Centers A+C.
+# Does NOT replace baseline or fixed bonew2 configs/checkpoints.
+# Checkpoint selection and early stopping use validation only (never test).
+_base: pix2pix_256.yaml
+
+project:
+  name: pix2pix_256_hn_adaptive_tissue
+
+loss:
+  adversarial_weight: 1.0
+  l1_weight: 100.0
+  # Fixed bone weighting must stay off when adaptive tissue weighting is on.
+  bone_weighted_l1:
+    enabled: false
+    bone_hu_threshold: 200.0
+    bone_weight: 2.0
+    base_weight: 1.0
+    normalize_weights: true
+  adaptive_tissue_l1:
+    enabled: true
+    air_hu_max: -500.0
+    soft_hu_min: -500.0
+    soft_hu_max: 200.0
+    bone_hu_min: 200.0
+    normalize_weights: true
+    initial_weights:
+      air: 1.0
+      soft: 1.0
+      bone: 1.0
+    controller:
+      method: dwa
+      temperature: 2.0
+      min_weight: 0.7
+      max_weight: 1.5
+      smoothing: 0.25
+      max_relative_change: 0.10
+      update_interval_epochs: 2
+
+training:
+  epochs: 100
+  batch_size: 2
+  validate_every: 2
+  save_every: 5
+
+early_stopping:
+  enabled: true
+  monitor: val_mae
+  mode: min
+  min_epochs: 50
+  patience: 10
+  min_delta: 0.5
+
+# Isolate adaptive-loss overhead: no unrelated performance optimizations.
+performance:
+  reuse_generator_forward: false

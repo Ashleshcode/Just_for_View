@@ -1,0 +1,16 @@
+{
+  "stage0": "PASS",
+  "stage1": "PASS",
+  "stage2": "PASS",
+  "stage3": "PASS",
+  "stage4": "PASS_COMPLETE",
+  "stage5": "PASS",
+  "stage6": "PASS",
+  "four_arm_comparison_complete": true,
+  "c101_launched": false,
+  "test_eval_launched": false,
+  "training_auth_set": false,
+  "finished_utc": "2026-11-25T18:07:07.006798+00:00",
+  "branch": "experiment/native-fov-patch-unet-2026-11-21",
+  "head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b"
+}

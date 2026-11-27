@@ -1,0 +1,30 @@
+_base: base.yaml
+
+project:
+  name: debug_pipeline
+
+model:
+  base_channels: 16
+  num_downs: 6
+
+# image_size must match the preprocessed NPZ index (full baseline uses 256).
+preprocessing:
+  image_size: [256, 256]
+
+augmentation:
+  enabled: false
+
+training:
+  epochs: 2
+  batch_size: 1
+  num_workers: 0
+  amp: false
+  debug: true
+  max_batches_per_epoch: 2
+  save_every: 1
+  validate_every: 1
+
+
+scheduler:
+  decay_start_epoch: 1
+  total_epochs: 2

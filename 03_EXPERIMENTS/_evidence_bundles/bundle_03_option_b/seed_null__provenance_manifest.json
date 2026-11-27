@@ -1,0 +1,72 @@
+{
+  "report_root": "<W5>\\outputs\\reports\\option_b_seed_null_bias_shift_pr_audit_20261126",
+  "branch": "experiment/native-fov-patch-unet-2026-11-21",
+  "head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b",
+  "validation_report": "<W5>\\outputs\\reports\\option_b_protocol_a_validation_real_20261125_223515",
+  "overnight_run": "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114",
+  "stage_status": {
+    "stage0": "PASS",
+    "stage1": "COMPLETE",
+    "stage2": "BLOCKED_NO_SAVED_PREDICTIONS",
+    "stage3": "BLOCKED_NO_SAVED_PREDICTIONS"
+  },
+  "patient_n": 24,
+  "centers": {
+    "A": 14,
+    "C": 10
+  },
+  "bootstrap": {
+    "n": 10000,
+    "seed": 42,
+    "stratified": true
+  },
+  "no_test_access": true,
+  "no_inference": true,
+  "no_training": true,
+  "no_g5_rerun": true,
+  "python": "3.11.7",
+  "created_utc": "2026-11-26T12:30:55.154162+00:00",
+  "input_inventory": "input_inventory.csv",
+  "output_hashes": {
+    "direction_counts_by_endpoint.csv": {
+      "bytes": 5476,
+      "sha256": "9a5501f928ea85ee87bfe84e684d20d2cc9fff4a2bc1592bc3affcba7a127021"
+    },
+    "input_inventory.csv": {
+      "bytes": 8566,
+      "sha256": "c41b62716003cd5adcffefdb5db785350b8794734d51125120dd23b772a1693d"
+    },
+    "protocol_decisions_frozen_copy.md": {
+      "bytes": 2312,
+      "sha256": "87711512e59eebe252678489518f90f9400f258e8f2e645f05476c4f832e392e"
+    },
+    "REPORT.md": {
+      "bytes": 5484,
+      "sha256": "bcdd6765749e04e1d6e7dd8786b4b40eefae806b51f404650443f82bfbee87d0"
+    },
+    "run_log.txt": {
+      "bytes": 487,
+      "sha256": "92dbf971808c6e4128b99c3866ac824ec6b8952ae91dbc81787c98d3e0f093b2"
+    },
+    "seed_null_effects_and_bootstrap.csv": {
+      "bytes": 39412,
+      "sha256": "6414d3dd3eb225af272d72079eb38e27b86d272d6e2a3a2d3d947dd5afc8760c"
+    },
+    "seed_null_patient_differences.csv": {
+      "bytes": 275927,
+      "sha256": "9a20427f4e0abae397971d67d1612dcdb5c0e76fc8ee6b3738714b06139e5731"
+    },
+    "seed_null_results.md": {
+      "bytes": 2122,
+      "sha256": "1cbcbda27c86664fa0a0b211d5de6a5f5a9f5d9284d38a7bacce0f7158cac884"
+    },
+    "stage0_data_availability.json": {
+      "bytes": 867,
+      "sha256": "3ed875dbc996244d82f807c98d5c7718d428a39b3c18bf6bae02612ad3d9369f"
+    },
+    "two_control_reference_sensitivity.csv": {
+      "bytes": 10089,
+      "sha256": "142cf5fef805a7859e2d2a78ec39cb5de454c30d16710cdf763f1b5bc5c7fdc5"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Short screening run for code/perf verification — NOT a converged research result.
+# Uses HN A+C, frozen seed-42 split, same model/loss as bonew2 parent.
+_base: pix2pix_256_hn_bonew2_fast.yaml
+
+project:
+  name: pix2pix_256_hn_screening
+
+training:
+  epochs: 25
+  max_batches_per_epoch: 1000
+  validate_every: 5
+  save_every: 5
+  debug: false
+
+scheduler:
+  decay_start_epoch: 12
+  total_epochs: 25

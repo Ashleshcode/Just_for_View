@@ -1,0 +1,19 @@
+{
+  "n_dcm_files_found": 0,
+  "true_rtstruct": 0,
+  "true_rtplan": 0,
+  "true_rtdose": 0,
+  "true_dicom_reg": 0,
+  "name_regex_false_positives": 487,
+  "pydicom_available": false,
+  "interpretation": "No DICOM RT objects available for dosimetry. Name-based hits are not RT files.",
+  "search_roots": [
+    "<W1>\\data",
+    "<W1>\\outputs",
+    "<W1>\\docs",
+    "<W1>\\downloads",
+    "<W5>\\data",
+    "<W5>\\outputs",
+    "<W5>\\docs"
+  ]
+}

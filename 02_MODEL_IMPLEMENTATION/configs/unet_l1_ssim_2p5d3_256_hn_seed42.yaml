@@ -1,0 +1,75 @@
+# DRAFT — NOT APPROVED FOR TRAINING
+# Non-adversarial 3-slice 2.5D U-Net: MRI [z-1, z, z+1] → CT z.
+# Controlled comparison vs frozen V1 configs/unet_l1_ssim_256_hn_seed42.yaml
+# (V1 run: outputs/runs/20261017_133339_unet_l1_ssim_256_hn_seed42_seed42).
+#
+# Status: IMPLEMENTATION COMPLETE — NOT AUTHORIZED TO TRAIN until the user
+# explicitly approves a separate launch. Do not modify the frozen V1 config.
+#
+# Do not enable a discriminator. Do not use the test set for selection.
+
+_base: unet_l1_ssim_256_hn_seed42.yaml
+
+project:
+  name: unet_l1_ssim_2p5d3_256_hn_seed42
+  description: >
+    DRAFT generator-only 2.5D U-Net with three neighbouring MRI slices as input
+    channels and the same L1+(1-SSIM) objective as frozen V1. No PatchGAN.
+
+dataset:
+  mri_neighbour_radius: 1
+
+model:
+  name: pix2pix
+  generator: unet
+  discriminator: patchgan_70
+  input_channels: 3
+  output_channels: 1
+  base_channels: 64
+  num_downs: 8
+  discriminator_layers: 3
+
+loss:
+  adversarial_weight: 0.0
+  l1_weight: 100.0
+  ssim_weight: 50.0
+  ssim_data_range: 2.0
+  gradient_weight: 0.0
+  perceptual_weight: 0.0
+  bone_weighted_l1:
+    enabled: false
+  adaptive_tissue_l1:
+    enabled: false
+  dense_bone_l1:
+    enabled: false
+
+performance:
+  reuse_generator_forward: false
+
+training:
+  adversarial_training: false
+  epochs: 100
+  batch_size: 2
+  amp: true
+  validate_every: 1
+  save_every: 5
+  seed: 42
+  # Keep at most two epoch_*.pt dumps (storage guard default / policy).
+  checkpoint_retention:
+    max_epoch_checkpoints: 2
+
+early_stopping:
+  enabled: false
+  monitor: val_mae
+  mode: min
+  min_epochs: 50
+  patience: 10
+  min_delta: 0.5
+
+validation:
+  mode: full
+  skip_ms_ssim: false
+  save_sample_every: 1
+
+# Inherited unchanged: split seed42 110/24/22; Centers A+C; image_size 256;
+# CT HU [-1024, 3071] → [-1, 1]. V1 config file is not modified.

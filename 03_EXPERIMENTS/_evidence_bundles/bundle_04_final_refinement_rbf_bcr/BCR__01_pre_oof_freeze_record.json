@@ -1,0 +1,31 @@
+{
+  "frozen_at_utc": "2026-11-26T15:25:01.995128+00:00",
+  "files": {
+    "configs/bone_core_refinement_final/protocol_snapshot.md": "f798d1b8114d9310bd0fc9c8fd5bafb7eb6a9b1827d1b6d943114b0470c8c3c9",
+    "src/synthrad_sct/bone_core_refinement/__init__.py": "f8d4c99b800e4f4d3facd498d889bca402f1afd723122bd9a45f7378092fc882",
+    "src/synthrad_sct/bone_core_refinement/analysis.py": "80b89ac3d77698e28656512b21797ce09b3aceaa8b5ee8311f069064ccd4cfb8",
+    "src/synthrad_sct/bone_core_refinement/calibration.py": "77b1cc47010fe3e2fc280b6b87c8c6eb3482b6d2931d8fb47e88f1e4667881aa",
+    "src/synthrad_sct/bone_core_refinement/constants.py": "2f3d65e141c32725855791406e95ae1620e69dc16a3cc27eff7d5585ca3336f1",
+    "src/synthrad_sct/bone_core_refinement/data.py": "78274e2de7c29da3e3fc2957d6af18889c2d1f98092143ad68b86ba4f53b6716",
+    "src/synthrad_sct/bone_core_refinement/evaluation.py": "228a981efd289747ffb0e911fe35f613813f47ef6360284bd1b908375f095495",
+    "src/synthrad_sct/bone_core_refinement/losses.py": "158186219248f920a97d2c5cd66cd4b3299e9ebfa03c5dd365e1dd56392df1d0",
+    "src/synthrad_sct/bone_core_refinement/masks.py": "f4f083dfd2bc3aebf5f68e0848a8978fdf71fda1dc52bc185922460c75b653d3",
+    "src/synthrad_sct/bone_core_refinement/model.py": "3045e6f278877a1c8f3e5c44e8ffed47fa5706c43e0f1de8e0595c4ea24916f3",
+    "src/synthrad_sct/bone_core_refinement/native_io.py": "c54ba5e87a523cc912d359bde82ad6021ad9e424097f843481fcf120a7e672eb",
+    "src/synthrad_sct/bone_core_refinement/oof.py": "52d4ed9e7257b5202f01382bb94caad17a78f3b57757e39dbd8fa932c613f913",
+    "src/synthrad_sct/bone_core_refinement/runtime.py": "474681c9bb335a96725c1cdab0d19c4ae9bee9d421c29a93e6ce71c7787dd40b",
+    "src/synthrad_sct/bone_core_refinement/safety.py": "f5fa28b042b8d2ec69a4247f2ba7f1963639d071ae210729f0f1067760de37d2",
+    "src/synthrad_sct/bone_core_refinement/training.py": "899558d5f2589c9f7b4af98ef68344dd31dc4276b11f1e7153946d1b5a854d07",
+    "scripts/bcr_calibrate.py": "488ebf1f80036666cbc52889b5240d21b697683ab9fd2b03f6402df94c5c2ab7",
+    "scripts/bcr_eval_validation.py": "5dacdf98b3530b0ac41114b80a63e0a36da10c1c842f4cca52b4ded66219fa98",
+    "scripts/bcr_freeze_record.py": "34641399b2908ac910e3b0d3e4447d45895f53e878940c6d9472e5fe3292eaeb",
+    "scripts/bcr_launch_final.py": "86c3d0ff305b084ff1c007cd97b358d1a4926bad2dbd5ca1dc6416e17c213aad",
+    "scripts/bcr_launch_oof.py": "c1bc14f7ecd859f5476a4f635d7b266eb518d67607d11b0dbd9bfff2cdd24b38",
+    "scripts/bcr_mask_audit.py": "ef1e7980fbbdd03c24fc32625aaa002e194e647f4b3baa43a2ceb1a0c9a752c8",
+    "scripts/bcr_oof_calibrate_threshold.py": "758a2fefae93728be7073e38ae346cc8d851a06844ce17e31139ba62e54d20e5",
+    "scripts/bcr_report.py": "05f8113c2dfbb238acd2feaaef42a68e3dd7ec06fe89f7e6e7868da11d899eaa",
+    "scripts/bcr_train.py": "4e30cbd38a840d5d02c7fae9dee0079b3e37610913d5d5ee880816fde442b876",
+    "tests/bone_core_refinement_final/test_bcr.py": "337462851e673112946fca173233ff3d9beb42c8c3b0f38e95212676ed58dd98",
+    "tests/bone_core_refinement_final/test_bcr_scripts.py": "59ea486fbe210d612bfc1670603d5a51cce3a6e8edcaeb3e7c0797f2b25c986b"
+  }
+}

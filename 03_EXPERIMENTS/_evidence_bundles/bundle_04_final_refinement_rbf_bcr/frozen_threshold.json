@@ -1,0 +1,53 @@
+{
+  "threshold": 0.5,
+  "mean_core_recall": 0.7394043118710207,
+  "mean_fp_delta": 5.894167233684493e-05,
+  "n_tied": 1,
+  "n_feasible": 52,
+  "fp_limit": 0.005,
+  "rule": "most permissive (highest patient-equal core recall) with mean(fp_bone_frac_final - fp_bone_frac_V1) <= limit; ties -> higher threshold",
+  "frozen_at_utc": "2026-11-26T17:43:56.403537+00:00",
+  "n_oof_patients": 110,
+  "oof_folds_sha256": "c2e6c8a27643f85a8ae1df0a535c7f8c45ab93d2fabe60fe696c976b475d5ec6",
+  "frozen_config_sha256": "b2631299ad0f394ca714bcf02972b84bda7207c6698da9248b5825f4db775fca",
+  "oof_checkpoints": {
+    "OOF-451": {
+      "file": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\OOF-451\\checkpoints\\epoch_12_primary.pt",
+      "file_sha256": "177e36905891a32dce9a39363ea628ff4660d9a9d55898de19125f809e6c76c3",
+      "heads_sha256": "889a43b4780c4757469aff1cc881626c67706afb5c9a98eae7898dbdf194c5e5",
+      "delta_max_hu": 902.0
+    },
+    "OOF-452": {
+      "file": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\OOF-452\\checkpoints\\epoch_12_primary.pt",
+      "file_sha256": "70ad9d2289eb4f49fd3c910647f54f97a848b30ddc288b3df24e01d7edb9efab",
+      "heads_sha256": "22a0e599a83cd466a5f7f1f6be01b88616a154e191412016790baffc58c72b57",
+      "delta_max_hu": 902.0
+    },
+    "OOF-453": {
+      "file": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\OOF-453\\checkpoints\\epoch_12_primary.pt",
+      "file_sha256": "f018f293d3189a8dbb562390a5ae1a559fc2c49e7d99a03ac7ca343f9bf60b19",
+      "heads_sha256": "05ba15dd74bfcaea4cfe8f0a82afcaa3c847d01a6831b51a496e4bf4ec31624e",
+      "delta_max_hu": 902.0
+    },
+    "OOF-454": {
+      "file": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\OOF-454\\checkpoints\\epoch_12_primary.pt",
+      "file_sha256": "a91ae879884c51a9ca5fd86b437e4d3023e1b72b2a505689dd81841e829707d2",
+      "heads_sha256": "5d6f4c7bafcd83508a09efad4c8c684b8f719cb74fc25ad00015dc3117b082a4",
+      "delta_max_hu": 902.0
+    },
+    "OOF-455": {
+      "file": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\OOF-455\\checkpoints\\epoch_12_primary.pt",
+      "file_sha256": "1682ae4ca38f89d7233cac3e3205c87af1b235cbe25c880c3acae7d3d88f843a",
+      "heads_sha256": "da79412d9bdc8ee19aed56cb2cf3e350f0bf830d516b0d891514d93e22f5c08f",
+      "delta_max_hu": 902.0
+    }
+  },
+  "mri_body_mask": {
+    "close_mm": 3.0,
+    "min_volume_fraction": 0.0001,
+    "open_mm": 1.0,
+    "otsu_bins": 256
+  },
+  "validation_or_test_arrays_read": false,
+  "seconds": 332.1
+}

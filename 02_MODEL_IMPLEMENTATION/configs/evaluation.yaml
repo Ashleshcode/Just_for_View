@@ -1,0 +1,8 @@
+_base: base.yaml
+
+evaluation:
+  metrics: [mae_hu, rmse_hu, psnr, ssim, ms_ssim]
+  generate_error_maps: true
+  save_patient_predictions: true
+  ct_window_level: 40
+  ct_window_width: 400

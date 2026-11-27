@@ -1,0 +1,56 @@
+# AUTHORIZED FINE-TUNE — one run only (2026-10-20)
+# Isolated Option A1: V1 U-Net L1+SSIM + CT-derived dense-bone auxiliary L1,
+# warm-started from frozen V1 best_mae.pt (generator weights only).
+#
+# Do not modify frozen V1:
+#   configs/unet_l1_ssim_256_hn_seed42.yaml
+#   outputs/runs/20261017_133339_unet_l1_ssim_256_hn_seed42_seed42/checkpoints/best_mae.pt
+# Do not modify the draft A1 config:
+#   configs/unet_l1_ssim_dense_guide_hn_seed42.yaml
+#
+# Launch (weights-only init; fresh optimizer/scheduler/epoch):
+#   python -u scripts/train.py --config configs/unet_l1_ssim_dense_guide_finetune_hn_seed42.yaml \
+#     --init-generator outputs/runs/20261017_133339_unet_l1_ssim_256_hn_seed42_seed42/checkpoints/best_mae.pt
+#
+# Loss (nested, as implemented):
+#   L_total = 100 * (L_global + 0.015 * L_dense) + 50 * (1 - SSIM)
+# Dense mask: reference CT HU ≥ 500 ∩ patient mask. Empty mask → L_dense = 0.
+#
+# Fine-tune LR: 5e-5 = 1/4 of V1 2e-4 (design choice, not a proven optimum).
+# Scheduler: same linear-decay shape as V1, reset for a fresh 100-epoch counter
+# (constant until decay_start_epoch=50, then linear to 0 at epoch 99).
+
+_base: unet_l1_ssim_dense_guide_hn_seed42.yaml
+
+project:
+  name: unet_l1_ssim_dense_guide_finetune_hn_seed42
+  description: >
+    Authorized one-run fine-tune of frozen V1 U-Net (1 MRI → 1 sCT) with nested
+    dense-bone auxiliary L1. Generator warm-start from V1 best_mae.pt; fresh
+    Adam + LambdaLR; no GAN; no 2.5D; no second head. Checkpoint selection:
+    validation MAE (best_mae.pt).
+
+optimizer:
+  name: adam
+  learning_rate: 5.0e-5
+  beta1: 0.5
+  beta2: 0.999
+
+scheduler:
+  type: linear_decay
+  decay_start_epoch: 50
+  total_epochs: 100
+
+training:
+  adversarial_training: false
+  epochs: 100
+  batch_size: 2
+  amp: true
+  validate_every: 1
+  save_every: 5
+  seed: 42
+  checkpoint_retention:
+    max_epoch_checkpoints: 2
+
+# Inherited: loss L1=100, SSIM=50, dense_bone_l1 enabled λ=0.015 thr=500;
+# split seed42 110/24/22; Centers A+C; image_size 256; CT HU [-1024, 3071] → [-1, 1].

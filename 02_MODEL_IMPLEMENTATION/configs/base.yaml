@@ -1,0 +1,184 @@
+project:
+  name: synthrad_hn_sct
+  description: Interpretable MRI-to-sCT translation for head & neck radiotherapy
+
+dataset:
+  # Prefer SYNTHRAD_DATASET_ROOT or configs/local.yaml (gitignored) on each machine.
+  # Default is a project-relative path to a local extract (never commit the extract).
+  root: SynthRAD2025/synthRAD2025_Task1_Train/Task1/HN
+  task: Task1
+  anatomy: HN
+  mr_filename: mr.mha
+  ct_filename: ct.mha
+  mask_filename: mask.mha
+  # 0 = single-slice MRI [1,H,W] (V1 default); 1 = stack [z-1,z,z+1] as [3,H,W].
+  # Must satisfy model.input_channels == 2 * mri_neighbour_radius + 1.
+  mri_neighbour_radius: 0
+
+
+
+licensing:
+  # SynthRAD2025 Center D is restricted after the challenge period.
+  # Default: only centers A and C. Explicitly add "D" only if licensing allows.
+  allowed_centers: ["A", "C"]
+  excluded_centers: ["D"]
+  allow_center_d: false
+
+split:
+  seed: 42
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  stratify_by_center: true
+  output: data/splits/split_seed42.json
+
+preprocessing:
+  orientation: axial
+  image_size: [256, 256]
+  ct_min_hu: -1024
+  ct_max_hu: 3071
+  mri_normalization: robust_percentile
+  use_mask: true
+  min_mask_fraction: 0.01
+  deterministic_val_test: true
+  output_dir: data/processed
+  index_path: data/processed/index.json
+
+augmentation:
+  enabled: true
+  horizontal_flip: true
+  rotation_deg: 7
+  translation_fraction: 0.02
+  scale_min: 0.95
+  scale_max: 1.05
+  # MRI-only intensity aug disabled for primary baseline
+  mri_intensity_aug: false
+
+model:
+  name: pix2pix
+  generator: unet
+  discriminator: patchgan_70
+  input_channels: 1
+  output_channels: 1
+  base_channels: 64
+  num_downs: 8
+  discriminator_layers: 3
+
+loss:
+  adversarial_weight: 1.0
+  l1_weight: 100.0
+  # Differentiable training SSIM: weight on (1 - SSIM). 0 = disabled (baseline).
+  # Evaluated on normalized CT (default data_range 2.0 for [-1, 1]); not HU eval SSIM.
+  ssim_weight: 0.0
+  ssim_data_range: 2.0
+  gradient_weight: 0.0
+  perceptual_weight: 0.0
+  # Optional bone-weighted L1 (disabled = original unmasked Pix2Pix L1).
+  bone_weighted_l1:
+    enabled: false
+    bone_hu_threshold: 200.0
+    bone_weight: 2.0
+    base_weight: 1.0
+    normalize_weights: true
+  # Optional adaptive tissue L1 (disabled by default). Never enable with bone_weighted_l1
+  # or dense_bone_l1.
+  adaptive_tissue_l1:
+    enabled: false
+    air_hu_max: -500.0
+    soft_hu_min: -500.0
+    soft_hu_max: 200.0
+    bone_hu_min: 200.0
+    normalize_weights: true
+    initial_weights:
+      air: 1.0
+      soft: 1.0
+      bone: 1.0
+    controller:
+      method: dwa
+      temperature: 2.0
+      min_weight: 0.7
+      max_weight: 1.5
+      smoothing: 0.25
+      max_relative_change: 0.10
+      update_interval_epochs: 2
+  # Optional dense-bone auxiliary L1 (disabled by default). Keeps baseline global
+  # F.l1_loss and adds a separately mean-normalized term on GT HU ≥ threshold.
+  # Mutually exclusive with bone_weighted_l1 and adaptive_tissue_l1.
+  dense_bone_l1:
+    enabled: false
+    dense_hu_threshold: 500.0
+    lambda_dense: 0.05
+
+optimizer:
+  name: adam
+  learning_rate: 0.0002
+  beta1: 0.5
+  beta2: 0.999
+
+scheduler:
+  type: linear_decay
+  decay_start_epoch: 50
+  total_epochs: 100
+
+training:
+  epochs: 100
+  batch_size: 2
+  num_workers: 2
+  pin_memory: true
+  persistent_workers: false
+  prefetch_factor: null
+  amp: true
+  grad_clip: null
+  grad_accum_steps: 1
+  save_every: 5
+  validate_every: 1
+  seed: 42
+  debug: false
+  max_batches_per_epoch: null
+  # true (default): Pix2Pix — build/train PatchGAN and include G adversarial loss.
+  # false: generator-only L1 — no discriminator construction, calls, grads, or optim_d.
+  # Omitting this key keeps historical adversarial behavior. Do not use
+  # loss.adversarial_weight: 0 as a substitute for disabling D training.
+  adversarial_training: true
+
+# Validation-only early stopping (disabled by default = full epoch budget).
+# Checkpoint selection and stopping use validation metrics only — never the test set.
+early_stopping:
+  enabled: false
+  monitor: val_mae
+  mode: min
+  min_epochs: 50
+  patience: 10
+  min_delta: 0.5
+
+validation:
+  # full = per-slice MAE/RMSE/PSNR/SSIM/MS-SSIM; fast = GPU MAE/RMSE/PSNR only
+  mode: full
+  skip_ms_ssim: false
+  save_sample_every: 1
+
+# Optional execution flags (see docs/PERFORMANCE_OPTIMIZATION.md). Empty = baseline behavior.
+performance: {}
+
+evaluation:
+  metrics: [mae_hu, rmse_hu, psnr, ssim, ms_ssim]
+  generate_error_maps: true
+  save_patient_predictions: true
+  ct_window_level: 40
+  ct_window_width: 400
+
+logging:
+  level: INFO
+  tensorboard: true
+
+hardware:
+  prefer_cuda: true
+
+reproducibility:
+  seed: 42
+  deterministic_cudnn: false
+
+paths:
+  manifest_csv: data/manifests/full_manifest.csv
+  manifest_json: data/manifests/full_manifest.json
+  outputs: outputs

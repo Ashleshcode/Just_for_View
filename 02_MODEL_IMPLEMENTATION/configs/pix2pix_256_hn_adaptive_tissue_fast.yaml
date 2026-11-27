@@ -1,0 +1,33 @@
+# Adaptive tissue-weighting + runtime-optimized validation path.
+# Scientific controls match configs/pix2pix_256_hn_adaptive_tissue.yaml
+# (loss, architecture, split, batch size, LR schedule, early stopping).
+# Does NOT modify baseline or bonew2 configs/checkpoints.
+#
+# Benchmark evidence:
+#   outputs/reports/adaptive_tissue_weighting/runtime_opt_benchmark.json
+#   outputs/reports/adaptive_tissue_weighting/runtime_optimization_report.md
+#
+# Enabled here: validation.mode=fast (MAE agrees with full within 0.1 HU).
+# Not enabled: channels_last / fused_adam / freeze_d / TF32 / reuse_generator_forward
+# (step benches showed no meaningful end-to-end benefit or were slower on this GPU).
+_base: pix2pix_256_hn_adaptive_tissue.yaml
+
+project:
+  name: pix2pix_256_hn_adaptive_tissue_fast
+
+validation:
+  # GPU slice-equal MAE/RMSE/PSNR for training-time best_mae / early stopping.
+  # Checkpoint selection metric remains validation mae_hu (same aggregation as full).
+  # SSIM / MS-SSIM / native-volume tissue metrics: run evaluate.py on the selected
+  # checkpoint after training — not every validate_every check.
+  mode: fast
+  skip_ms_ssim: true
+  save_sample_every: 5
+
+performance:
+  reuse_generator_forward: false
+  allow_tf32: false
+  channels_last: false
+  freeze_discriminator_for_generator: false
+  fused_adam: false
+  torch_compile: false

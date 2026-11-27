@@ -1,0 +1,55 @@
+{
+  "path": "<W1>\\outputs\\reports\\registration_qc_validation24\\registration_qc_summary.json",
+  "keys": [
+    "generated_utc",
+    "cohort",
+    "n_patients",
+    "center_counts",
+    "test_set_used",
+    "source_data_modified",
+    "geometry_status_counts",
+    "pipeline_resampled_to_ct_n",
+    "by_center",
+    "visual_status_policy",
+    "certifies_full_registration",
+    "overview_png",
+    "patient_ids",
+    "slice_selection"
+  ],
+  "sample_non_phi": {
+    "generated_utc": "2026-10-13T02:31:23.630799+00:00",
+    "cohort": "seed42_validation_24",
+    "center_counts": {
+      "A": 14,
+      "C": 10
+    },
+    "test_set_used": false,
+    "source_data_modified": false,
+    "geometry_status_counts": {
+      "PASS_GEOMETRY": 24,
+      "FLAG_GEOMETRY_MISMATCH": 0,
+      "INCONCLUSIVE": 0
+    },
+    "pipeline_resampled_to_ct_n": 0,
+    "by_center": {
+      "A": {
+        "n": 14,
+        "pass_geometry": 14,
+        "flag_geometry": 0,
+        "inconclusive": 0,
+        "pipeline_resampled": 0
+      },
+      "C": {
+        "n": 10,
+        "pass_geometry": 10,
+        "flag_geometry": 0,
+        "inconclusive": 0,
+        "pipeline_resampled": 0
+      }
+    },
+    "visual_status_policy": "All patients marked VISUAL_REVIEW_REQUIRED or INCONCLUSIVE; montages generated for human review. Geometry pass \u2260 registration certification.",
+    "certifies_full_registration": false,
+    "overview_png": "outputs\\reports\\registration_qc_validation24\\center_stratified_overview.png",
+    "slice_selection": "Aligned mask occupancy: superior\u2248lower sixth of occupied span, central=densest slice in middle third, inferior\u2248upper sixth; arrays [z,y,x] via SimpleITK."
+  }
+}

@@ -1,0 +1,7 @@
+artefact_class,n_files,availability,notes
+DICOM_RTSTRUCT,0,NOT AVAILABLE,"Zero .dcm files under configured research/clinical-data dirs. mask.mha is outline label, not RTSTRUCT."
+DICOM_RTPLAN,0,NOT AVAILABLE,Zero .dcm files. No treatment plan objects found.
+DICOM_RTDOSE,0,NOT AVAILABLE,Zero .dcm files. DoseEvaluator raises NotImplementedError; gamma module not implemented.
+DICOM_REG,0,NOT AVAILABLE,No DICOM Spatial Registration Object. Research registration QC JSON exists for val-24 MHA geometry only.
+DICOM_CT_or_MR_series,0,NOT AVAILABLE,"Research volumes are MHA (ct.mha / mr.mha), not DICOM series. FUTURE_DICOM_EXPORT.md documents planned exporter only."
+NAME_REGEX_FALSE_POSITIVES,487,N/A — documentation/code path matches only,Prior scan matched filenames containing struct/plan/dose/sct/reg substrings in code/docs; none were DICOM RT objects (n_dcm=0).

@@ -1,0 +1,102 @@
+{
+  "a_full_pass": false,
+  "arm": "B",
+  "b_full_pass": false,
+  "c_gate": {
+    "a_full_pass": false,
+    "b_full_pass": false,
+    "g4_included_in_gate": false,
+    "promotion_allowed": false,
+    "run_c": false
+  },
+  "cohort_label": "internal_exploratory_validation_n24",
+  "evaluation_artefact_does_not_authorise_c": true,
+  "g4_documentation_only": null,
+  "guardrails_g1_g3": {
+    "G1_soft_mae": {
+      "delta": 3.583702387835558,
+      "limit": 1.5,
+      "pass": false
+    },
+    "G2_air_mae": {
+      "delta": 1.0380587763701214,
+      "limit": 3.0,
+      "pass": true
+    },
+    "G3_fp_bone_frac": {
+      "delta": 0.007706007266316182,
+      "limit": 0.005,
+      "pass": false
+    },
+    "all_pass": false
+  },
+  "high_hu_support_rule_status": "FROZEN \u2014 G5 signal B high-HU bins [1000,1500) and [1500,3071] only. A patient supports a bin with >=500 reference-CT voxels in that bin inside the Protocol A outline mask. A bin is cohort-supported when >=8 of 24 validation patients support it AND >=3 Centre A AND >=3 Centre C. Support uses reference CT + fixed outline only (arm-independent). Sensitivity (descriptive): 250 and 1000 voxels/patient with the same 8/3/3 cohort rule. If neither primary bin is cohort-supported: NOT_EVALUABLE_INSUFFICIENT_HIGH_HU_PATIENT_SUPPORT (signal B fails closed). Prespecified operational minimum for this internal pilot; not a universal medical or statistical standard.",
+  "high_hu_support_summary": {
+    "primary_voxel_min": 500,
+    "status": "EVALUABLE",
+    "supported_bins": [
+      "bias_1000_1500",
+      "bias_1500_3071"
+    ]
+  },
+  "intensity_signal_b": {
+    "bias": [
+      {
+        "bin": "bias_1000_1500",
+        "delta_m0": 96.8163484584561,
+        "improvement_abs": 29.61948437998933,
+        "trigger": false
+      },
+      {
+        "bin": "bias_1500_3071",
+        "delta_m0": 116.67815183526841,
+        "improvement_abs": 138.3536406986159,
+        "trigger": true
+      }
+    ],
+    "both_required_pass": false,
+    "common_cond": {
+      "delta_m0": 19.768584569295257,
+      "improvement": 11.651179631551116,
+      "support_fraction": 0.6197505903485815,
+      "trigger": false
+    },
+    "coverage_reported": true,
+    "evaluable": true,
+    "status": "EVALUABLE",
+    "supported_bins": [
+      "bias_1000_1500",
+      "bias_1500_3071"
+    ]
+  },
+  "intensity_signal_b_status": "EVALUABLE",
+  "not_clinical_evidence": true,
+  "not_external_validation": true,
+  "occupancy_signal_a": {
+    "any_trigger": true,
+    "details": [
+      {
+        "delta_m0": 0.002350168139160669,
+        "endpoint": "auprc",
+        "improvement": 0.004523968606018669,
+        "trigger": true
+      },
+      {
+        "delta_m0": 0.03519630502472393,
+        "endpoint": "recall_200",
+        "improvement": 0.05085172286616835,
+        "trigger": true
+      }
+    ]
+  },
+  "primary_ni": {
+    "arm": 276.33265623190414,
+    "delta_m0": 15.063547482742592,
+    "label": "engineering_noninferiority_not_clinical",
+    "m0_101": 294.03395712777973,
+    "margin_hu": 15.063547482742592,
+    "pass": true,
+    "threshold": 309.0975046105223
+  },
+  "promotion": false
+}

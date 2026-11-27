@@ -1,0 +1,16 @@
+[
+  {"step": "stage0_inventory", "note": "branch/HEAD/V1 SHA verified; runtime estimate 5.43h < 7.5h"},
+  {"step": "tests_group1", "cmd": "pytest tests --ignore=tests/occupancy_intensity_pilot", "exit": 0},
+  {"step": "tests_group2", "cmd": "pytest tests/occupancy_intensity_pilot", "exit": 0},
+  {"step": "tests_bcr_and_final_refinement", "cmd": "pytest tests/bone_core_refinement_final tests/final_refinement", "exit": 0, "note": "27+17 passed before OOF"},
+  {"step": "mask_audit", "cmd": "python scripts/bcr_mask_audit.py", "exit": 0, "n_ok": 110},
+  {"step": "calibrate", "cmd": "python scripts/bcr_calibrate.py", "exit": 0, "delta_max_hu": 902.0, "lambda_occ": 9.63},
+  {"step": "freeze_01", "cmd": "python scripts/bcr_freeze_record.py 01_pre_oof_freeze_record.json"},
+  {"step": "oof_training", "cmd": "python scripts/bcr_launch_oof.py", "env_child_only": "BCR_TRAINING_AUTHORISED=BCR-OOF|BCR-401|...", "wallclock_start_utc": "2026-11-26T15:25:15Z", "result": "ALL_OOF_RUNS_COMPLETED"},
+  {"step": "oof_threshold", "cmd": "python scripts/bcr_oof_calibrate_threshold.py", "exit": 0, "threshold": 0.5, "mean_fp_delta": 5.89e-05, "mean_core_recall": 0.739},
+  {"step": "freeze_02", "cmd": "python scripts/bcr_freeze_record.py 02_pre_final_seed_freeze_record.json"},
+  {"step": "final_training", "cmd": "python scripts/bcr_launch_final.py", "result": "ALL_FINAL_RUNS_COMPLETED"},
+  {"step": "freeze_03", "cmd": "python scripts/bcr_freeze_record.py 03_pre_evaluation_freeze_record.json"},
+  {"step": "validation_eval", "cmd": "python -u scripts/bcr_eval_validation.py", "env_child_only": "BCR_VALIDATION_EVAL_AUTHORISED=BCR-ONE-TIME-VALIDATION", "exit": 0, "decision": "NOT_ACCEPTED"},
+  {"step": "report", "cmd": "python scripts/bcr_report.py"}
+]

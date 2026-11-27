@@ -1,0 +1,50 @@
+# Dense-bone intensity auxiliary L1 (λ_dense=0.015) on HN Centers A+C.
+# Revised coefficient from dense_aux_scale_distribution_audit.md (~1× local-grad
+# at observed train dense fraction). Does NOT edit the prior λ=0.05 candidate
+# (pix2pix_256_hn_dense_bone_aux.yaml) or any historical resolved run config.
+#
+# Schedule intentionally matches the resolved baseline (pix2pix_256.yaml /
+# run 20261009_084905_…): full 100 epochs, validate_every=1, early stopping
+# disabled, save_every=5, AMP on. This differs from the prior λ=0.05 candidate
+# (which used validate_every=2 + early stopping like bonew2).
+# Checkpoint selection uses validation MAE only (never test).
+_base: pix2pix_256.yaml
+
+project:
+  name: pix2pix_256_hn_dense_aux_l015
+
+loss:
+  adversarial_weight: 1.0
+  l1_weight: 100.0
+  bone_weighted_l1:
+    enabled: false
+  adaptive_tissue_l1:
+    enabled: false
+  dense_bone_l1:
+    enabled: true
+    dense_hu_threshold: 500.0
+    lambda_dense: 0.015
+
+training:
+  epochs: 100
+  batch_size: 2
+  validate_every: 1
+  save_every: 5
+  amp: true
+
+early_stopping:
+  enabled: false
+  monitor: val_mae
+  mode: min
+  min_epochs: 50
+  patience: 10
+  min_delta: 0.5
+
+validation:
+  mode: full
+  skip_ms_ssim: false
+  save_sample_every: 1
+
+# Preserve baseline Dropout resampling (second G forward per step).
+performance:
+  reuse_generator_forward: false

@@ -1,0 +1,37 @@
+# Controlled experiment: bone-weighted L1 (w_bone=2) on HN Centers A+C.
+# Inherits Pix2Pix 256 baseline; does NOT replace configs/pix2pix_256.yaml.
+# Checkpoint selection and early stopping use validation only (never test).
+_base: pix2pix_256.yaml
+
+project:
+  name: pix2pix_256_hn_bonew2
+
+loss:
+  adversarial_weight: 1.0
+  l1_weight: 100.0
+  bone_weighted_l1:
+    enabled: true
+    bone_hu_threshold: 200.0
+    bone_weight: 2.0
+    base_weight: 1.0
+    normalize_weights: true
+
+training:
+  # Same 100-epoch budget / batch / AMP as baseline; val every 2 epochs for ES checks.
+  epochs: 100
+  batch_size: 2
+  validate_every: 2
+  save_every: 5
+
+# Patience counts validation checks only (not skipped epochs). Floor: epoch 50.
+early_stopping:
+  enabled: true
+  monitor: val_mae
+  mode: min
+  min_epochs: 50
+  patience: 10
+  min_delta: 0.5
+
+# Preserve baseline Dropout resampling (second G forward per step).
+performance:
+  reuse_generator_forward: false

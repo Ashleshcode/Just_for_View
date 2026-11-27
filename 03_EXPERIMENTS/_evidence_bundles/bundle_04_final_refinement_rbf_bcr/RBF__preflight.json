@@ -1,0 +1,56 @@
+{
+  "v1_sha256": "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+  "split": {
+    "n_train": 110,
+    "train_centers": {
+      "A": 64,
+      "C": 46
+    },
+    "n_val": 24,
+    "val_centers": {
+      "A": 14,
+      "C": 10
+    },
+    "n_test_counted_only": 22
+  },
+  "frozen": {
+    "delta_max_hu": 1019.0,
+    "delta_cap_unclamped_hu": 1019.0,
+    "lambda_occ": 5.08,
+    "lambda_preserve": 0.803,
+    "tau": 0.5,
+    "epochs": 12,
+    "lr": 0.0001,
+    "batch_size": 2,
+    "amp": false,
+    "ema": false
+  },
+  "free_disk_gb": 82.3,
+  "cuda": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "free_mb": 7106,
+    "total_mb": 8188,
+    "driver": "616.92"
+  },
+  "tests": {
+    "pytest_group1_general_plus_new.txt": {
+      "exit": 0,
+      "sha256": "ed62ea93abbf32a87a4eb65eaacf3159dc82941bda11f07aa706b182b83340c9"
+    },
+    "pytest_group2_option_b_and_cpu_only.txt": {
+      "exit": 0,
+      "sha256": "ce7a69a5671870153016fe84bafbf44061bd95109f6ec7bca2a1ff546805ba1d"
+    },
+    "note": "single-session full suite has 2 pre-existing order-dependent failures (historical Option B test modules set CUDA_VISIBLE_DEVICES='' at import); reproduced without the new tests; both pass in isolation"
+  },
+  "forbidden_path_scan": {
+    "files": {
+      "final_rbf_launch.py": "12b063cef5709e7f33158ebbfc05816ada2f8014eaa337099e55e9c41147936d",
+      "final_rbf_train.py": "f38de51d5be56616d05ccfc5cb5b3bd2bcae1221f496426dac37da9f32310701",
+      "frozen_config.json": "664db14212e456e055160578a2d4c2149b40fa9fa66d36c78fad16492d68d89c"
+    },
+    "result": "no forbidden cohort paths found"
+  }
+}

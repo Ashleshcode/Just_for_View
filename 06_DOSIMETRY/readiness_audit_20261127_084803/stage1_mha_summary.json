@@ -1,0 +1,14 @@
+{
+  "n_manifest_rows": 156,
+  "n_train_val_inventoried": 134,
+  "n_test_rows_recorded_without_access": 22,
+  "ref_ct_mha_train_val": {
+    "present": 134
+  },
+  "mri_mha_train_val": {
+    "present": 134
+  },
+  "outline_mask_mha_train_val": {
+    "present": 134
+  }
+}

@@ -1,0 +1,23 @@
+﻿{
+    "arm_results":  {
+
+                    },
+    "init_sha256":  "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+    "finished_utc":  "2026-11-24T20:27:55.3258201Z",
+    "protocol_a_real_eval_launched":  false,
+    "completed_arms":  [
+
+                       ],
+    "init_generator":  "<W1>\\outputs\\runs\\20261017_133339_unet_l1_ssim_256_hn_seed42_seed42\\checkpoints\\best_mae.pt",
+    "status":  "RUN_STOPPED",
+    "option_b_validation_eval_authorised_set":  false,
+    "output_root":  "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114",
+    "not_started_arms":  [
+                             "M0_202",
+                             "A_101",
+                             "B_101"
+                         ],
+    "synthetic":  false,
+    "report_dir":  "<W5>\\outputs\\reports\\option_b_initial_pilot_overnight_20261124_233114",
+    "c101_launched":  false
+}

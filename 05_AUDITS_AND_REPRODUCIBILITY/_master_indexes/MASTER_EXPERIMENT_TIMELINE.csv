@@ -1,0 +1,18 @@
+date,phase,event,source_root,evidence,status
+2026-10,inception_and_pix2pix,Project docs + Pix2Pix HN baseline,<W1>,docs/PROJECT_SPEC.md; outputs/runs/20261009_084905_pix2pix_256_hn_seed42,completed
+2026-10-10,bone_weighted_pix2pix,Bone-weighted L1 Pix2Pix,<W1>,docs/EXPERIMENT_BONE_WEIGHTED_L1.md; outputs/runs/20261010_082006_pix2pix_256_hn_bonew2_seed42,completed
+2026-10-11/12,adaptive_dense_aux_pix2pix,Adaptive tissue + dense-aux Pix2Pix,<W1>,outputs/reports/adaptive_tissue_weighting; outputs/runs/20261012_075845_pix2pix_256_hn_dense_aux_l015_seed42,completed
+2026-10-14/15,training_readiness,U-Net L1 / L1+SSIM readiness reviews,<W1>,outputs/reports/training_readiness_2026-10-14; training_readiness_2026-10-15,completed
+2026-10-17,v1_unet,V1 full-FOV U-Net L1+SSIM (best_mae epoch 72),<W1>,outputs/runs/20261017_133339_unet_l1_ssim_256_hn_seed42_seed42; outputs/reports/unet_l1_ssim_training_report_2026-10-17.md,completed
+2026-10-18,model_selection,Final model selection dossier; V1 selected,<W1>,outputs/reports/final_model_selection_dossier_2026-10-18.md,completed
+2026-10-19/20,2p5d_and_a1,2.5D and A1 vs V1 native val,<W1>,outputs/reports/2p5d_native_validation_comparison_2026-10-19; a1_vs_v1_native_validation_2026-10-20,completed
+2026-10-28,edge_aware,Edge-aware / sharpness trials,<W1>,outputs/reports/v1_edge_aware_trial_2026-10-28; sct_sharpness_*,completed
+2026-11-12,feature_analysis,Feature-analysis branch review on primary,<W1>,outputs/reports/feature_analysis_branch_review_2026-11-12,completed
+2026-11-21,edge_protocol_a_patch_feasibility,Edge Protocol A + native patch feasibility,<W1>,outputs/reports/edge_aware_protocol_a_20261121; native_resolution_patch_feasibility_20261121,completed
+2026-11-22,native_patch,Native-patch U-Net / dense-aux + Protocol A,<W5>,docs/NATIVE_PATCH_*; outputs/reports/native_patch_*_20261122,completed
+2026-11-24,option_b_design_pilot,"Option B design, audits, overnight pilot",<W5>,docs/OPTION_B_*; outputs/reports/option_b_*,completed
+2026-11-25,option_b_protocol_a_validation,Option B Protocol A real validation + G4/G5,<W5>,outputs/reports/option_b_protocol_a_validation_real_20261125_223515,completed
+2026-11-26,option_b_seed_null,Seed-null/bias-shift/PR audit (stages 2-3 blocked),<W5>,outputs/reports/option_b_seed_null_bias_shift_pr_audit_20261126,completed_partial
+2026-11-26,v1_preserving_refiner,RBF-301/302/303 NOT_ACCEPTED (soft-tissue leakage),<W5>,outputs/reports/final_v1_preserving_bone_refinement_audit_20261126,completed_rejected
+2026-11-26,bone_core_refiner,BCR-401..405 NOT_ACCEPTED (soft CI + centre C soft),<W5>,outputs/reports/bone_core_refinement_final_audit_20261126,completed_rejected
+pending,dosimetry_clinical_paper,Dosimetry + medical-physics/doctor review + IEEE paper,,,pending

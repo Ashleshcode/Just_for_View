@@ -1,0 +1,66 @@
+{
+  "combined_warning": false,
+  "controls_c_gate": false,
+  "controls_promotion": false,
+  "edge_family_flag": false,
+  "evaluator": "g4_documentation_only",
+  "hard_fail": false,
+  "m0_101_reference": "patient_level_IQR",
+  "m0_202_context_medians": {
+    "edge_localisation_error": 1.75,
+    "edge_strength_deviation": 0.39011943331006715,
+    "edge_width_deviation": 0.3999999999999999,
+    "through_plane_gradient_correlation": 0.41958631383685285,
+    "through_plane_gradient_mae": 28.522436141967773
+  },
+  "metric_flags": {
+    "edge_localisation_error": {
+      "arm_median": 1.75,
+      "boundary": 2.125,
+      "direction": "higher_is_harmful",
+      "flagged": false,
+      "q1": 1.5,
+      "q3": 2.125,
+      "status": "OK"
+    },
+    "edge_strength_deviation": {
+      "arm_median": 0.3471958125709629,
+      "boundary": 0.5302622493350666,
+      "direction": "higher_is_harmful",
+      "flagged": false,
+      "q1": 0.31435896770313754,
+      "q3": 0.5302622493350666,
+      "status": "OK"
+    },
+    "edge_width_deviation": {
+      "arm_median": 0.3999999999999999,
+      "boundary": 0.5,
+      "direction": "higher_is_harmful",
+      "flagged": false,
+      "q1": 0.3333333333333333,
+      "q3": 0.5,
+      "status": "OK"
+    },
+    "through_plane_gradient_correlation": {
+      "arm_median": 0.440129631239049,
+      "boundary": 0.2868857195174778,
+      "direction": "lower_is_harmful",
+      "flagged": false,
+      "q1": 0.2868857195174778,
+      "q3": 0.5834604451123774,
+      "status": "OK"
+    },
+    "through_plane_gradient_mae": {
+      "arm_median": 28.7941837310791,
+      "boundary": 33.68466567993164,
+      "direction": "higher_is_harmful",
+      "flagged": false,
+      "q1": 25.76187801361084,
+      "q3": 33.68466567993164,
+      "status": "OK"
+    }
+  },
+  "note": "G4 is documentation-only; never gates C or promotion",
+  "overall_status": "NO_WARNING",
+  "through_plane_family_flag": false
+}

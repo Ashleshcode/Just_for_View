@@ -1,0 +1,58 @@
+{
+  "run_id": "BCR-401",
+  "seed": 401,
+  "phase": "final",
+  "fold": null,
+  "status": "COMPLETED",
+  "started_utc": "2026-11-26T17:44:14.751298+00:00",
+  "resolved_config_sha256": "ed65b8bfaafcf66356c01ed4e3958804bb3470c5c14a5493de53207b923b3feb",
+  "frozen_config_sha256": "b2631299ad0f394ca714bcf02972b84bda7207c6698da9248b5825f4db775fca",
+  "v1_checkpoint_sha256": "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+  "v1_generator_state_sha256": "62dfa8052c81f2cda6983e0b06094d42dc5fa5716f5e6481f15ac9bbd306cff7",
+  "heads": {
+    "trainable_parameters": 46466,
+    "delta_max_hu": 902.0,
+    "inference_threshold": null,
+    "gate": "inference: (p_core_native >= frozen_threshold) & mri_body_mask, hard; delta exactly 0 elsewhere",
+    "residual_bound": "tanh(raw) * delta_max_hu",
+    "head_input": "V1 last-decoder feature (pre-hook on generator.final) + V1 normalised output + MRI",
+    "occupancy_init_bias": "logit(0.05)"
+  },
+  "n_train_patients": 110,
+  "n_train_slices": 8750,
+  "train_patients_sha256": "ba522d8a0404b41c2a67c2cd013154ed0a5a6b9093465f8170ac82c37a507a5a",
+  "heldout_patients_sha256": null,
+  "python": "3.11.7 (tags/v3.11.7:fa7a6f2, Dec  4 2023, 19:24:49) [MSC v.1937 64 bit (AMD64)]",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "test_accessed": false,
+  "validation_accessed": false,
+  "ended_utc": "2026-11-26T18:18:10.863543+00:00",
+  "wall_seconds": 2036.1,
+  "checkpoints": {
+    "4": {
+      "file": "epoch_04.pt",
+      "file_sha256": "b32133afbc0593eed9aedd17290304d5ec18c4877888169b6bc3974087821692",
+      "heads_sha256": "1b5999705f55410177d76b002a87760f9c65a107871b51699616702329965e10",
+      "role": "intermediate"
+    },
+    "8": {
+      "file": "epoch_08.pt",
+      "file_sha256": "74d079e5cb8f50a6285fc253661ba918f87c20f8058e538d27272a85318824f9",
+      "heads_sha256": "9bee5b2e7ce8b85e95d3b560025d3b924f0cfb596e78ac70aecd92b78982607f",
+      "role": "intermediate"
+    },
+    "12": {
+      "file": "epoch_12_primary.pt",
+      "file_sha256": "739af4a32be7a67879a9dbf8117c716e68a7ce97216ae3f1d9cfb8c3ed9d1f30",
+      "heads_sha256": "cb3bfc14188669db1f67313893faeafde77c40a505d7cfe0055581ce0031d8dd",
+      "role": "primary"
+    }
+  },
+  "v1_param_sha256_start": "62dfa8052c81f2cda6983e0b06094d42dc5fa5716f5e6481f15ac9bbd306cff7",
+  "v1_param_sha256_end": "62dfa8052c81f2cda6983e0b06094d42dc5fa5716f5e6481f15ac9bbd306cff7",
+  "v1_unchanged": true,
+  "nonfinite_total": 0
+}

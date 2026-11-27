@@ -1,0 +1,8 @@
+{
+    "stderr_log":  "<W5>\\outputs\\reports\\option_b_initial_pilot_overnight_20261124_233114\\detached_orchestrator_resume2.stderr.log",
+    "note":  "resume after ENOSPC; M0-101 skip; cleared incomplete M0_202; continue M0-202 -\u003e A-101 -\u003e B-101; TEMP/draw_store on D:; C-101 and Protocol A still not authorised",
+    "D_free_GB":  84.12,
+    "stdout_log":  "<W5>\\outputs\\reports\\option_b_initial_pilot_overnight_20261124_233114\\detached_orchestrator_resume2.stdout.log",
+    "time":  "2026-11-25T14:09:49.6380529+05:30",
+    "resume_pid":  28480
+}

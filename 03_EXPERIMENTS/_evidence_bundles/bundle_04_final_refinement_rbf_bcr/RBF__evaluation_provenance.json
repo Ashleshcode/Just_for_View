@@ -1,0 +1,44 @@
+{
+  "completed_utc": "2026-11-26T14:26:45.863888+00:00",
+  "seconds": 531.2,
+  "label": "exploratory internal validation (validation cohort has prior use)",
+  "n_patients": 24,
+  "center_counts": {
+    "A": 14,
+    "C": 10
+  },
+  "arms": [
+    "V1",
+    "RBF-301",
+    "RBF-302",
+    "RBF-303"
+  ],
+  "checkpoint_sha256": {
+    "V1": "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+    "RBF-301": "19d3e4e7438daae8b56633e43953d0cfc59c08046876ac30e3bbccb2e9b03636",
+    "RBF-302": "4063aa84042c8cf1075ea3c956da7d1b61dc30508a179e576d4936b0f1edc2f1",
+    "RBF-303": "883de974a511ed3ef7f3246a8f4d3c0e3e1d3059dc5afb89dee131eb6d4fc2bf"
+  },
+  "heads_sha256": {
+    "RBF-301": "7061550fd5902bbd23a7aa4615ab9640cf88deac3b683926a2056039306730a5",
+    "RBF-302": "09bbb2b6718349100f6d5f9d4e09c754c69bc652e8f6754d4a136a06953bfe39",
+    "RBF-303": "6da2a31a230af7c5070ef01c380e64a91690aae7725a919786194679b264a3ad"
+  },
+  "v1_generator_state_sha256": "62dfa8052c81f2cda6983e0b06094d42dc5fa5716f5e6481f15ac9bbd306cff7",
+  "max_v1_wrapper_vs_historical_norm": 1.1920928955078125e-07,
+  "max_v1_native_vs_historical_function_hu": 0.000244140625,
+  "max_v1_mae_abs_diff_vs_historical_csv": 6.77215576171875,
+  "bootstrap": {
+    "n": 10000,
+    "seed": 42,
+    "stratified": "centre",
+    "unit": "patient"
+  },
+  "aggregation": "patient-equal",
+  "test_accessed": false,
+  "training_performed": false,
+  "repeat_evaluation": false,
+  "prediction_dir": "<W5>\\outputs\\runs\\final_v1_preserving_bone_refinement_20261126\\validation_predictions",
+  "screen_all_pass": false,
+  "decision": "NOT_ACCEPTED: V1 remains the fallback for the dosimetric phase"
+}

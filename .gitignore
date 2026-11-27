@@ -1,0 +1,22 @@
+# Safety net — never commit these even if dropped in staging
+*.mha
+*.mhd
+*.raw
+*.nii
+*.nii.gz
+*.nrrd
+*.dcm
+*.dicom
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+.env
+**/local.yaml
+__pycache__/
+.venv/
+*.zip
+_build_public_archive.py
+_safety_audit.py
+_push_log.txt

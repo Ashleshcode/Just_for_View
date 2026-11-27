@@ -1,0 +1,49 @@
+# Dense-bone intensity auxiliary L1 (λ_dense=0.05) on HN Centers A+C.
+# Keeps baseline global F.l1_loss; adds separately normalized L1 on GT HU ≥ 500.
+# Does NOT modify baseline, bonew2, adaptive, or completed-run configs.
+#
+# Schedule (practical match to bonew2 experiment — differs from original baseline):
+#   - validate_every: 2 (baseline historically validated every epoch)
+#   - early stopping enabled: min_epochs=50, patience=10, min_delta=0.5 HU
+#   - baseline run 20261009_… used early_stopping.enabled=false / full 100 epochs
+# Checkpoint selection and early stopping use validation MAE only (never test).
+_base: pix2pix_256.yaml
+
+project:
+  name: pix2pix_256_hn_dense_bone_aux
+
+loss:
+  adversarial_weight: 1.0
+  l1_weight: 100.0
+  bone_weighted_l1:
+    enabled: false
+  adaptive_tissue_l1:
+    enabled: false
+  dense_bone_l1:
+    enabled: true
+    dense_hu_threshold: 500.0
+    lambda_dense: 0.05
+
+training:
+  epochs: 100
+  batch_size: 2
+  validate_every: 2
+  save_every: 5
+
+early_stopping:
+  enabled: true
+  monitor: val_mae
+  mode: min
+  min_epochs: 50
+  patience: 10
+  min_delta: 0.5
+
+# Full structural validation for future training logs (MAE still selects checkpoints).
+validation:
+  mode: full
+  skip_ms_ssim: false
+  save_sample_every: 5
+
+# Preserve baseline Dropout resampling (second G forward per step).
+performance:
+  reuse_generator_forward: false

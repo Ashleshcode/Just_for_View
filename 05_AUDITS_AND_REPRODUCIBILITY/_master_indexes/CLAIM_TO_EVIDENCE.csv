@@ -1,0 +1,11 @@
+claim_id,claim_text,can_state_in_methods_or_results,evidence_paths,caveat
+C001,Dataset is SynthRAD2025 Task 1 Head & Neck with Centres A/C licensed and D excluded,yes,docs/DATASET_PROVENANCE.md; DATA_PROTOCOL.md; MASTER_COHORT_PROTOCOL.csv,
+C002,Frozen split train 110 (64A+46C) val 24 (14A+10C) test 22 (13A+9C) seed 42,yes,data/splits/split_seed42.json; full_manifest.csv,Test sealed for evaluation
+C003,V1 full-FOV U-Net L1+SSIM is the current selected image-domain reference model,yes,final_model_selection_dossier_2026-10-18.md; BCR/RBF REPORT decisions,Refiners not accepted
+C004,V1 checkpoint SHA-256 is 7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164,yes,CHECKPOINT_HASH_REGISTRY.csv; freeze/preflight JSONs,Do not redistribute weights in paper supplement without policy check
+C005,V1-preserving refiner improved bone MAE ~-7.8 HU but worsened soft ~+2.58 HU and was NOT_ACCEPTED,yes,final_v1_preserving.../key_results_table.csv; internal_screen_decision.json,Exploratory internal validation cohort
+C006,Bone-core refiner improved dense-bone ~-18.7 HU; soft still +1.98 HU; NOT_ACCEPTED; FP bone frac nearly unchanged,yes,bone_core.../key_results_table.csv; internal_screen_decision.json,Same validation cohort prior use
+C007,Hard zero-correction outside MRI-derived body mask held for BCR,yes,bone_core patient_metrics corr_outside_mri_body_changed_voxels,Gate FP soft tissue inside body remains
+C008,Option B Protocol A validation produced G4/G5 artefacts,yes,option_b_protocol_a_validation_real_20261125_223515/.../g5_decision.json,Do not overwrite with later rules
+C009,Dosimetric / clinical readiness is established,no,,Pending — no evidence found
+C010,External bibliographic support for every method claim,partial,REFERENCES_MASTER.bib currently empty/minimal,Literature gaps listed separately

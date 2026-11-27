@@ -1,0 +1,58 @@
+{
+  "run_id": "RBF-301",
+  "seed": 301,
+  "status": "COMPLETED",
+  "started_utc": "2026-11-26T13:11:46.018668+00:00",
+  "resolved_config_sha256": "90396349b27ccf635ad72dc227e3243510884a24d2e977f51e184c0ae893ec29",
+  "frozen_config_sha256": "664db14212e456e055160578a2d4c2149b40fa9fa66d36c78fad16492d68d89c",
+  "v1_checkpoint_sha256": "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+  "v1_generator_state_sha256": "62dfa8052c81f2cda6983e0b06094d42dc5fa5716f5e6481f15ac9bbd306cff7",
+  "heads": {
+    "trainable_parameters": 46466,
+    "delta_max_hu": 1019.0,
+    "tau": 0.5,
+    "gate": "smoothstep(clamp((p-tau)/(1-tau),0,1)); exactly 0 for p<=tau",
+    "residual_bound": "tanh(raw) * delta_max_hu",
+    "head_input": "V1 last-decoder feature (pre-hook on generator.final) + V1 normalised output + MRI",
+    "occupancy_init_bias": "logit(0.1) (gate closed at initialisation)"
+  },
+  "n_train_patients": 110,
+  "train_centers": {
+    "A": 64,
+    "C": 46
+  },
+  "n_train_slices": 8750,
+  "python": "3.11.7 (tags/v3.11.7:fa7a6f2, Dec  4 2023, 19:24:49) [MSC v.1937 64 bit (AMD64)]",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "test_accessed": false,
+  "validation_accessed": false,
+  "ended_utc": "2026-11-26T13:33:18.004700+00:00",
+  "wall_seconds": 1292.0,
+  "checkpoints": {
+    "4": {
+      "file": "epoch_04.pt",
+      "file_sha256": "fba36f0c4a5abff2c2e1ee333f602c45e700a4b8f2d02bf789170f58a1bed3ed",
+      "heads_sha256": "e4a20601ea1d81aa8ca7211be09c5cff34a993ac6bd24c19b7cdea8dc1d6626d",
+      "role": "intermediate"
+    },
+    "8": {
+      "file": "epoch_08.pt",
+      "file_sha256": "2122c4650ef8ca139f7c7e39c04698c7d4cc06bdd707e0be30497ba26cf3d0bc",
+      "heads_sha256": "4dff71c062f5914f8d0600f5921d1f742d019b8a6f519d7ab94073a46ad0dab4",
+      "role": "intermediate"
+    },
+    "12": {
+      "file": "epoch_12_primary.pt",
+      "file_sha256": "19d3e4e7438daae8b56633e43953d0cfc59c08046876ac30e3bbccb2e9b03636",
+      "heads_sha256": "7061550fd5902bbd23a7aa4615ab9640cf88deac3b683926a2056039306730a5",
+      "role": "primary"
+    }
+  },
+  "v1_param_sha256_start": "62dfa8052c81f2cda6983e0b06094d42dc5fa5716f5e6481f15ac9bbd306cff7",
+  "v1_param_sha256_end": "62dfa8052c81f2cda6983e0b06094d42dc5fa5716f5e6481f15ac9bbd306cff7",
+  "v1_unchanged": true,
+  "nonfinite_total": 0
+}

@@ -1,0 +1,102 @@
+{
+  "generated_utc": "2026-11-24T17:01:36.584316+00:00",
+  "starting_head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b",
+  "ending_head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b",
+  "branch": "experiment/native-fov-patch-unet-2026-11-21",
+  "heads_match_expected": true,
+  "preexisting_dirty_untracked": [
+    " M docs/NATIVE_PATCH_FULL_TRAINING_REPORT.md",
+    "?? outputs/reports/_freeze_package_extract_20261122/",
+    "?? outputs/reports/bone_calibration_registration_audit_20261124/",
+    "?? outputs/reports/bone_decomposition_common_detection_audit_20261124/",
+    "?? outputs/reports/bone_loss_gradient_audit_20261124/",
+    "?? outputs/reports/bone_occupancy_intensity_coefficient_freeze_option_b_20261124/",
+    "?? outputs/reports/bone_occupancy_intensity_experiment_design_20261124/",
+    "?? outputs/reports/bone_occupancy_intensity_implementation_preflight_20261124/",
+    "?? outputs/reports/bone_occupancy_intensity_protocol_refinement_20261124/",
+    "?? outputs/reports/bone_prediction_distribution_audit_20261124/",
+    "?? outputs/reports/coefficient_scaling_consistency_audit_20261124/",
+    "?? outputs/reports/dense_aux_three_model_protocol_a_20261122/",
+    "?? outputs/reports/internal_test_protocol_a_20261124/",
+    "?? outputs/reports/native_patch_bone_fidelity_diagnostics_20261122/",
+    "?? outputs/reports/native_patch_dense_aux_training_20261122/",
+    "?? outputs/reports/native_patch_slice_edge_fidelity_20261122/",
+    "?? outputs/reports/native_patch_vs_v1_protocol_a_20261122/",
+    "?? outputs/reports/posthoc_reconstruction_error_3d_audit_20261124/",
+    "?? outputs/reports/research_freeze_sensitivity_audit_20261122/"
+  ],
+  "this_task_status_lines": [
+    "?? configs/occupancy_intensity_pilot/",
+    "?? docs/OPTION_B_G0_PROTOCOL_DECISIONS.md",
+    "?? outputs/reports/option_b_implementation_coding_audit_20261124/",
+    "?? scripts/train_occupancy_intensity_pilot.py",
+    "?? src/synthrad_sct/evaluation/g4_warning.py",
+    "?? src/synthrad_sct/evaluation/pilot_decision_harness.py",
+    "?? src/synthrad_sct/losses/option_b_losses.py",
+    "?? src/synthrad_sct/models/occupancy_head.py",
+    "?? src/synthrad_sct/models/unet_with_occupancy.py",
+    "?? src/synthrad_sct/training/occupancy_intensity_pilot.py",
+    "?? tests/occupancy_intensity_pilot/"
+  ],
+  "option_b_freeze_sha256": "11b8c5fa67fc684dcdba313b54d76562db7c3152baeed750a2b22f76ec1b491d",
+  "design_report": "outputs/reports/bone_occupancy_intensity_experiment_design_20261124/REPORT.md",
+  "freeze_report": "outputs/reports/bone_occupancy_intensity_coefficient_freeze_option_b_20261124/REPORT.md",
+  "preflight_report": "outputs/reports/bone_occupancy_intensity_implementation_preflight_20261124/REPORT.md",
+  "new_file_sha256": {
+    "src/synthrad_sct/models/occupancy_head.py": "4ae5f87086ee57789955a42441c1607124d9f3f605ac50d16d7dc6c4a9be6460",
+    "src/synthrad_sct/models/unet_with_occupancy.py": "ad608cb8ad4b10d970491242b6fe4525de5e28df8558f6f6dd4dcf35b23500e8",
+    "src/synthrad_sct/losses/option_b_losses.py": "c145b2b5124eddce814f56ad92f8c02a1813de163e8f0d291749342053e25b4d",
+    "src/synthrad_sct/training/occupancy_intensity_pilot.py": "180e4bfe1a55cd907708972b8eb6e2a9b270b99b43de54256ecd06f1717aa0b3",
+    "src/synthrad_sct/evaluation/g4_warning.py": "48b0a56bfefbd53df7180acb6394973be12a2cd7dd2e6f6bb9afbaf84f688d76",
+    "src/synthrad_sct/evaluation/pilot_decision_harness.py": "a3bc13f8fbeace3ed15cb6fca984c5b45c2384fea61b40fd2d6eb7484477f10b",
+    "scripts/train_occupancy_intensity_pilot.py": "99705dbcbc28c241bdf70a257e22ae742d27c8a1a364d9d1df26ad2278cc3b05",
+    "docs/OPTION_B_G0_PROTOCOL_DECISIONS.md": "e77a1c6b7c814defa5abab60c3bb0d0118e3e9317dc96ab18a203c24fd19ac20",
+    "configs/occupancy_intensity_pilot/_base_option_b.yaml": "f0a2e1d9740e80a92a37f9ec74dbc01f5e254ecdcc4b111687c315d65472f989",
+    "configs/occupancy_intensity_pilot/M0_101.yaml": "c9c73aac58edf38abd0d93d10b56dca9958e8e27b335ec33cd333351cb8f8799",
+    "configs/occupancy_intensity_pilot/M0_202.yaml": "3d31f11ec546feb4cb83f23926939b6c57c63d93ce31bc0e26f41cd9cc0da9bf",
+    "configs/occupancy_intensity_pilot/A_101.yaml": "812b611ac90e7704995d0d3e212145c08019034ac4f4ba02ba6a821af11c02e9",
+    "configs/occupancy_intensity_pilot/B_101.yaml": "b91602ac0411dd78684bfd71ee315e9c509d7f8b0df2139fb903375191af3cce",
+    "configs/occupancy_intensity_pilot/C_101.yaml": "0892249eb294a1061d6480d5b1166eece6f49b516d8836f8c4f1fc3245727327",
+    "tests/occupancy_intensity_pilot/test_option_b_synthetic_acceptance.py": "236c1d3d89baca041e2886ba8381a1af32127c5fb67fc5593d61eeb3895d1840"
+  },
+  "artifacts": {
+    "implementation_trace.md": {
+      "sha256": "7b60c82e8d4988c610ab59dc57f0c598053ac38429d0bb0a0a1405ddbde39e2a",
+      "bytes": 1347
+    },
+    "REPORT.md": {
+      "sha256": "5aa836fb791997f63b8297f78d2f75d72148d7b8de0ffdd5549b8f662473e1ea",
+      "bytes": 2735
+    },
+    "requirements_matrix.csv": {
+      "sha256": "d13fd716fd0e6e6385a9b9656902b09a33db6950b2ae2edf9d643ff29463cba2",
+      "bytes": 1344
+    },
+    "run_readiness_checklist.md": {
+      "sha256": "73a8fb5863b2b3042b17f8ac44249ce9f07db0dd85f7e7f2706732de8cc2a7a6",
+      "bytes": 1299
+    },
+    "synthetic_test_results.txt": {
+      "sha256": "c4af79a9d6ae0039f269a73d313a18af19c5f56bfd446747bf6a7487b615cbc4",
+      "bytes": 1022
+    },
+    "unresolved_items.md": {
+      "sha256": "b132b4ae1b313f828f367d1036cc1274258ad50defcb080da773d7f74df4f10c",
+      "bytes": 1564
+    }
+  },
+  "synthetic_tests_passed": 27,
+  "synthetic_tests_failed": 0,
+  "training_performed": false,
+  "inference_performed": false,
+  "train_arrays_accessed": false,
+  "validation_arrays_accessed": false,
+  "test_arrays_accessed": false,
+  "checkpoint_accessed": false,
+  "checkpoint_modified": false,
+  "cuda_initialised": false,
+  "source_commit_created": false,
+  "push_performed": false,
+  "staging_performed": false,
+  "disk_free_bytes": 38693986304
+}

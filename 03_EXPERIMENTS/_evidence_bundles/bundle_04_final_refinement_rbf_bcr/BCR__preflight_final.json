@@ -1,0 +1,50 @@
+{
+  "v1_sha256": "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+  "split": {
+    "n_train": 110,
+    "train_centers": {
+      "A": 64,
+      "C": 46
+    },
+    "n_val": 24,
+    "val_centers": {
+      "A": 14,
+      "C": 10
+    },
+    "n_test_counted_only": 22
+  },
+  "frozen": {
+    "delta_max_hu": 902.0,
+    "delta_cap_unclamped_hu": 902.0,
+    "lambda_occ": 9.63,
+    "epochs": 12,
+    "lr": 0.0001,
+    "batch_size": 2,
+    "amp": false,
+    "ema": false
+  },
+  "freeze_record": {
+    "frozen_at_utc": "2026-11-26T15:24:54.846803+00:00",
+    "frozen_config_sha256": "b2631299ad0f394ca714bcf02972b84bda7207c6698da9248b5825f4db775fca",
+    "delta_cap_sha256": "12f55809061141de596bfcf183cbb6fcff16c53eeb1c7fe7ab2cf4c81ed7cfb9",
+    "coefficients_sha256": "b49742f32047263162cbc45a6ea3d1d4ba627a234075d5fe23d9d0fa55e1580f",
+    "oof_folds_sha256": "b508aa525a1dcad06c821d99aee863de7794b04d86e4c38abbaa1c23e22afcff",
+    "core_manifest_sha256": "12206b71e4f6b177974a21682409ef26981c06892f646115b958bf43ae04d174",
+    "seconds": 74.6,
+    "validation_or_test_arrays_read": false
+  },
+  "free_disk_gb": 76.1,
+  "cuda": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "free_mb": 7106,
+    "total_mb": 8188
+  },
+  "forbidden_path_scan": "no forbidden cohort paths found",
+  "frozen_gate_threshold": {
+    "threshold": 0.5,
+    "mean_core_recall": 0.7394043118710207,
+    "mean_fp_delta": 5.894167233684493e-05
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "source": "EXTRACT:bundle_01_baseline_pix2pix_v1/v1_native_val_patient_metrics_n24.csv",
+    "reason": "name_contains:patient_metrics",
+    "category": "privacy"
+  },
+  {
+    "source": "EXTRACT:bundle_02_reconstruction_analyses/2p5d_patient_metrics_n24.csv",
+    "reason": "name_contains:patient_metrics",
+    "category": "privacy"
+  },
+  {
+    "source": "EXTRACT:bundle_02_reconstruction_analyses/a1_vs_v1_patient_metrics_n24.csv",
+    "reason": "name_contains:patient_metrics",
+    "category": "privacy"
+  },
+  {
+    "source": "EXTRACT:bundle_02_reconstruction_analyses/edge_protocol_a__patient_metrics_n24.csv",
+    "reason": "name_contains:patient_metrics",
+    "category": "privacy"
+  },
+  {
+    "source": "EXTRACT:bundle_02_reconstruction_analyses/edge_protocol_a__patient_metrics_sensitivity_n21.csv",
+    "reason": "name_contains:patient_metrics",
+    "category": "privacy"
+  },
+  {
+    "source": "EXTRACT:bundle_02_reconstruction_analyses/native_patch_vs_v1_protocol_a_20261122__paired_patient_deltas_n24.csv",
+    "reason": "name_contains:paired_patient_deltas",
+    "category": "privacy"
+  },
+  {
+    "source": "EXTRACT:bundle_03_option_b/option_b_seed_null_bias_shift_pr_audit_20261126__input_inventory.csv",
+    "reason": "name_contains:input_inventory.csv",
+    "category": "privacy"
+  },
+  {
+    "source": "EXTRACT:bundle_03_option_b/option_b_seed_null_bias_shift_pr_audit_20261126__seed_null_patient_differences.csv",
+    "reason": "name_contains:patient_differences",
+    "category": "privacy"
+  },
+  {
+    "source": "EXTRACT:bundle_03_option_b/seed_null__input_inventory.csv",
+    "reason": "name_contains:input_inventory.csv",
+    "category": "privacy"
+  },
+  {
+    "source": "EXTRACT:bundle_03_option_b/seed_null__seed_null_patient_differences.csv",
+    "reason": "name_contains:patient_differences",
+    "category": "privacy"
+  },
+  {
+    "source": "W5:src/synthrad_sct/evaluation/option_b_protocol_a/patient_metrics.py",
+    "reason": "name_contains:patient_metrics",
+    "category": "privacy"
+  },
+  {
+    "source": "W5:src/synthrad_sct.egg-info/PKG-INFO",
+    "reason": "extension_not_in_allowlist",
+    "category": "policy"
+  },
+  {
+    "source": "W5:configs/local.yaml.example",
+    "reason": "extension_not_in_allowlist",
+    "category": "policy"
+  },
+  {
+    "source": "W5:configs/experiments/.gitkeep",
+    "reason": "dotfile",
+    "category": "privacy"
+  }
+]

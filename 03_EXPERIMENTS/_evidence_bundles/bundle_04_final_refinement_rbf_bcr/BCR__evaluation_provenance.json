@@ -1,0 +1,104 @@
+{
+  "completed_utc": "2026-11-26T20:49:05.124759+00:00",
+  "seconds": 847.1,
+  "label": "exploratory internal validation (validation cohort has prior use)",
+  "n_patients": 24,
+  "center_counts": {
+    "A": 14,
+    "C": 10
+  },
+  "arms": [
+    "V1",
+    "BCR-401",
+    "BCR-402",
+    "BCR-403",
+    "BCR-404",
+    "BCR-405"
+  ],
+  "checkpoint_sha256": {
+    "V1": "7857967d8802f2a1f1edad17c62d593c88362b0fb6263d6b3886c230483d0164",
+    "BCR-401": "739af4a32be7a67879a9dbf8117c716e68a7ce97216ae3f1d9cfb8c3ed9d1f30",
+    "BCR-402": "c2c1e841bdb222960a6f6cf437a079465bd4b03439977fc69524748f3cdd2ed1",
+    "BCR-403": "f5da3172628dc00a8192169679c00548094a60c5448ce803da2198876dcf06cb",
+    "BCR-404": "a993d028c12ad7cd9634165b806b54b9c6405dbf79cc8643fe4553bb73effc79",
+    "BCR-405": "2d507c54f6e18c2d7106dae9e1503fb721c4a43a9538e1a410269de17897b0ce"
+  },
+  "heads_sha256": {
+    "BCR-401": "cb3bfc14188669db1f67313893faeafde77c40a505d7cfe0055581ce0031d8dd",
+    "BCR-402": "97a951104f6b99a612a17fcce0f40e72785ae9e7d31a865f2a53b616bb11e50a",
+    "BCR-403": "157b465647c6304e295628633371da607e2f0486d7149368a41cd89e4cad4f0a",
+    "BCR-404": "f75baa27cb752d5bf11026edb54e689304018b56a1ef5542d7f8d6273bc6be38",
+    "BCR-405": "ffdd32d09b9b1fe2c227eb9d8b18c4c5d830ad714b0759a7dc742f5a1703f2dc"
+  },
+  "frozen_gate_threshold": 0.5,
+  "threshold_record": {
+    "threshold": 0.5,
+    "mean_core_recall": 0.7394043118710207,
+    "mean_fp_delta": 5.894167233684493e-05,
+    "n_tied": 1,
+    "n_feasible": 52,
+    "fp_limit": 0.005,
+    "rule": "most permissive (highest patient-equal core recall) with mean(fp_bone_frac_final - fp_bone_frac_V1) <= limit; ties -> higher threshold",
+    "frozen_at_utc": "2026-11-26T17:43:56.403537+00:00",
+    "n_oof_patients": 110,
+    "oof_folds_sha256": "c2e6c8a27643f85a8ae1df0a535c7f8c45ab93d2fabe60fe696c976b475d5ec6",
+    "frozen_config_sha256": "b2631299ad0f394ca714bcf02972b84bda7207c6698da9248b5825f4db775fca",
+    "oof_checkpoints": {
+      "OOF-451": {
+        "file": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\OOF-451\\checkpoints\\epoch_12_primary.pt",
+        "file_sha256": "177e36905891a32dce9a39363ea628ff4660d9a9d55898de19125f809e6c76c3",
+        "heads_sha256": "889a43b4780c4757469aff1cc881626c67706afb5c9a98eae7898dbdf194c5e5",
+        "delta_max_hu": 902.0
+      },
+      "OOF-452": {
+        "file": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\OOF-452\\checkpoints\\epoch_12_primary.pt",
+        "file_sha256": "70ad9d2289eb4f49fd3c910647f54f97a848b30ddc288b3df24e01d7edb9efab",
+        "heads_sha256": "22a0e599a83cd466a5f7f1f6be01b88616a154e191412016790baffc58c72b57",
+        "delta_max_hu": 902.0
+      },
+      "OOF-453": {
+        "file": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\OOF-453\\checkpoints\\epoch_12_primary.pt",
+        "file_sha256": "f018f293d3189a8dbb562390a5ae1a559fc2c49e7d99a03ac7ca343f9bf60b19",
+        "heads_sha256": "05ba15dd74bfcaea4cfe8f0a82afcaa3c847d01a6831b51a496e4bf4ec31624e",
+        "delta_max_hu": 902.0
+      },
+      "OOF-454": {
+        "file": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\OOF-454\\checkpoints\\epoch_12_primary.pt",
+        "file_sha256": "a91ae879884c51a9ca5fd86b437e4d3023e1b72b2a505689dd81841e829707d2",
+        "heads_sha256": "5d6f4c7bafcd83508a09efad4c8c684b8f719cb74fc25ad00015dc3117b082a4",
+        "delta_max_hu": 902.0
+      },
+      "OOF-455": {
+        "file": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\OOF-455\\checkpoints\\epoch_12_primary.pt",
+        "file_sha256": "1682ae4ca38f89d7233cac3e3205c87af1b235cbe25c880c3acae7d3d88f843a",
+        "heads_sha256": "da79412d9bdc8ee19aed56cb2cf3e350f0bf830d516b0d891514d93e22f5c08f",
+        "delta_max_hu": 902.0
+      }
+    },
+    "mri_body_mask": {
+      "close_mm": 3.0,
+      "min_volume_fraction": 0.0001,
+      "open_mm": 1.0,
+      "otsu_bins": 256
+    },
+    "validation_or_test_arrays_read": false,
+    "seconds": 332.1
+  },
+  "v1_generator_state_sha256": "62dfa8052c81f2cda6983e0b06094d42dc5fa5716f5e6481f15ac9bbd306cff7",
+  "max_v1_wrapper_vs_historical_norm": 1.1920928955078125e-07,
+  "max_v1_native_vs_historical_function_hu": 0.000244140625,
+  "max_v1_mae_abs_diff_vs_historical_csv": 6.77215576171875,
+  "bootstrap": {
+    "n": 10000,
+    "seed": 42,
+    "stratified": "centre",
+    "unit": "patient"
+  },
+  "aggregation": "patient-equal",
+  "test_accessed": false,
+  "training_performed": false,
+  "repeat_evaluation": false,
+  "prediction_dir": "<W5>\\outputs\\runs\\bone_core_refinement_final_20261126\\validation_predictions",
+  "screen_all_pass": false,
+  "decision": "NOT_ACCEPTED: V1 remains the fallback for the dosimetric phase"
+}

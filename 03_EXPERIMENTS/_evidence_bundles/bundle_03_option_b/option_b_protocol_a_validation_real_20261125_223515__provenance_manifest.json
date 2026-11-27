@@ -1,0 +1,24 @@
+{
+  "report_root": "<W5>\\outputs\\reports\\option_b_protocol_a_validation_real_20261125_223515",
+  "overnight_run": "<W5>\\outputs\\runs\\option_b_initial_pilot_overnight_20261124_233114",
+  "interpreter": "<W1>\\.venv\\Scripts\\python.exe",
+  "trial_src": "<W5>\\src",
+  "validation_auth_env": "OPTION_B_VALIDATION_EVAL_AUTHORISED (scoped to Stage4 child only)",
+  "training_auth_env": "unset throughout",
+  "branch": "experiment/native-fov-patch-unet-2026-11-21",
+  "head": "03ce1c8f57d082a3e83ba4c8bf3930c192e8503b",
+  "stage4_status": {
+    "c101_launched": false,
+    "completed_arms": [
+      "M0_101",
+      "M0_202",
+      "A_101",
+      "B_101"
+    ],
+    "finished_utc": "2026-11-25T18:05:08.2464412Z",
+    "test_eval_launched": false,
+    "status": "COMPLETE",
+    "training_auth_was_set": false
+  },
+  "decision_c101": "NOT_ELIGIBLE \u2014 neither A nor B produced run_c=true; no C launch authorised"
+}

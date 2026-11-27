@@ -1,0 +1,21 @@
+{
+  "frozen_at_utc": "2026-11-26T13:07:53.288824+00:00",
+  "files": {
+    "outputs/reports/final_v1_preserving_bone_refinement_audit_20261126/00_FROZEN_PROTOCOL.md": "ef15e5fa096799cf6b9f1cdbeff6106021850cde3c3d4a9c9c20a2029360013c",
+    "src/synthrad_sct/final_refinement/__init__.py": "eb3612e6549ef0da5a800c004d92eaad9fee9ad4a129477eac0869fb145321ff",
+    "src/synthrad_sct/final_refinement/analysis.py": "0873a8b3d426f69057776f9d7bd1d408377cb33ba8c8e1bb3198aa1263229a15",
+    "src/synthrad_sct/final_refinement/calibration.py": "eb0d4d1ceaf5be68ed260d56d8b2dcd61d588f59c167c70a39a7bb138c473ca7",
+    "src/synthrad_sct/final_refinement/constants.py": "03599b4dfc833dad511d19251946fa6882337390151f319ebad32f4d90c72e3c",
+    "src/synthrad_sct/final_refinement/data.py": "8be8bdae89cbc60f65b3bbd2200a7130d33f218ca1f62155120d63149a2be826",
+    "src/synthrad_sct/final_refinement/evaluation.py": "f71dbdd4b2bd0e420dd2a1e7f500dee9b3b3cfc416d5b7f12c5374ae5d821418",
+    "src/synthrad_sct/final_refinement/losses.py": "6fb95742ddc6f31122899d12fdbde6da698da163af5a5ca33503b1de613103f4",
+    "src/synthrad_sct/final_refinement/model.py": "0528ff85873638ee8fa478f5147c3c8fc9d535d82ab3cc3f4ef48d1bff4a20cb",
+    "src/synthrad_sct/final_refinement/safety.py": "71e3fdd51a4440c936b864557f690f96500012553906ef93c844d4a88d714100",
+    "src/synthrad_sct/final_refinement/training.py": "309597e92fede678e576a56e48058f65e5b3e002d0f988c22a371c86e1d10c82",
+    "scripts/final_rbf_calibrate.py": "3c34f7c2884521e3f6d39d7616dada5c9e8205dfafc93a2b755b0978ef318fe0",
+    "scripts/final_rbf_freeze_record.py": "673c98c159cf9d0203a2fb442d91ebb9c32d8b9207eaad2a65793e236fcded0d",
+    "scripts/final_rbf_launch.py": "5751c122075199a52146097271736fe8c644615c8601d08cc01bfea768b4354c",
+    "scripts/final_rbf_train.py": "f38de51d5be56616d05ccfc5cb5b3bd2bcae1221f496426dac37da9f32310701",
+    "tests/final_refinement/test_final_rbf.py": "2471b44d8f3990ebc451e3f0a3e69863d6ff66088d38f091a4b369c427ddf19c"
+  }
+}
